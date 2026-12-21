@@ -2336,6 +2336,14 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
  .m-icon-btn[aria-label="Menu"]:hover svg path:nth-child(2){animation-delay:.08s}
  .m-icon-btn[aria-label="Menu"]:hover svg path:nth-child(3){animation-delay:.16s}
 }
+/* Once the alert is set, the product-page button and its sticky-bar
+   copy are completely still: the check mark does not inherit the
+   bell's idle ring, hover ring, or press motion. */
+.pd-notify.is-set,.pd-notify.is-set svg,
+.pd-notify.is-set:hover svg,.pd-notify.is-set:focus-visible svg,
+.pd-notify.is-set.anim-bell svg,
+.pd-stockout .pd-notify.is-set svg{
+ animation:none;transition:none;transform:none}
 @media(prefers-reduced-motion:reduce){
  .anim-bell svg,.anim-heart svg,.anim-cart svg,.anim-badge,
  .anim-search svg,.anim-menu svg,.anim-menu svg path,
@@ -3743,6 +3751,7 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
   function paintNotifyButton(btn,title,key){
     const set=notifications.has(key||title);
     btn.classList.toggle('is-set',set);
+    if(set&&btn.classList.contains('pd-notify'))btn.classList.remove('anim-bell');
     // The sticky product bar (.pd-notify-sm) carries both labels and CSS
     // shows the short "Notify me" on mobile only; every other notify
     // button, including the big in-page one, keeps the long label.
@@ -5944,7 +5953,10 @@ window.addEventListener('scroll',()=>{
     var el;
     /* Every bottom-nav tab pops when chosen. */
     play(t.closest('.mobile-nav > a,.mobile-nav > button'),'m-nav-pop');
-    if(el=t.closest('[data-notify],[data-m-act="notify"],.m-sim-btn.notify')){play(el,'anim-bell');return;}
+    if(el=t.closest('[data-notify],[data-m-act="notify"],.m-sim-btn.notify')){
+      if(!(el.classList.contains('pd-notify')&&el.classList.contains('is-set')))
+        play(el,'anim-bell');
+      return;}
     if(el=t.closest('[data-wishlist],[data-pd-wishlist],[data-mini-wishlist],[data-m-act="wishlist"],[data-m-nav="wishlist"],.actions-nav a[href="#/wishlist"]')){
       play(el,'anim-heart');
       var navWish=document.querySelector('[data-m-nav="wishlist"]');
