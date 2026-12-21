@@ -1348,8 +1348,8 @@ section:has(>.category-grid) .section-head{display:none}
 
 /* Product cards: badge, menu icon, category + rating, name, price, colours */
 .grid-5,.grid-4,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product-card{border:1px solid #e3e6eb;border-radius:10px;overflow:hidden}
-.product-media{background:#f5f5f5;container-type:inline-size}
+.product-card{border:1px solid #e3e6eb;border-radius:10px;overflow:hidden;container-type:inline-size}
+.product-media{background:#f5f5f5}
 .product-media .img-primary,.product-media .img-alt{aspect-ratio:1/.92;background:#f5f5f5}
 .product-media .actions,.product-media .discount,.add-to-cart-bar:not(.notify-bar){display:none}
 .product-media .tag{top:12px;left:12px;z-index:4;font-family:"Poppins","Alexandria",Arial,sans-serif;
@@ -1357,49 +1357,96 @@ section:has(>.category-grid) .section-head{display:none}
 [dir="rtl"] .product-media .tag{left:auto;right:12px}
 .tag.trending{background:#f6a66b;color:#fff}
 .tag.exclusive{background:#1d9db4;color:#fff}
-/* The product menu lives in the picture's lower inline-end corner (the
-   green circle in the user's screenshot), not up beside the badge. The
-   picture is 92% as tall as it is wide, so 92cqw is its bottom edge
-   whatever the card width -- which is what keeps the icon on the picture
-   itself on a sold-out card too, clear of the OUT OF STOCK ribbon and the
-   Notify Me bar stacked underneath it, and clear of the rating below.
-   The button keeps a 46px tap target around a smaller 38px blue face.
-   The drawing is a little list under an upward chevron: rows to choose
-   from, opening the way the sheet itself rises. The motion rests for most
-   of its cycle, then the face lifts a few pixels and settles, with the
-   chevron leading it slightly; cards take turns through --m-menu-delay,
-   so a full grid never bobs in unison. */
-.m-card-menu{position:absolute;bottom:4px;top:calc(92cqw - 50px);inset-inline-end:4px;z-index:6;
-  display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;
+/* The product menu straddles the picture's lower inline-end edge at the
+   smaller size approved from the mockup: a 36px blue face with roughly a
+   third of it (12px) sitting in the white body below, inside a 52px tap
+   target so the thumb gets more room than the eye sees. The picture is
+   92% as tall as it is wide, so 92cqw is its bottom edge whatever the
+   card width, and the button belongs to the card rather than the media
+   box, whose overflow would clip the part that hangs into the white.
+   The drawing follows the Lordicon system-outline style the user pointed
+   at -- thin white strokes, rounded joins, no fill -- as stacked layers
+   with a small upward arrow, since the tap opens the product's options
+   as a sheet rising from the bottom. The attention motion is one short
+   beat in a long rest: the face pulses, two rings expand and fade, and
+   the layers fan apart while the arrow lifts. Cards take turns through
+   --m-menu-delay (eight cards, 0.8s apart in a 6.4s cycle), so the eye
+   catches a wave travelling across the grid instead of every icon on
+   screen moving at once. */
+.m-card-menu{position:absolute;top:calc(92cqw - 32px);inset-inline-end:2px;z-index:6;
+  display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;
   background:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.m-card-menu-face{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
-  background:#1d4ed8;border:2px solid #fff;box-shadow:0 3px 10px rgba(15,23,42,.28);
-  animation:mMenuLift 3.2s ease-in-out var(--m-menu-delay,0s) infinite;will-change:transform}
-.m-card-menu svg{width:22px;height:22px;overflow:visible}
-[dir="rtl"] .m-card-menu svg{transform:scaleX(-1)}
-.m-card-menu .m-menu-chev{animation:mMenuChev 3.2s ease-in-out var(--m-menu-delay,0s) infinite}
-.m-card-menu:active .m-card-menu-face{animation:none;transform:scale(.9);background:#1e40af}
-.m-card-menu:focus-visible{outline:3px solid #93c5fd;outline-offset:-1px}
-body.m-lock .m-card-menu-face,body.m-lock .m-card-menu .m-menu-chev{animation-play-state:paused}
-@keyframes mMenuLift{
-  0%,58%,100%{transform:translateY(0)}
-  68%{transform:translateY(-3.5px)}
-  78%{transform:translateY(0)}
-  86%{transform:translateY(-1.8px)}
-  93%{transform:translateY(0)}
+/* List view keeps a fixed 162px picture column, so the icon hangs off
+   that picture's edge instead of the full-width card's. */
+.list-view .m-card-menu{top:calc(162px*.92 - 32px);inset-inline-end:auto;
+  inset-inline-start:calc(162px - 54px)}
+.m-card-menu-face{position:relative;display:grid;place-items:center;width:36px;height:36px;
+  border-radius:50%;background:#1d4ed8;border:2px solid #fff;
+  box-shadow:0 3px 10px rgba(15,23,42,.28);
+  animation:mMenuPulse 6.4s ease-in-out var(--m-menu-delay,0s) infinite}
+.m-card-menu-face::before,.m-card-menu-face::after{content:"";position:absolute;inset:-2px;
+  border-radius:50%;border:2px solid rgba(29,78,216,.6);opacity:0;pointer-events:none}
+.m-card-menu-face::before{animation:mMenuRing 6.4s ease-out var(--m-menu-delay,0s) infinite}
+.m-card-menu-face::after{border-color:rgba(59,130,246,.45);
+  animation:mMenuRingLate 6.4s ease-out var(--m-menu-delay,0s) infinite}
+.m-card-menu svg{width:21px;height:21px;overflow:visible}
+.m-card-menu .m-menu-layer-top{animation:mMenuLayerTop 6.4s ease-in-out var(--m-menu-delay,0s) infinite}
+.m-card-menu .m-menu-layer-mid{animation:mMenuLayerMid 6.4s ease-in-out var(--m-menu-delay,0s) infinite}
+.m-card-menu .m-menu-layer-low{animation:mMenuLayerLow 6.4s ease-in-out var(--m-menu-delay,0s) infinite}
+.m-card-menu .m-menu-arrow{animation:mMenuArrow 6.4s ease-in-out var(--m-menu-delay,0s) infinite}
+.m-card-menu:active .m-card-menu-face{animation:none;transform:scale(.92);background:#1e40af}
+.m-card-menu:active .m-card-menu-face::before,.m-card-menu:active .m-card-menu-face::after{animation:none}
+.m-card-menu:focus-visible{outline:3px solid #93c5fd;outline-offset:-2px}
+body.m-lock .m-card-menu-face,body.m-lock .m-card-menu-face::before,
+body.m-lock .m-card-menu-face::after,body.m-lock .m-card-menu svg *{animation-play-state:paused}
+@keyframes mMenuPulse{
+  0%,20%,100%{transform:scale(1)}
+  5%{transform:scale(1.09) translateY(-2px)}
+  10%{transform:scale(1)}
+  14.5%{transform:scale(1.045) translateY(-1px)}
 }
-@keyframes mMenuChev{
-  0%,58%,100%{transform:translateY(0)}
-  68%{transform:translateY(-1.6px)}
-  78%{transform:translateY(0)}
-  86%{transform:translateY(-.8px)}
-  93%{transform:translateY(0)}
+@keyframes mMenuRing{
+  0%{opacity:0;transform:scale(.92)}
+  3%{opacity:.7}
+  17%,100%{opacity:0;transform:scale(1.48)}
+}
+@keyframes mMenuRingLate{
+  0%,6%{opacity:0;transform:scale(.92)}
+  9%{opacity:.45}
+  23%,100%{opacity:0;transform:scale(1.66)}
+}
+/* The layers fan apart and settle back together, the arrow rising a
+   little further than the sheet it sits in. Distances are SVG units. */
+@keyframes mMenuLayerTop{
+  0%,20%,100%{transform:translateY(0)}
+  6%{transform:translateY(-1.7px)}
+  12%{transform:translateY(0)}
+  16%{transform:translateY(-.8px)}
+}
+@keyframes mMenuLayerMid{
+  0%,20%,100%{transform:translateY(0)}
+  6%{transform:translateY(.5px)}
+  12%{transform:translateY(0)}
+  16%{transform:translateY(.2px)}
+}
+@keyframes mMenuLayerLow{
+  0%,20%,100%{transform:translateY(0)}
+  6%{transform:translateY(1.7px)}
+  12%{transform:translateY(0)}
+  16%{transform:translateY(.8px)}
+}
+@keyframes mMenuArrow{
+  0%,20%,100%{transform:translateY(0)}
+  6%{transform:translateY(-2.6px)}
+  12%{transform:translateY(0)}
+  16%{transform:translateY(-1.3px)}
 }
 @media(prefers-reduced-motion:reduce){
-.m-card-menu-face,.m-card-menu .m-menu-chev{animation:none}
+.m-card-menu-face,.m-card-menu-face::before,.m-card-menu-face::after,
+.m-card-menu svg *{animation:none}
 }
 .notify-bar{margin:10px 10px 2px;border-radius:8px}
-.product-body{padding:12px 12px 14px;display:flex;flex-direction:column}
+.product-body{padding:15px 12px 14px;display:flex;flex-direction:column}
 .product-body .meta{font-size:12.5px;color:#4b5563;align-items:center}
 .product-body .meta>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .product-body .rating{font-weight:600;color:#111827;white-space:nowrap}
@@ -1639,7 +1686,10 @@ body.m-swipe-nav{overflow-x:clip}
 .m-search-cancel{border:0;background:none;font:inherit;font-size:14.5px;font-weight:500;color:#3f4756;cursor:pointer;
   min-height:44px;padding:0 12px;flex:0 0 auto}
 .m-search-body{overflow:auto;overscroll-behavior:contain;border-top:1px solid #eceef2;padding:2px 16px 16px}
-.m-search-body:empty{display:none}
+/* The empty state is explicit, not just an empty container: while the
+   field holds no query the whole results body stays out of the card, so
+   nothing but the field and Cancel can show over the blurred page. */
+.m-search-body[hidden],.m-search-body:empty{display:none}
 .m-search-body h3{font-family:"Poppins","Alexandria",Arial,sans-serif;font-size:11.5px;font-weight:700;
   letter-spacing:.07em;color:#6e7684;margin:16px 0 10px}
 [dir="rtl"] .m-search-body h3{letter-spacing:0;font-size:12.5px}
@@ -4030,10 +4080,12 @@ window.addEventListener('scroll',()=>{
     grid9:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+[5,12,19].map(y=>[5,12,19].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="1.9"/>').join('')).join('')+'</svg>',
     funnel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5h17l-6.7 7.8v5L10.2 20v-7.2Z"/></svg>',
     sort:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h4M17 5v13M13.5 14.5 17 18l3.5-3.5"/></svg>',
-    // A short list under an upward chevron, so the control reads as the
-    // product's menu and hints at the sheet rising from the bottom. The
-    // chevron carries its own class because it leads the lift animation.
-    cardMenu:'<span class="m-card-menu-face" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="m-menu-chev" d="m6.5 9.5 5.5-4.2 5.5 4.2"/><circle cx="4.8" cy="14.5" r="1.25" fill="currentColor" stroke="none"/><path d="M8.6 14.5h10.6"/><circle cx="4.8" cy="19.2" r="1.25" fill="currentColor" stroke="none"/><path d="M8.6 19.2h7.2"/></svg></span>',
+    // Stacked layers with a small upward arrow, drawn in the thin
+    // system-outline style the user picked: white strokes, rounded
+    // joins, no fill. Each layer and the arrow carry their own class
+    // because the attention animation fans them apart and lets the
+    // arrow rise, the way the sheet itself rises from the bottom.
+    cardMenu:'<span class="m-card-menu-face" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="m-menu-layer-low" d="m4.6 16.4 7.4 4 7.4-4"/><path class="m-menu-layer-mid" d="m4.6 12.2 7.4 4 7.4-4"/><path class="m-menu-layer-top" d="M12 3.6 19.4 7.6 12 11.6 4.6 7.6Z"/><path class="m-menu-arrow" d="M12 9.9V6.3M10.1 7.5 12 5.7l1.9 1.8"/></svg></span>',
     cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M2.5 3.5h2l2.6 11.9a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L19.5 7H6"/></svg>',
     eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
     compare:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>',
@@ -4496,11 +4548,13 @@ window.addEventListener('scroll',()=>{
     menu.type='button';menu.className='m-card-menu';
     menu.setAttribute('aria-label','Product actions: '+(card._p?.title||'Product'));
     menu.innerHTML=I.cardMenu;
-    // Cards take turns lifting, in a short wave across the grid, rather
-    // than every icon on screen moving at the same moment.
-    menu.style.setProperty('--m-menu-delay',((i%8)*.4)+'s');
+    // Cards take turns pulsing, in a slow wave across the grid, rather
+    // than every icon on screen moving at the same moment. The button
+    // hangs off the card itself, not the media box, so the third of the
+    // icon that sits in the white body is never clipped.
+    menu.style.setProperty('--m-menu-delay',((i%8)*.8)+'s');
     menu.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openProductSheet(card);});
-    media.appendChild(menu);
+    card.appendChild(menu);
   });
 
   /* ---------- search overlay ---------- */
@@ -4555,10 +4609,25 @@ window.addEventListener('scroll',()=>{
     +'<input type="search" placeholder="Search products..." aria-label="Search products" '
     +'autocomplete="off" enterkeyhint="search">'
     +'<button type="button" class="m-search-cancel" data-m-cancel>Cancel</button></div>'
-    +'<div class="m-search-body" data-m-results></div></div>');
+    +'<div class="m-search-body" data-m-results hidden></div></div>');
   const input=$('input',search), results=$('[data-m-results]',search);
   let lastMatches=[];
-  function closeSearch(){search.classList.remove('open');input.value='';results.innerHTML='';lastMatches=[];
+  // One place owns the empty state, so opening, closing and clearing the
+  // field after typing all land on exactly the same card: the field and
+  // Cancel over the blurred page, with no Brands, Products, Suggestions
+  // or "no results" illustration left underneath.
+  function clearSearchResults(){
+    lastMatches=[];
+    results.replaceChildren();
+    results.hidden=true;
+    results.scrollTop=0;
+  }
+  function showSearchResults(html){
+    results.innerHTML=html;
+    results.hidden=false;
+    results.scrollTop=0;
+  }
+  function closeSearch(){search.classList.remove('open');input.value='';clearSearchResults();
     if(!$('.m-screen.open'))document.body.classList.remove('m-lock');}
   function goShop(apply){
     closeSearch();
@@ -4579,17 +4648,19 @@ window.addEventListener('scroll',()=>{
   }
   function renderSearch(){
     const q=input.value.trim().toLowerCase();
-    results.scrollTop=0;
-    if(!q){lastMatches=[];results.innerHTML='';return;}
+    // Empty — or spaces alone — means no data at all. This is what makes
+    // deleting the last character take Brands, Products and Suggestions
+    // away again instead of leaving the previous query's sections behind.
+    if(!q){clearSearchResults();return;}
     lastMatches=catalog
       .filter(c=>(c.name+' '+c.brand+' '+c.sub+' '+c.cat).toLowerCase().includes(q))
       .sort((a,b)=>a.name.localeCompare(b.name));
     if(!lastMatches.length){
-      results.innerHTML='<div class="m-search-none">'+NO_RESULTS_ART
+      showSearchResults('<div class="m-search-none">'+NO_RESULTS_ART
         +'<p>No results found for <b dir="auto">‘'+esc(input.value.trim())+'’</b>.'
         +'<small>Please try another search.</small></p>'
         +'<button type="button" class="m-search-all" data-m-all-products>See all products'
-        +I.chev+'</button></div>';
+        +I.chev+'</button></div>');
       $('[data-m-all-products]',results)
         .addEventListener('click',()=>goShop(()=>filterShop(null,null)));
       return;
@@ -4607,7 +4678,7 @@ window.addEventListener('scroll',()=>{
     const suggestions=[...groups.values()]
       .sort((a,b)=>b.n-a.n||a.brand.localeCompare(b.brand)||a.rest.localeCompare(b.rest))
       .slice(0,6);
-    results.innerHTML=
+    showSearchResults(
       (brands.length?'<h3>BRANDS</h3><div class="m-brand-chips">'
         +brands.map(b=>'<button type="button" data-m-brand="'+esc(b)+'">'
           +'<img src="assets/img/brands/marks/'+esc(b.toLowerCase())+'.png" alt="" onerror="this.remove()">'
@@ -4619,7 +4690,8 @@ window.addEventListener('scroll',()=>{
       +(suggestions.length?'<h3>SUGGESTIONS</h3>'
         +suggestions.map((g,i)=>'<button type="button" class="m-suggest" data-m-sug="'+i+'">'
           +'<span><b>'+esc(g.brand)+'</b> '+esc(g.rest)+'</span>'
-          +'<span class="m-sug-count">'+g.n+'</span></button>').join(''):'');
+          +'<span class="m-sug-count">'+g.n+'</span></button>').join(''):''));
+
     $$('[data-m-brand]',results).forEach(b=>b.addEventListener('click',()=>
       goShop(()=>filterShop(b.dataset.mBrand,null))));
     $$('[data-m-sug]',results).forEach(b=>b.addEventListener('click',()=>{
@@ -4631,7 +4703,12 @@ window.addEventListener('scroll',()=>{
       $('h3 a',c.card)?.click()||(location.hash='#/product');
     }));
   }
-  input.addEventListener('input',renderSearch);
+  // 'input' covers typing, backspacing to empty, cutting and pasting.
+  // The other two catch the clears a phone can report differently: the
+  // native clear control on a search field fires 'search', and some
+  // mobile keyboards only settle the final empty value when composition
+  // ends. Rendering is idempotent, so hearing two of them is harmless.
+  ['input','search','compositionend'].forEach(e=>input.addEventListener(e,renderSearch));
   // The keyboard's search key lands in the shop, filtered to the one
   // brand when the query clearly meant it.
   input.addEventListener('keydown',e=>{
@@ -4643,8 +4720,14 @@ window.addEventListener('scroll',()=>{
   $('[data-m-cancel]',search).addEventListener('click',closeSearch);
   search.addEventListener('click',e=>{if(e.target===search)closeSearch();});
   function openSearch(){
+    // The overlay always opens clean: just the field and Cancel over the
+    // blurred page, with no brands, products or suggestions underneath.
+    // Data appears only once the shopper types a character, and clearing
+    // the field back to empty takes it away again (renderSearch returns
+    // an empty body for an empty or whitespace-only query).
+    input.value='';clearSearchResults();
     closeSheets();search.classList.add('open');document.body.classList.add('m-lock');
-    renderSearch();setTimeout(()=>input.focus({preventScroll:true}),40);
+    setTimeout(()=>input.focus({preventScroll:true}),40);
   }
   searchBtn.addEventListener('click',openSearch);
   nav?.querySelector('[data-m-nav-search]')?.addEventListener('click',openSearch);
