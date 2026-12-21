@@ -1753,7 +1753,7 @@ body.m-swipe-nav{overflow-x:clip}
 .m-x{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:#4b5563;cursor:pointer;padding:0}
 .m-x svg{width:24px;height:24px}
 .m-prod-head{display:flex;align-items:center;gap:14px;padding:12px 18px 16px}
-.m-prod-head img{width:72px;height:72px;object-fit:cover;border-radius:12px;background:#f5f5f5;flex:0 0 auto}
+.m-prod-head>img{width:72px;height:72px;object-fit:cover;border-radius:12px;background:#f5f5f5;flex:0 0 auto}
 .m-prod-info{flex:1;min-width:0}
 .m-prod-head b{display:block;font-family:"Poppins",Arial,sans-serif;font-size:16.5px;font-weight:600;
   line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1776,6 +1776,18 @@ body.m-swipe-nav{overflow-x:clip}
 .m-prod-stock.out i{background:#dc2626}
 .m-prod-stock.low{color:#b45309}
 .m-prod-stock.low i{background:#f59e0b}
+/* Colour circles in the menu head, copied from the card: picking one
+   here switches the picture, price, stock line and the Add to cart /
+   Notify me when available row below without leaving the menu. A sold-out colour
+   keeps the card's faded circle with the red diagonal. */
+.m-prod-colors{display:flex;align-items:center;gap:7px;margin-top:9px;min-width:0}
+.m-prod-colors[hidden]{display:none}
+.m-prod-colors .swatch{flex:0 0 auto;width:36px;height:36px}
+.m-prod-colors .swatch:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.m-prod-color-name{font-size:13px;font-weight:600;color:#374151;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;min-width:0}
+.m-prod-head>img.m-swap{animation:mProdImgIn .28s ease}
+@keyframes mProdImgIn{from{opacity:.35;transform:scale(.96)}}
 .m-action{display:flex;align-items:center;gap:18px;width:100%;min-height:66px;padding:0 22px;border:0;
   border-top:1px solid #eceef1;background:#fff;font:inherit;font-size:16px;font-weight:500;color:#111827;
   cursor:pointer;text-align:start;text-decoration:none}
@@ -1942,7 +1954,8 @@ body.m-swipe-nav{overflow-x:clip}
 .m-cat-list b span{font-weight:400;color:#374151}
 .m-cat-list>button>svg,.m-cat-list>a>svg{width:19px;height:19px;color:#111827;flex:0 0 auto}
 [dir="rtl"] .m-cat-list>button>svg,[dir="rtl"] .m-cat-list>a>svg{transform:scaleX(-1)}
-@media(prefers-reduced-motion:reduce){.m-sheet,.m-backdrop{transition:none}}
+@media(prefers-reduced-motion:reduce){.m-sheet,.m-backdrop{transition:none}
+.m-prod-head>img.m-swap{animation:none}}
 
 /* Hamburger menu: light grey screen, white cards */
 .m-menu{background:#f1f1f2;padding:0 16px calc(24px + var(--safe-bottom))}
@@ -5416,9 +5429,6 @@ window.addEventListener('scroll',()=>{
     +(out?'Out of stock':p?.lowStock?'Only '+p.stock+' left':'In stock')+'</span></span>';
   function openProductSheet(card){
     const title=card._p?.title||$('h3',card)?.textContent.trim()||'Product';
-    const img=$('.img-primary',card)?.getAttribute('src')||'';
-    const out=card.classList.contains('is-out-of-stock')
-      ||card.classList.contains('is-color-out-selected');
     // A compact summary beside the picture, read from the card itself so
     // the sheet can never disagree with the listing behind it. Category
     // and stock go in as their own text, which is what lets the Arabic
@@ -5426,26 +5436,73 @@ window.addEventListener('scroll',()=>{
     const cat=card._p?.category||$('.meta span',card)?.textContent.trim()||'';
     const rating=card._p?.rating
       ||parseFloat(($('.rating',card)?.textContent||'').replace(/[^0-9.]/g,''))||0;
-    const price=$('.price strong',card)?.textContent.trim()||'';
-    const old=$('.price del',card)?.textContent.trim()||'';
     const stars=ratingHTML(rating);
     const box=$('[data-m-prod]',prodSheet);
-    box.innerHTML='<div class="m-prod-head"><img src="'+esc(img)+'" alt=""><div class="m-prod-info">'
+    box.innerHTML='<div class="m-prod-head"><img data-m-prod-img alt=""><div class="m-prod-info">'
       +'<b>'+esc(title)+'</b>'
       +((cat||stars)?'<div class="m-prod-meta">'
         +(cat?'<span class="m-prod-cat">'+esc(cat)+'</span>':'')+stars+'</div>':'')
-      +'<div class="m-prod-price-row">'
-      +(price?'<span class="price m-prod-price"><strong>'+esc(price)+'</strong>'
-        +(old?'<del>'+esc(old)+'</del>':'')+'</span>':'')
-      +stockHTML(card._p,out)+'</div>'
+      +'<div class="m-prod-price-row" data-m-price-row></div>'
+      +'<div class="m-prod-colors" data-m-colors role="group" aria-label="Color options" hidden>'
+      +'<span class="m-prod-color-name" data-m-color-name></span></div>'
       +'</div></div>'
-      +(out
-        ?'<button type="button" class="m-action m-blue" data-m-act="notify">'+I.bell+'<span>Notify me when available</span></button>'
-        :'<button type="button" class="m-action m-blue" data-m-act="cart">'+I.cart+'<span>Add to cart</span></button>')
+      +'<button type="button" class="m-action m-blue" data-m-act="cart" data-m-buy></button>'
       +'<button type="button" class="m-action" data-m-act="quick">'+I.eye+'<span>Quick View</span></button>'
       +'<button type="button" class="m-action" data-m-act="compare">'+I.compare+'<span>Compare</span></button>'
       +'<button type="button" class="m-action" data-m-act="wishlist">'+I.heart+'<span>Add to wishlist</span></button>'
       +'<button type="button" class="m-action" data-m-act="similar">'+I.similar+'<span>Similar Products</span></button>';
+    // The product's colours sit in the head so they can be switched
+    // without closing the menu. The circles are copies of the card's own
+    // swatches -- a sold-out colour arrives faded with its red diagonal
+    // already on it -- and tapping one presses the card's swatch, so the
+    // card behind the sheet, its ribbon and the notify dialog all follow
+    // the same pick. The head then re-reads the card: picture, price,
+    // stock line and the Add to cart / Notify me when available row all
+    // answer for the colour just chosen.
+    const colorsBox=$('[data-m-colors]',box);
+    const nameEl=$('[data-m-color-name]',box);
+    const clones=[];
+    card.querySelectorAll('.swatch').forEach(cardBtn=>{
+      const b=cardBtn.cloneNode(true);
+      b.classList.remove('swatch-fourth');
+      b.removeAttribute('data-last-pointer');
+      b.removeAttribute('data-last-touch-at');
+      b.addEventListener('click',()=>{cardBtn.click();syncSheet();});
+      colorsBox.insertBefore(b,nameEl);
+      clones.push(b);
+    });
+    colorsBox.hidden=!clones.length;
+    const imgEl=$('[data-m-prod-img]',box);
+    const priceRow=$('[data-m-price-row]',box);
+    const buyBtn=$('[data-m-buy]',box);
+    function syncSheet(){
+      const out=card.classList.contains('is-out-of-stock')
+        ||card.classList.contains('is-color-out-selected');
+      const src=$('.img-primary',card)?.getAttribute('src')||'';
+      if(src&&imgEl.getAttribute('src')!==src){
+        imgEl.src=src;
+        imgEl.classList.remove('m-swap');
+        void imgEl.offsetWidth;
+        imgEl.classList.add('m-swap');
+      }
+      const price=$('.price strong',card)?.textContent.trim()||'';
+      const old=$('.price del',card)?.textContent.trim()||'';
+      priceRow.innerHTML=(price?'<span class="price m-prod-price"><strong>'+esc(price)+'</strong>'
+        +(old?'<del>'+esc(old)+'</del>':'')+'</span>':'')
+        +stockHTML(card._p,out);
+      const selected=card.querySelector('.swatch.active')?.dataset.colorName||'';
+      clones.forEach(b=>{
+        const on=!!selected&&b.dataset.colorName===selected;
+        b.classList.toggle('active',on);
+        b.setAttribute('aria-pressed',String(on));
+      });
+      if(clones.length)nameEl.textContent=selected||'Color';
+      buyBtn.dataset.mAct=out?'notify':'cart';
+      buyBtn.innerHTML=out
+        ?I.bell+'<span>Notify me when available</span>'
+        :I.cart+'<span>Add to cart</span>';
+    }
+    syncSheet();
     const targets={cart:'[data-add-cart]',notify:'[data-notify]',quick:'[data-quick-view]',
       compare:'[data-compare]',wishlist:'[data-wishlist]'};
     $$('[data-m-act]',box).forEach(b=>b.addEventListener('click',()=>{
