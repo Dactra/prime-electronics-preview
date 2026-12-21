@@ -1431,9 +1431,28 @@ body.m-on-shop .mobile-nav{border-radius:0;box-shadow:none}
 .m-sheet-head h2{font-size:19px;font-weight:600;margin:0}
 .m-x{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:#4b5563;cursor:pointer;padding:0}
 .m-x svg{width:24px;height:24px}
-.m-prod-head{display:flex;align-items:center;gap:16px;padding:14px 20px 18px}
-.m-prod-head img{width:58px;height:58px;object-fit:cover;border-radius:10px;background:#f5f5f5;flex:0 0 auto}
-.m-prod-head b{font-family:"Poppins",Arial,sans-serif;font-size:16.5px;font-weight:600;line-height:1.35}
+.m-prod-head{display:flex;align-items:center;gap:14px;padding:12px 18px 16px}
+.m-prod-head img{width:72px;height:72px;object-fit:cover;border-radius:12px;background:#f5f5f5;flex:0 0 auto}
+.m-prod-info{flex:1;min-width:0}
+.m-prod-head b{display:block;font-family:"Poppins",Arial,sans-serif;font-size:16.5px;font-weight:600;
+  line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-prod-meta{display:flex;align-items:center;gap:8px;margin-top:3px;min-width:0}
+.m-prod-cat{font-size:12.5px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-prod-rating{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;font-size:12.5px;
+  font-weight:600;color:#374151}
+.m-prod-meta .m-prod-cat+.m-prod-rating::before{content:"";width:3px;height:3px;border-radius:50%;
+  background:#cbd5e1;margin-inline-end:3px}
+.m-stars{position:relative;display:inline-block;font-size:13px;line-height:1;letter-spacing:1px;
+  color:#dbe1ea;white-space:nowrap}
+.m-stars i{position:absolute;inset:0 auto 0 0;overflow:hidden;color:#f5b301;font-style:normal;white-space:nowrap}
+.m-prod-price-row{display:flex;align-items:center;gap:10px;margin-top:6px;min-width:0}
+.m-prod-price{flex:0 1 auto;min-width:0}
+.m-prod-price strong{font-size:16px}
+.m-prod-stock{display:inline-flex;align-items:center;gap:6px;margin-inline-start:auto;flex:0 0 auto;
+  font-size:12.5px;font-weight:600;color:#15803d;white-space:nowrap}
+.m-prod-stock i{width:8px;height:8px;border-radius:50%;background:#16a34a;flex:0 0 auto}
+.m-prod-stock.out{color:#b91c1c}
+.m-prod-stock.out i{background:#dc2626}
 .m-action{display:flex;align-items:center;gap:18px;width:100%;min-height:66px;padding:0 22px;border:0;
   border-top:1px solid #eceef1;background:#fff;font:inherit;font-size:16px;font-weight:500;color:#111827;
   cursor:pointer;text-align:start;text-decoration:none}
@@ -3538,6 +3557,7 @@ window.addEventListener('scroll',()=>{
     [/^(\d+) Products$/,m=>m[1]+' '+plural(+m[1],'منتج','منتجات','منتج')],
     [/^See all (\d+) results$/,m=>'عرض كل النتائج ('+m[1]+')'],
     [/^Product actions: (.+)$/,m=>'إجراءات المنتج: '+m[1]],
+    [/^Rated ([\d.]+) out of 5$/,m=>'التقييم '+m[1]+' من 5'],
     [/^No products match “(.+)”\. Try a brand, like Samsung or Apple, or a category\.$/,
       m=>'مفيش منتجات تطابق «'+m[1]+'». جرّب علامة زي Samsung أو Apple، أو تصنيف.']
   );
@@ -4007,8 +4027,32 @@ window.addEventListener('scroll',()=>{
     const title=card._p?.title||$('h3',card)?.textContent.trim()||'Product';
     const img=$('.img-primary',card)?.getAttribute('src')||'';
     const out=card.classList.contains('is-out-of-stock');
+    // A compact summary beside the picture, read from the card itself so
+    // the sheet can never disagree with the listing behind it. Category
+    // and stock go in as their own text, which is what lets the Arabic
+    // pass translate them.
+    const cat=card._p?.category||$('.meta span',card)?.textContent.trim()||'';
+    const rating=card._p?.rating
+      ||parseFloat(($('.rating',card)?.textContent||'').replace(/[^0-9.]/g,''))||0;
+    const price=$('.price strong',card)?.textContent.trim()||'';
+    const old=$('.price del',card)?.textContent.trim()||'';
+    const stars=rating
+      ?'<span class="m-prod-rating" role="img" aria-label="Rated '+rating.toFixed(1)+' out of 5">'
+        +'<span class="m-stars" dir="ltr" aria-hidden="true">★★★★★<i style="width:'
+        +Math.min(100,Math.max(0,rating/5*100))+'%">★★★★★</i></span>'
+        +'<span aria-hidden="true">'+rating.toFixed(1)+'</span></span>'
+      :'';
     const box=$('[data-m-prod]',prodSheet);
-    box.innerHTML='<div class="m-prod-head"><img src="'+esc(img)+'" alt=""><b>'+esc(title)+'</b></div>'
+    box.innerHTML='<div class="m-prod-head"><img src="'+esc(img)+'" alt=""><div class="m-prod-info">'
+      +'<b>'+esc(title)+'</b>'
+      +((cat||stars)?'<div class="m-prod-meta">'
+        +(cat?'<span class="m-prod-cat">'+esc(cat)+'</span>':'')+stars+'</div>':'')
+      +'<div class="m-prod-price-row">'
+      +(price?'<span class="price m-prod-price"><strong>'+esc(price)+'</strong>'
+        +(old?'<del>'+esc(old)+'</del>':'')+'</span>':'')
+      +'<span class="m-prod-stock'+(out?' out':'')+'"><i></i><span>'
+      +(out?'Out of stock':'In stock')+'</span></span></div>'
+      +'</div></div>'
       +(out
         ?'<button type="button" class="m-action m-blue" data-m-act="notify">'+I.bell+'<span>Notify Me</span></button>'
         :'<button type="button" class="m-action m-blue" data-m-act="cart">'+I.cart+'<span>Add to cart</span></button>')
