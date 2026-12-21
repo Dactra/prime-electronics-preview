@@ -910,8 +910,11 @@ h2{font-size:26px}
 .pd-buy .qty{flex:0 0 auto}
 .pd-add{flex:1 1 150px}
 .pd-buynow{flex:1 1 100%}
-.pd-stockout .pd-notify{width:100%;min-height:44px;padding:.55rem 1.25rem;font-size:14px;gap:.45rem}
-.pd-stockout .pd-notify svg{width:18px;height:18px;flex:0 0 auto}
+/* Sized to its label on a phone, not stretched across the screen,
+   and shorter than the desktop button. The sticky bar's short
+   "Notify me" button (.pd-notify-sm) is not touched by this. */
+.pd-stockout .pd-notify{width:auto;max-width:100%;min-height:40px;padding:.45rem 1.15rem;font-size:13.5px;gap:.45rem;white-space:nowrap}
+.pd-stockout .pd-notify svg{width:19px;height:19px;flex:0 0 auto}
 .pd-notify-sm{width:auto}
 .pd-assure{grid-template-columns:1fr}
 .pd-brand-mark{width:66px;height:66px}
@@ -2222,6 +2225,22 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
 .product-card:nth-child(4n+2) .notify-bar svg{animation-delay:-.65s}
 .product-card:nth-child(4n+3) .notify-bar svg{animation-delay:-1.3s}
 .product-card:nth-child(4n) .notify-bar svg{animation-delay:-1.95s}
+/* The big product-page button's bell is the one that has to read at a
+   glance on a phone: a wider swing, a bigger scale, most of each short
+   cycle spent ringing and only a brief rest, so it is never caught
+   sitting still. It rings even under reduced-motion, at the store
+   owner's explicit request; every other animation still honours it. */
+@keyframes iconBellBig{
+ 0%,100%{transform:rotate(0) scale(1)}
+ 10%{transform:rotate(32deg) scale(1.22)}
+ 22%{transform:rotate(-27deg) scale(1.22)}
+ 34%{transform:rotate(20deg) scale(1.16)}
+ 46%{transform:rotate(-14deg) scale(1.12)}
+ 58%{transform:rotate(8deg) scale(1.06)}
+ 68%{transform:rotate(-4deg) scale(1.02)}
+ 78%,96%{transform:rotate(0) scale(1)}
+}
+.pd-stockout .pd-notify svg{transform-origin:50% 8%;animation:iconBellBig 1.8s ease-in-out infinite}
 /* Pressing the blue circle or the hamburger covers the icon itself
    with the sheet or screen it opens, so the motion lands inside what
    opened: Quick Access icons pop in turn, the menu logo gives the
@@ -3034,6 +3053,20 @@ showPage(pageFromHash(), false);
     ['Wearable Electronics',6,[['Smart Watches',3],['Fitness Trackers',3]]],
     ['Others',5,[]]
   ];
+  // The strip shows a subcategory's own picture, the same ones the
+  // phone's Categories list uses, written out in full per subcategory.
+  const SUB_STRIP_IMG={
+    'Desktop PCs':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzFkNGVkOCIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzFkNGVkOCIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjE2OCIgeT0iMTQ4IiB3aWR0aD0iMzIyIiBoZWlnaHQ9IjIyOCIgcng9IjIwIiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjE5NiIgeT0iMTc2IiB3aWR0aD0iMjY2IiBoZWlnaHQ9IjE3MiIgcng9IjEwIiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuMTYiIHN0cm9rZT0ibm9uZSIvPgo8Y2lyY2xlIGN4PSIzMjkiIGN5PSIyNjIiIHI9IjQyIiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuODUiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMzI5IDM3NnY0NE0yNTIgNDQ4aDE1NCIgZmlsbD0ibm9uZSIvPgo8cmVjdCB4PSI1MjYiIHk9IjE0OCIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIzMDAiIHJ4PSIxOCIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNNTUyIDE5Nmg1MiIgc3Ryb2tlPSIjMWQ0ZWQ4Ii8+CjxjaXJjbGUgY3g9IjU3OCIgY3k9IjM5MiIgcj0iMTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFkNGVkOCIvPgo8Y2lyY2xlIGN4PSI1NzgiIGN5PSIzOTIiIHI9IjUiIGZpbGw9IiMxZDRlZDgiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNNTUyIDI1MGg1Mk01NTIgMjg0aDUyIiBvcGFjaXR5PSIuNDUiLz48L2c+PC9zdmc+','Laptops':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzBlOWRiMyIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzBlOWRiMyIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjIyOCIgeT0iMTMyIiB3aWR0aD0iMzQ0IiBoZWlnaHQ9IjI1MiIgcng9IjIwIiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjI1OCIgeT0iMTYyIiB3aWR0aD0iMjg0IiBoZWlnaHQ9IjE5MiIgcng9IjEwIiBmaWxsPSIjMGU5ZGIzIiBvcGFjaXR5PSIuMTYiIHN0cm9rZT0ibm9uZSIvPgo8Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNTgiIHI9IjQ4IiBmaWxsPSIjMGU5ZGIzIiBvcGFjaXR5PSIuODUiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMjI4IDM4NCAxODIgNDUycS04IDE0IDEwIDE0aDQxNnExOCAwIDEwLTE0bC00Ni02OFoiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTM1MiA0MTBoOTYiIHN0cm9rZT0iIzBlOWRiMyIvPjwvZz48L3N2Zz4=',
+    'Gaming Laptops':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzhiNWNmNiIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzhiNWNmNiIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjIyOCIgeT0iMTE4IiB3aWR0aD0iMzQ0IiBoZWlnaHQ9IjI0NiIgcng9IjIwIiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjI1OCIgeT0iMTQ4IiB3aWR0aD0iMjg0IiBoZWlnaHQ9IjE4NiIgcng9IjEwIiBmaWxsPSIjMTYyMzNmIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTQyNiAxNzYgMzY2IDI2MmgzOGwtMTQgNjIgNjYtOTRoLTQwWiIgZmlsbD0iIzhiNWNmNiIgc3Ryb2tlPSIjOGI1Y2Y2IiBzdHJva2Utd2lkdGg9IjEwIi8+CjxwYXRoIGQ9Ik0yMjggMzY0IDE4MiA0MzRxLTggMTQgMTAgMTRoNDE2cTE4IDAgMTAtMTRsLTQ2LTcwWiIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNMjM4IDQ0OGgzMjQiIHN0cm9rZT0iIzhiNWNmNiIgc3Ryb2tlLXdpZHRoPSIxNCIvPgo8cGF0aCBkPSJNMzUyIDM5Mmg5NiIgb3BhY2l0eT0iLjQ1Ii8+PC9nPjwvc3ZnPg==','Monitors':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iI2U3OWEwMCIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iI2U3OWEwMCIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjE3NiIgeT0iMTI4IiB3aWR0aD0iNDQ4IiBoZWlnaHQ9IjI4MiIgcng9IjIyIiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjIwNiIgeT0iMTU4IiB3aWR0aD0iMzg4IiBoZWlnaHQ9IjIwMiIgcng9IjEwIiBmaWxsPSIjZTc5YTAwIiBvcGFjaXR5PSIuMTgiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMjA2IDM2MCAzMzAgMjUwbDc2IDYyIDY0LTQ4IDEyNCA5NloiIGZpbGw9IiNlNzlhMDAiIG9wYWNpdHk9Ii41NSIgc3Ryb2tlPSJub25lIi8+CjxjaXJjbGUgY3g9IjUxNiIgY3k9IjIxMiIgcj0iMjgiIGZpbGw9IiNlNzlhMDAiIHN0cm9rZT0ibm9uZSIvPgo8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzODYiIHI9IjciIGZpbGw9IiMxNjIzM2YiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNNDAwIDQxMHY0Mk0zMDAgNDgwaDIwMCIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=',
+    'Printers':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzViNzE4NiIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzViNzE4NiIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjI5MiIgeT0iODYiIHdpZHRoPSIyMTYiIGhlaWdodD0iMTU4IiByeD0iMTAiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTMyNiAxNDBoMTQ4TTMyNiAxNzhoMTA0IiBvcGFjaXR5PSIuNCIvPgo8cmVjdCB4PSIyMDQiIHk9IjIyMiIgd2lkdGg9IjM5MiIgaGVpZ2h0PSIxNTAiIHJ4PSIyOCIgZmlsbD0iI2ZmZiIvPgo8cGF0aCBkPSJNMjA0IDI4NmgzOTIiIG9wYWNpdHk9Ii4zNSIvPgo8Y2lyY2xlIGN4PSI1NDAiIGN5PSIyNTYiIHI9IjExIiBmaWxsPSIjNWI3MTg2IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTI0OCAyNTZoODgiIHN0cm9rZT0iIzViNzE4NiIvPgo8cmVjdCB4PSIyODgiIHk9IjM0MCIgd2lkdGg9IjIyNCIgaGVpZ2h0PSIxNTAiIHJ4PSI4IiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik0zMjQgMzk2aDE1Mk0zMjQgNDM0aDE1Mk0zMjQgNDcyaDk2IiBvcGFjaXR5PSIuNCIvPjwvZz48L3N2Zz4=','Smartphones':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzBlOWRiMyIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzBlOWRiMyIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjMxNCIgeT0iNzIiIHdpZHRoPSIxNzIiIGhlaWdodD0iNDU2IiByeD0iMzYiIGZpbGw9IiNmZmYiLz4KPHJlY3QgeD0iMzM2IiB5PSIxMDQiIHdpZHRoPSIxMjgiIGhlaWdodD0iMzkyIiByeD0iMjAiIGZpbGw9IiMwZTlkYjMiIG9wYWNpdHk9Ii4xOCIgc3Ryb2tlPSJub25lIi8+CjxjaXJjbGUgY3g9IjQwMCIgY3k9IjI4MiIgcj0iNTgiIGZpbGw9IiMwZTlkYjMiIG9wYWNpdHk9Ii44IiBzdHJva2U9Im5vbmUiLz4KPGNpcmNsZSBjeD0iNDM4IiBjeT0iMzY4IiByPSIzNCIgZmlsbD0iIzBlOWRiMyIgb3BhY2l0eT0iLjQiIHN0cm9rZT0ibm9uZSIvPgo8Y2lyY2xlIGN4PSI0MDAiIGN5PSI4OCIgcj0iMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjM2OCIgeT0iMTE2IiB3aWR0aD0iNjQiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjMTYyMzNmIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTQ4NiAxOTB2NjRNNDg2IDI3NnY0MCIvPjwvZz48L3N2Zz4=',
+    'Tablets':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzFkNGVkOCIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzFkNGVkOCIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjE5OCIgeT0iMTM4IiB3aWR0aD0iNDA0IiBoZWlnaHQ9IjMyNCIgcng9IjMwIiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjIyOCIgeT0iMTY4IiB3aWR0aD0iMzQ0IiBoZWlnaHQ9IjI2NCIgcng9IjE0IiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuMTYiIHN0cm9rZT0ibm9uZSIvPgo8Y2lyY2xlIGN4PSIzNTYiIGN5PSIzMDAiIHI9IjY2IiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuOCIgc3Ryb2tlPSJub25lIi8+CjxjaXJjbGUgY3g9IjQ3MCIgY3k9IjM2MCIgcj0iNDAiIGZpbGw9IiMxZDRlZDgiIG9wYWNpdHk9Ii40IiBzdHJva2U9Im5vbmUiLz4KPGNpcmNsZSBjeD0iNDAwIiBjeT0iMTUzIiByPSI2IiBmaWxsPSIjMTYyMzNmIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTY0MCA0NzAgNTYwIDM1MCIgc3Ryb2tlPSIjMWQ0ZWQ4IiBzdHJva2Utd2lkdGg9IjE2Ii8+CjxwYXRoIGQ9Im01NjAgMzUwLTQgMzAgMjYtMTJaIiBmaWxsPSIjMTYyMzNmIiBzdHJva2U9Im5vbmUiLz48L2c+PC9zdmc+','Cases & Covers':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iI2YwN2MxZiIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iI2YwN2MxZiIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjI5OCIgeT0iNzIiIHdpZHRoPSIyMDQiIGhlaWdodD0iNDU2IiByeD0iNDQiIGZpbGw9IiNmMDdjMWYiIG9wYWNpdHk9Ii4yMiIvPgo8cmVjdCB4PSIzMjIiIHk9Ijk2IiB3aWR0aD0iMTU2IiBoZWlnaHQ9IjQwOCIgcng9IjMyIiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjM0NiIgeT0iMTIyIiB3aWR0aD0iODQiIGhlaWdodD0iODQiIHJ4PSIyNCIgZmlsbD0iI2ZmZiIvPgo8Y2lyY2xlIGN4PSIzNzQiIGN5PSIxNTAiIHI9IjE1IiBmaWxsPSIjMTYyMzNmIiBzdHJva2U9Im5vbmUiLz4KPGNpcmNsZSBjeD0iNDAyIiBjeT0iMTc4IiByPSIxNSIgZmlsbD0iIzE2MjMzZiIgc3Ryb2tlPSJub25lIi8+CjxjaXJjbGUgY3g9IjQwMiIgY3k9IjE0OCIgcj0iNyIgZmlsbD0iI2YwN2MxZiIgc3Ryb2tlPSJub25lIi8+CjxjaXJjbGUgY3g9IjQwMCIgY3k9IjMzMCIgcj0iNTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YwN2MxZiIgc3Ryb2tlLXdpZHRoPSIxNiIvPgo8cGF0aCBkPSJNNTAyIDIwMHY3MiIvPjwvZz48L3N2Zz4=',
+    'Screen Guards':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzBmOWQ2MyIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzBmOWQ2MyIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjI5MiIgeT0iNzIiIHdpZHRoPSIxNzYiIGhlaWdodD0iNDU2IiByeD0iMzYiIGZpbGw9IiNmZmYiLz4KPHJlY3QgeD0iMzE0IiB5PSIxMDQiIHdpZHRoPSIxMzIiIGhlaWdodD0iMzkyIiByeD0iMjAiIGZpbGw9IiMwZjlkNjMiIG9wYWNpdHk9Ii4xNCIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjM0OCIgeT0iMTE2IiB3aWR0aD0iNjQiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjMTYyMzNmIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTQ3MCAzMDBsOTYtMzQgOTYgMzR2ODRjMCA4NC00MiAxMjgtOTYgMTUyLTU0LTI0LTk2LTY4LTk2LTE1MloiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzBmOWQ2MyIvPgo8cGF0aCBkPSJtNTE2IDQwOCAzNiAzNiA2OC03MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMGY5ZDYzIiBzdHJva2Utd2lkdGg9IjI0Ii8+PC9nPjwvc3ZnPg==','Smart TV':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iI2U3OWEwMCIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iI2U3OWEwMCIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjE2OCIgeT0iMTI4IiB3aWR0aD0iNDY0IiBoZWlnaHQ9IjI5MiIgcng9IjIyIiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjE5NiIgeT0iMTU2IiB3aWR0aD0iNDA4IiBoZWlnaHQ9IjIzNiIgcng9IjEwIiBmaWxsPSIjMTYyMzNmIiBzdHJva2U9Im5vbmUiLz4KPGNpcmNsZSBjeD0iNDAwIiBjeT0iMjc0IiByPSI2MiIgZmlsbD0iI2U3OWEwMCIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0zODIgMjQwdjY4bDU4LTM0WiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0yNjggNDIwbC0zNCA2Mk01MzIgNDIwbDM0IDYyIiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg==',
+    'Sound Systems':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzFkNGVkOCIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzFkNGVkOCIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjMwNiIgeT0iODQiIHdpZHRoPSIxODgiIGhlaWdodD0iNDMyIiByeD0iMzQiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iNDAwIiBjeT0iMTc2IiByPSIzOCIgZmlsbD0iI2ZmZiIvPgo8Y2lyY2xlIGN4PSI0MDAiIGN5PSIxNzYiIHI9IjE0IiBmaWxsPSIjMWQ0ZWQ4IiBzdHJva2U9Im5vbmUiLz4KPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzU2IiByPSI3NiIgZmlsbD0iIzFkNGVkOCIgb3BhY2l0eT0iLjE2Ii8+CjxjaXJjbGUgY3g9IjQwMCIgY3k9IjM1NiIgcj0iNDQiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzU2IiByPSIxNyIgZmlsbD0iIzFkNGVkOCIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0zNTYgNDc4aDg4IiBvcGFjaXR5PSIuNCIvPgo8cGF0aCBkPSJNNTYwIDIyMGExMTAgMTEwIDAgMCAxIDAgMTYwTTYwNiAxODJhMTcwIDE3MCAwIDAgMSAwIDIzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQ0ZWQ4IiBzdHJva2Utd2lkdGg9IjE2Ii8+PC9nPjwvc3ZnPg==','Home Theaters':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzhiNWNmNiIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzhiNWNmNiIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjI1MiIgeT0iMTUwIiB3aWR0aD0iMjk2IiBoZWlnaHQ9IjE5NiIgcng9IjE4IiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjI3NiIgeT0iMTc0IiB3aWR0aD0iMjQ4IiBoZWlnaHQ9IjE0OCIgcng9IjgiIGZpbGw9IiMxNjIzM2YiIHN0cm9rZT0ibm9uZSIvPgo8Y2lyY2xlIGN4PSI0MDAiIGN5PSIyNDgiIHI9IjQ0IiBmaWxsPSIjOGI1Y2Y2IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTM4NyAyMjR2NDhsNDItMjRaIiBmaWxsPSIjZmZmIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTMxNiAzNDZsLTI0IDQ2TTQ4NCAzNDZsMjQgNDYiLz4KPHJlY3QgeD0iMTUwIiB5PSIxNTAiIHdpZHRoPSI3MiIgaGVpZ2h0PSIzMDAiIHJ4PSIyMCIgZmlsbD0iI2ZmZiIvPgo8cmVjdCB4PSI1NzgiIHk9IjE1MCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjMwMCIgcng9IjIwIiBmaWxsPSIjZmZmIi8+CjxjaXJjbGUgY3g9IjE4NiIgY3k9IjIxNCIgcj0iMTciIGZpbGw9IiM4YjVjZjYiIHN0cm9rZT0ibm9uZSIvPgo8Y2lyY2xlIGN4PSI2MTQiIGN5PSIyMTQiIHI9IjE3IiBmaWxsPSIjOGI1Y2Y2IiBzdHJva2U9Im5vbmUiLz4KPGNpcmNsZSBjeD0iMTg2IiBjeT0iMzMwIiByPSIyNiIgZmlsbD0ibm9uZSIvPgo8Y2lyY2xlIGN4PSI2MTQiIGN5PSIzMzAiIHI9IjI2IiBmaWxsPSJub25lIi8+CjxyZWN0IHg9IjI4MiIgeT0iNDI0IiB3aWR0aD0iMjM2IiBoZWlnaHQ9IjM2IiByeD0iMTgiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iNDAwIiBjeT0iNDQyIiByPSI4IiBmaWxsPSIjOGI1Y2Y2IiBzdHJva2U9Im5vbmUiLz48L2c+PC9zdmc+',
+    'Photo Cameras':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzhiNWNmNiIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzhiNWNmNiIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0zMTggMTk2bDIyLTQwaDEyMGwyMiA0MCIvPgo8cmVjdCB4PSIxOTIiIHk9IjE5NiIgd2lkdGg9IjQxNiIgaGVpZ2h0PSIyNTIiIHJ4PSIzOCIgZmlsbD0iI2ZmZiIvPgo8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMjIiIHI9Ijk2IiBmaWxsPSIjOGI1Y2Y2IiBvcGFjaXR5PSIuMTYiLz4KPGNpcmNsZSBjeD0iNDAwIiBjeT0iMzIyIiByPSI2NCIgZmlsbD0iI2ZmZiIvPgo8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMjIiIHI9IjMyIiBmaWxsPSIjMTYyMzNmIiBzdHJva2U9Im5vbmUiLz4KPGNpcmNsZSBjeD0iMzg4IiBjeT0iMzA4IiByPSIxMCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjIzMiIgeT0iMjM0IiB3aWR0aD0iNTgiIGhlaWdodD0iMzAiIHJ4PSI4IiBmaWxsPSIjOGI1Y2Y2IiBzdHJva2U9Im5vbmUiLz4KPGNpcmNsZSBjeD0iNTQ4IiBjeT0iMjUwIiByPSIxMyIgZmlsbD0iIzhiNWNmNiIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0yNTIgMTk2di0yMmg2NHYyMiIvPjwvZz48L3N2Zz4=','Video Cameras':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzViNzE4NiIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzViNzE4NiIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxyZWN0IHg9IjE3NiIgeT0iMjEwIiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjIwMCIgcng9IjM0IiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik01MDYgMjUybDExOC01MnYyMjBsLTExOC01MloiIGZpbGw9IiNmZmYiLz4KPGNpcmNsZSBjeD0iMzMwIiBjeT0iMzEwIiByPSI2NiIgZmlsbD0iIzViNzE4NiIgb3BhY2l0eT0iLjE4Ii8+CjxjaXJjbGUgY3g9IjMzMCIgY3k9IjMxMCIgcj0iMzQiIGZpbGw9IiMxNjIzM2YiIHN0cm9rZT0ibm9uZSIvPgo8Y2lyY2xlIGN4PSIzMTgiIGN5PSIyOTgiIHI9IjkiIGZpbGw9IiNmZmYiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNMjQwIDIxMHYtNDRoMTYwdjQ0IiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9IjIyNiIgY3k9IjI1NiIgcj0iMTIiIGZpbGw9IiNlMDQ0M2EiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNNDMwIDI2Mmg0NE00MzAgMzAwaDQ0IiBvcGFjaXR5PSIuNCIvPgo8cGF0aCBkPSJNMjgyIDQxMGwtMzAgNzRNMzg0IDQxMGwzMCA3NE0zMzMgNDEwdjc0Ii8+PC9nPjwvc3ZnPg==',
+    'DSLR Cameras':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iI2Q2NDA4ZiIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iI2Q2NDA4ZiIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0zMzAgMTg4bDM0LTU4aDcybDM0IDU4IiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjE3OCIgeT0iMTg4IiB3aWR0aD0iNDQ0IiBoZWlnaHQ9IjI3MiIgcng9IjQyIiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xNzggMjYwaDcwTTU1MiAxODh2MjcyIiBvcGFjaXR5PSIuMzUiLz4KPGNpcmNsZSBjeD0iNDA0IiBjeT0iMzI0IiByPSIxMTgiIGZpbGw9IiMxNjIzM2YiLz4KPGNpcmNsZSBjeD0iNDA0IiBjeT0iMzI0IiByPSI5MiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSJub25lIi8+CjxjaXJjbGUgY3g9IjQwNCIgY3k9IjMyNCIgcj0iNjYiIGZpbGw9IiNkNjQwOGYiIG9wYWNpdHk9Ii4yNSIgc3Ryb2tlPSJub25lIi8+CjxjaXJjbGUgY3g9IjQwNCIgY3k9IjMyNCIgcj0iMzgiIGZpbGw9IiMxNjIzM2YiIHN0cm9rZT0ibm9uZSIvPgo8Y2lyY2xlIGN4PSIzODgiIGN5PSIzMDYiIHI9IjEyIiBmaWxsPSIjZmZmIiBzdHJva2U9Im5vbmUiLz4KPGNpcmNsZSBjeD0iNTg2IiBjeT0iMjM4IiByPSIxNCIgZmlsbD0iI2Q2NDA4ZiIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjIxNCIgeT0iMjIyIiB3aWR0aD0iNTIiIGhlaWdodD0iMjYiIHJ4PSI4IiBmaWxsPSIjZDY0MDhmIiBzdHJva2U9Im5vbmUiLz48L2c+PC9zdmc+','Earbuds':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzBmOWQ2MyIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzBmOWQ2MyIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0zMTYgMjUyYy01MiAwLTg0LTM2LTg0LTgyIDAtNDAgMjgtNzIgNjYtNzIgMzAgMCA1MiAxNiA2NCA0MGwxMCAxMTRaIiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik00ODQgMjUyYzUyIDAgODQtMzYgODQtODIgMC00MC0yOC03Mi02Ni03Mi0zMCAwLTUyIDE2LTY0IDQwbC0xMCAxMTRaIiBmaWxsPSIjZmZmIi8+CjxjaXJjbGUgY3g9IjI5MiIgY3k9IjE2OCIgcj0iMjIiIGZpbGw9IiMwZjlkNjMiIHN0cm9rZT0ibm9uZSIvPgo8Y2lyY2xlIGN4PSI1MDgiIGN5PSIxNjgiIHI9IjIyIiBmaWxsPSIjMGY5ZDYzIiBzdHJva2U9Im5vbmUiLz4KPHJlY3QgeD0iMjQ4IiB5PSIyNjIiIHdpZHRoPSIzMDQiIGhlaWdodD0iMjMyIiByeD0iNjQiIGZpbGw9IiNmZmYiLz4KPHBhdGggZD0iTTI0OCAzMzBoMzA0IiBvcGFjaXR5PSIuMzUiLz4KPGNpcmNsZSBjeD0iNDAwIiBjeT0iNDEyIiByPSIxMyIgZmlsbD0iIzBmOWQ2MyIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==',
+    'Over-Ear Headphones':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzViNzE4NiIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzViNzE4NiIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0yMzggNDIwVjMwMGExNjIgMTYyIDAgMCAxIDMyNCAwdjEyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyNiIvPgo8cGF0aCBkPSJNMjM4IDQyMFYzMDBhMTYyIDE2MiAwIDAgMSAzMjQgMHYxMjAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzViNzE4NiIgc3Ryb2tlLXdpZHRoPSIxMCIgb3BhY2l0eT0iLjU1Ii8+CjxyZWN0IHg9IjE4NiIgeT0iMzMwIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjE3MiIgcng9IjUyIiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjUxMCIgeT0iMzMwIiB3aWR0aD0iMTA0IiBoZWlnaHQ9IjE3MiIgcng9IjUyIiBmaWxsPSIjZmZmIi8+CjxyZWN0IHg9IjIxNiIgeT0iMzY2IiB3aWR0aD0iNDQiIGhlaWdodD0iMTAwIiByeD0iMjIiIGZpbGw9IiM1YjcxODYiIG9wYWNpdHk9Ii41NSIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjU0MCIgeT0iMzY2IiB3aWR0aD0iNDQiIGhlaWdodD0iMTAwIiByeD0iMjIiIGZpbGw9IiM1YjcxODYiIG9wYWNpdHk9Ii41NSIgc3Ryb2tlPSJub25lIi8+PC9nPjwvc3ZnPg==',
+    'Bluetooth Headsets':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzFkNGVkOCIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzFkNGVkOCIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0yMzggNDAwVjI4NmExNjIgMTYyIDAgMCAxIDMyNCAwdjExNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIyNiIvPgo8cmVjdCB4PSIxODYiIHk9IjMxMiIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIxNjQiIHJ4PSI1MiIgZmlsbD0iI2ZmZiIvPgo8cmVjdCB4PSI1MTAiIHk9IjMxMiIgd2lkdGg9IjEwNCIgaGVpZ2h0PSIxNjQiIHJ4PSI1MiIgZmlsbD0iI2ZmZiIvPgo8cmVjdCB4PSIyMTYiIHk9IjM0NiIgd2lkdGg9IjQ0IiBoZWlnaHQ9Ijk2IiByeD0iMjIiIGZpbGw9IiMxZDRlZDgiIG9wYWNpdHk9Ii41NSIgc3Ryb2tlPSJub25lIi8+CjxyZWN0IHg9IjU0MCIgeT0iMzQ2IiB3aWR0aD0iNDQiIGhlaWdodD0iOTYiIHJ4PSIyMiIgZmlsbD0iIzFkNGVkOCIgb3BhY2l0eT0iLjU1IiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTU2MiA0NzZjMCA0NC0zNiA2Ni05NiA2NiIgZmlsbD0ibm9uZSIvPgo8cmVjdCB4PSIzOTIiIHk9IjUxOCIgd2lkdGg9Ijg2IiBoZWlnaHQ9IjQyIiByeD0iMjEiIGZpbGw9IiMxZDRlZDgiLz4KPHBhdGggZD0ibTcgNyAxMCAxMC01IDVWMmw1IDVMNyAxNyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjA0LDExNikgc2NhbGUoNy4yKSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMWQ0ZWQ4IiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4=',
+    'Smart Watches':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iI2UwOGE2MyIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iI2UwOGE2MyIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0zNDggMTc4bDEwLTk2cTItMTggMjAtMThoNDRxMTggMCAyMCAxOGwxMCA5Nk0zNDggNDIybDEwIDk2cTIgMTggMjAgMThoNDRxMTggMCAyMC0xOGwxMC05NiIgZmlsbD0iI2UwOGE2MyIgb3BhY2l0eT0iLjQ1Ii8+CjxyZWN0IHg9IjMwNCIgeT0iMTY4IiB3aWR0aD0iMTkyIiBoZWlnaHQ9IjI2NCIgcng9IjU4IiBmaWxsPSIjMTYyMzNmIi8+CjxyZWN0IHg9IjMyOCIgeT0iMTkyIiB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjIxNiIgcng9IjQwIiBmaWxsPSIjMWYyYzRkIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTQwMCAyNTJ2NThsNDIgMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxNiIvPgo8Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMTAiIHI9IjEwIiBmaWxsPSIjZTA4YTYzIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTQwMCAyMTR2MTRNNDAwIDM3MnYxNE0zNDggMzAwaDE0TTQzOCAzMDBoMTQiIHN0cm9rZT0iIzhmYTNjOCIgc3Ryb2tlLXdpZHRoPSIxMCIvPgo8cGF0aCBkPSJNNDk2IDI1MmgyMk00OTYgMzMwaDE2IiBzdHJva2Utd2lkdGg9IjE2Ii8+PC9nPjwvc3ZnPg==','Fitness Trackers':'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iNjAwIiB2aWV3Qm94PSIwIDAgODAwIDYwMCI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI2MDAiIGZpbGw9IiNmM2Y1ZjgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzMDAiIHI9IjIxMiIgZmlsbD0iIzBmOWQ2MyIgb3BhY2l0eT0iLjEwIi8+PGNpcmNsZSBjeD0iNjEyIiBjeT0iMTE4IiByPSI1NCIgZmlsbD0iIzBmOWQ2MyIgb3BhY2l0eT0iLjEyIi8+PGVsbGlwc2UgY3g9IjQwMCIgY3k9IjUyNCIgcng9IjE4MCIgcnk9IjE2IiBmaWxsPSIjMTYyMzNmIiBvcGFjaXR5PSIuMDgiLz48ZyBzdHJva2U9IiMxNjIzM2YiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGQ9Ik0zNTYgMTkwbDgtMTA4cTItMTggMjAtMThoMzJxMTggMCAyMCAxOGw4IDEwOE0zNTYgNDEwbDggMTA4cTIgMTggMjAgMThoMzJxMTggMCAyMC0xOGw4LTEwOCIgZmlsbD0iIzE2MjMzZiIgb3BhY2l0eT0iLjg4Ii8+CjxyZWN0IHg9IjMyMiIgeT0iMTc2IiB3aWR0aD0iMTU2IiBoZWlnaHQ9IjI0OCIgcng9Ijc4IiBmaWxsPSIjMTYyMzNmIi8+CjxyZWN0IHg9IjM0MiIgeT0iMTk2IiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjIwOCIgcng9IjU4IiBmaWxsPSIjMWYyYzRkIiBzdHJva2U9Im5vbmUiLz4KPHBhdGggZD0iTTM1NiAzNDRoMzBsMTQtMzQgMjAgNjYgMTQtMzJoMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBmOWQ2MyIgc3Ryb2tlLXdpZHRoPSIxNSIvPgo8cGF0aCBkPSJNNDAwIDI2MmMtOC0xNi0zNC0xOC00Mi0yLTcgMTQgMiAzMCA0MiA1MiA0MC0yMiA0OS0zOCA0Mi01Mi04LTE2LTM0LTE0LTQyIDJaIiBmaWxsPSIjZTA0NDNhIiBzdHJva2U9Im5vbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAsLTYpIHNjYWxlKC45MikgdHJhbnNsYXRlKDM0LDIwKSIvPjwvZz48L3N2Zz4='};
   // Eight logo tiles: the brands on the reference All Brands page
 // (prime-electronics-1.demo-20.droggol.com/shop/all-brands), in its
 // order. Each logo is that page's own brand image, saved locally as a
@@ -3173,9 +3206,31 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
     const st={name,el,grid,filters,cards:[...grid.querySelectorAll('.product-card')],
       heading:el.querySelector('.shop-toolbar h1'),sort:el.querySelector('.shop-toolbar select'),
       loadMore:el.querySelector('.load-more'),shown:PAGE_SIZE,
+      strip:el.querySelector('.cat-strip'),stripKey:undefined,
       context:{category:null,sub:null}};
     shopPages[name]=st;
     buildFilters(st);
+    // The strip's main categories and their pictures, as authored, so
+    // renderStrip can put them back whenever All Products is chosen.
+    st.stripMain=st.strip?[...st.strip.querySelectorAll('a[data-category]')]
+      .map(a=>({cat:a.dataset.category,img:a.querySelector('img')?.getAttribute('src')||''})):[];
+    // A strip tap is a filter choice on this page, not a trip to another
+    // one: a main category swaps the strip to its subcategories, a
+    // subcategory selects itself in the filter and shows its products,
+    // and tapping the active one steps back a level. Other filters
+    // (brand, colour…) stay as they are, exactly as a filter radio does.
+    st.strip?.addEventListener('click',e=>{
+      const a=e.target.closest('a[data-strip-cat]');
+      if(!a)return;
+      e.preventDefault();e.stopPropagation();
+      const cat=a.dataset.stripCat,sub=a.dataset.stripSub||null;
+      const same=st.context.category===cat&&st.context.sub===sub;
+      if(same&&sub)setCategory(st,cat,null);
+      else if(same)setCategory(st,null,null);
+      else setCategory(st,cat,sub);
+      st.shown=PAGE_SIZE;
+      applyFilters(st);
+    });
     // The phone's Filters button carries how many choices are active.
     st.filtersBtn=el.querySelector('[data-open-filters]');
     if(st.filtersBtn&&!st.filtersBtn.querySelector('.filters-badge')){
@@ -3193,16 +3248,7 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
       const box=e.target.closest('input[type=checkbox],input[data-cat-radio]');
       if(!box)return;
       if(box.hasAttribute('data-cat-radio')){
-        st.context={category:box.value||null,sub:box.dataset.sub||null};
-        // Choosing a subcategory keeps its parent open, so the choice
-        // never hides inside a collapsed group.
-        if(st.context.sub)expandCategory(st,st.context.category);
-        renderSubcatChips(st);
-        const banner=st.el.querySelector('.category-banner');
-        if(banner&&st.context.category){
-          const h=banner.querySelector('h2');if(h)h.textContent=st.context.category;
-          const img=banner.querySelector('img');if(img&&CATEGORY_IMG[st.context.category])img.src=CATEGORY_IMG[st.context.category];
-        }
+        setCategory(st,box.value||null,box.dataset.sub||null);
       }
       st.shown=PAGE_SIZE;
       applyFilters(st);
@@ -3233,10 +3279,25 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
       st.shown+=PAGE_SIZE;applyFilters(st);
     });
   });
-  function expandCategory(st,category){
-    const group=[...st.filters.querySelectorAll('.cat-group')].find(g=>g.dataset.catGroup===category);
-    const subs=group?.querySelector('.cat-subs');
-    if(subs){subs.hidden=false;group.querySelector('.cat-expand')?.setAttribute('aria-expanded','true');}
+  // The chosen category's group is the open one in the filter, so the
+  // strip, the filter and the products always tell the same story; All
+  // Products closes every group again. Peeking at another group with
+  // its chevron is left alone until the choice itself changes.
+  function syncCategoryGroups(st){
+    st.filters.querySelectorAll('.cat-group').forEach(group=>{
+      const open=group.dataset.catGroup===st.context.category;
+      const subs=group.querySelector('.cat-subs');
+      if(subs)subs.hidden=!open;
+      group.querySelector('.cat-expand')?.setAttribute('aria-expanded',String(open));
+    });
+  }
+  function syncBanner(st){
+    const banner=st.el.querySelector('.category-banner');
+    if(!banner)return;
+    const h=banner.querySelector('h2');
+    if(h)h.textContent=st.context.sub||st.context.category||'All Products';
+    const img=banner.querySelector('img');
+    if(img&&st.context.category&&CATEGORY_IMG[st.context.category])img.src=CATEGORY_IMG[st.context.category];
   }
   function selected(st,group){
     return [...st.filters.querySelectorAll('input[data-filter-group="'+group+'"]:checked')].map(b=>b.dataset.filterValue);
@@ -3292,8 +3353,9 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
       r.checked=sub?(r.dataset.sub===sub&&r.value===category)
         :category?(!r.dataset.sub&&r.value===category):r.value==='';
     });
-    if(sub)expandCategory(st,category);
+    syncCategoryGroups(st);
     renderSubcatChips(st);
+    syncBanner(st);
   }
   function applyFilters(st){
     const ordered=sortCards(st);
@@ -3335,13 +3397,48 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
     st.pill.querySelectorAll('.active-filter button').forEach((btn,i)=>{
       btn.addEventListener('click',()=>{choices[i].clear();st.shown=PAGE_SIZE;applyFilters(st);});
     });
+    renderStrip(st);
     markChips(st);
   }
+  // The Categories strip follows the choice: All Products (and a main
+  // category with no subcategories, like Others) shows the main
+  // categories; a chosen main category swaps the strip to its
+  // subcategories, with the chosen one marked. The row is only rebuilt
+  // when that swap happens, so its scroll position survives picking a
+  // subcategory further along it.
+  function renderStrip(st){
+    if(!st.strip)return;
+    const entry=FILTER_CATS.find(([c])=>c===st.context.category);
+    const subs=entry?entry[2]:[];
+    const key=subs.length?st.context.category:'';
+    if(st.stripKey!==key){
+      st.stripKey=key;
+      const href='#/'+st.name;
+      const item=(cat,sub,img,label)=>'<a href="'+href+'" data-strip-cat="'+esc(cat)+'"'
+        +(sub?' data-strip-sub="'+esc(sub)+'" data-subcategory="'+esc(sub)+'"'
+             :' data-category="'+esc(cat)+'"')
+        +'><img src="'+esc(img)+'" alt=""><span>'+esc(label)+'</span></a>';
+      st.strip.innerHTML=key
+        ?subs.map(([sub])=>item(st.context.category,sub,
+            SUB_STRIP_IMG[sub]||CATEGORY_IMG[st.context.category]||'',sub)).join('')
+        :st.stripMain.map(m=>item(m.cat,null,m.img||CATEGORY_IMG[m.cat]||'',m.cat)).join('');
+      st.strip.scrollLeft=0;
+      // Let the arrows and progress rail re-measure the new row.
+      st.strip.dispatchEvent(new Event('scroll'));
+    }
+    st.strip.querySelectorAll('a[data-strip-cat]').forEach(a=>{
+      const active=a.dataset.stripCat===st.context.category
+        &&(a.dataset.stripSub||null)===st.context.sub;
+      a.classList.toggle('active',active);
+      if(active)a.setAttribute('aria-current','true');
+      else a.removeAttribute('aria-current');
+    });
+  }
   function markChips(st){
-    st.el.querySelectorAll('.chips a[href="#/category"]').forEach(a=>{
+    st.el.querySelectorAll('.chips:not(.cat-strip) a[href="#/category"]').forEach(a=>{
       a.classList.toggle('active',!!st.context.category&&st.context.category===linkTarget(a)?.cat&&!linkTarget(a)?.sub);
     });
-    st.el.querySelectorAll('.chips a[href="#/subcategory"]').forEach(a=>{
+    st.el.querySelectorAll('.chips:not(.cat-strip) a[href="#/subcategory"]').forEach(a=>{
       a.classList.toggle('active',!!st.context.sub&&linkTarget(a)?.sub===st.context.sub);
     });
   }
@@ -3363,11 +3460,6 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
     setCategory(st,category,sub);
     if(st.sort)st.sort.value='Featured';
     st.shown=PAGE_SIZE;
-    const banner=st.el.querySelector('.category-banner');
-    if(banner&&category){
-      const h=banner.querySelector('h2');if(h)h.textContent=category;
-      const img=banner.querySelector('img');if(img&&CATEGORY_IMG[category])img.src=CATEGORY_IMG[category];
-    }
     applyFilters(st);
   }
   function resetFilters(st){
