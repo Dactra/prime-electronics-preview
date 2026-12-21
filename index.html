@@ -1255,13 +1255,14 @@ h2{font-size:26px}
 
 /* ===== Phone layout, rebuilt from the reference screenshots =====
    Blue delivery strip, sticky Prime header (search / cart / menu), two-
-   column category and product cards with a three-dot sheet, a fixed
+   column category and product cards with an animated menu icon that
+   opens the product sheet from the picture's lower corner, a fixed
    Filters | Featured bar over the bottom navigation, Quick Access behind
    the blue circle, a full search overlay, and the Categories list that
    leads to the big coloured category rows. Everything here lives inside
    the phone breakpoint, so desktop and tablet keep the approved design. */
-.m-utility,.m-icon-btn,.m-shop-head,.m-fav,.m-cat-count,.m-see-all,.m-dots,
-.m-shopbar,.m-backdrop,.m-sheet,.m-search,.m-screen,.category-grid .m-cat-count{display:none}
+.m-utility,.m-icon-btn,.m-shop-head,.m-fav,.m-cat-count,.m-see-all,.m-card-menu,
+.m-shopbar,.m-backdrop,.m-sheet,.m-search,.m-screen,.m-swipe,.category-grid .m-cat-count{display:none}
 
 @media(max-width:767.98px){
 body{padding-bottom:calc(72px + var(--safe-bottom))}
@@ -1345,10 +1346,10 @@ section:has(>.category-grid) .section-head{display:none}
   border-radius:999px;background:#1d4ed8;color:#fff;font-size:11.5px;font-weight:700}
 .m-shop-tools .has-filters .filters-badge{display:grid}
 
-/* Product cards: badge, three dots, category + rating, name, price, colours */
+/* Product cards: badge, menu icon, category + rating, name, price, colours */
 .grid-5,.grid-4,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .product-card{border:1px solid #e3e6eb;border-radius:10px;overflow:hidden}
-.product-media{background:#f5f5f5}
+.product-media{background:#f5f5f5;container-type:inline-size}
 .product-media .img-primary,.product-media .img-alt{aspect-ratio:1/.92;background:#f5f5f5}
 .product-media .actions,.product-media .discount,.add-to-cart-bar:not(.notify-bar){display:none}
 .product-media .tag{top:12px;left:12px;z-index:4;font-family:"Poppins","Alexandria",Arial,sans-serif;
@@ -1356,10 +1357,47 @@ section:has(>.category-grid) .section-head{display:none}
 [dir="rtl"] .product-media .tag{left:auto;right:12px}
 .tag.trending{background:#f6a66b;color:#fff}
 .tag.exclusive{background:#1d9db4;color:#fff}
-.m-dots{position:absolute;top:10px;inset-inline-end:10px;z-index:6;display:grid;place-items:center;
-  width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#fff;color:#111827;cursor:pointer;
-  box-shadow:0 2px 10px rgba(15,23,42,.14)}
-.m-dots svg{width:20px;height:20px}
+/* The product menu lives in the picture's lower inline-end corner (the
+   green circle in the user's screenshot), not up beside the badge. The
+   picture is 92% as tall as it is wide, so 92cqw is its bottom edge
+   whatever the card width -- which is what keeps the icon on the picture
+   itself on a sold-out card too, clear of the OUT OF STOCK ribbon and the
+   Notify Me bar stacked underneath it, and clear of the rating below.
+   The button keeps a 46px tap target around a smaller 38px blue face.
+   The drawing is a little list under an upward chevron: rows to choose
+   from, opening the way the sheet itself rises. The motion rests for most
+   of its cycle, then the face lifts a few pixels and settles, with the
+   chevron leading it slightly; cards take turns through --m-menu-delay,
+   so a full grid never bobs in unison. */
+.m-card-menu{position:absolute;bottom:4px;top:calc(92cqw - 50px);inset-inline-end:4px;z-index:6;
+  display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:50%;
+  background:none;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.m-card-menu-face{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  background:#1d4ed8;border:2px solid #fff;box-shadow:0 3px 10px rgba(15,23,42,.28);
+  animation:mMenuLift 3.2s ease-in-out var(--m-menu-delay,0s) infinite;will-change:transform}
+.m-card-menu svg{width:22px;height:22px;overflow:visible}
+[dir="rtl"] .m-card-menu svg{transform:scaleX(-1)}
+.m-card-menu .m-menu-chev{animation:mMenuChev 3.2s ease-in-out var(--m-menu-delay,0s) infinite}
+.m-card-menu:active .m-card-menu-face{animation:none;transform:scale(.9);background:#1e40af}
+.m-card-menu:focus-visible{outline:3px solid #93c5fd;outline-offset:-1px}
+body.m-lock .m-card-menu-face,body.m-lock .m-card-menu .m-menu-chev{animation-play-state:paused}
+@keyframes mMenuLift{
+  0%,58%,100%{transform:translateY(0)}
+  68%{transform:translateY(-3.5px)}
+  78%{transform:translateY(0)}
+  86%{transform:translateY(-1.8px)}
+  93%{transform:translateY(0)}
+}
+@keyframes mMenuChev{
+  0%,58%,100%{transform:translateY(0)}
+  68%{transform:translateY(-1.6px)}
+  78%{transform:translateY(0)}
+  86%{transform:translateY(-.8px)}
+  93%{transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+.m-card-menu-face,.m-card-menu .m-menu-chev{animation:none}
+}
 .notify-bar{margin:10px 10px 2px;border-radius:8px}
 .product-body{padding:12px 12px 14px;display:flex;flex-direction:column}
 .product-body .meta{font-size:12.5px;color:#4b5563;align-items:center}
@@ -1434,6 +1472,45 @@ body.m-on-shop .mobile-nav{border-radius:0;box-shadow:none}
 .mobile-nav .m-circle{justify-self:center;align-self:center;width:60px;height:60px;min-height:60px;border-radius:50%;
   background:#1d4ed8;color:#fff;padding:0;box-shadow:0 8px 20px rgba(29,78,216,.35)}
 .mobile-nav .m-circle svg{width:27px;height:27px}
+/* The first tab always points at the other place -- Shop while you're on
+   Home, Home everywhere else -- so it never wears the "you are here" blue.
+   When it changes sides it gives one small pop, enough to notice the swap
+   without turning the bar into a toy. */
+.mobile-nav .m-nav-pop svg{animation:mNavPop .34s cubic-bezier(.22,1.2,.36,1)}
+@keyframes mNavPop{0%{transform:scale(.6) translateY(3px);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.mobile-nav .m-nav-pop svg{animation:none}}
+
+/* Swipe back / forward, the Android way: an arrow circle is pulled in from
+   the edge your finger is moving away from, grows as the swipe becomes
+   committed, and only lets go of the page past the threshold. With nowhere
+   to go it stays grey and resists, so the gesture never promises a page
+   that isn't in the history. */
+html,body{overscroll-behavior-x:none}
+/* Vertical panning and pinch stay with the browser, horizontal drags come
+   to the page -- otherwise Chrome can claim a sideways swipe for scrolling
+   and cancel the touch before the arrow ever appears. Rows that genuinely
+   scroll sideways keep both axes, and the script leaves their touches
+   alone as well. */
+body{touch-action:pan-y pinch-zoom}
+.chips.cat-strip{touch-action:pan-x pan-y pinch-zoom}
+.m-swipe{position:fixed;left:0;top:50%;z-index:620;display:grid;place-items:center;
+  width:48px;height:48px;border-radius:50%;background:#1d4ed8;color:#fff;border:2px solid #fff;
+  box-shadow:0 6px 18px rgba(15,23,42,.3);opacity:0;pointer-events:none;will-change:transform,opacity}
+.m-swipe svg{width:23px;height:23px}
+.m-swipe.is-forward{left:auto;right:0}
+.m-swipe.is-forward svg{transform:scaleX(-1)}
+.m-swipe.is-blocked{background:#9aa1ad}
+.m-swipe.is-ready{background:#1e40af}
+.m-swipe.is-settling{transition:transform .2s ease,opacity .2s ease}
+body.m-swipe-nav{overflow-x:clip}
+.m-page-in-back{animation:mPageBack .27s ease-out}
+.m-page-in-forward{animation:mPageForward .27s ease-out}
+@keyframes mPageBack{from{transform:translateX(-22px);opacity:.35}to{transform:none;opacity:1}}
+@keyframes mPageForward{from{transform:translateX(22px);opacity:.35}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){
+.m-page-in-back,.m-page-in-forward{animation:none}
+.m-swipe.is-settling{transition:none}
+}
 
 /* Sheets (product actions, Quick Access, menu, sort) */
 .m-backdrop{position:fixed;inset:0;z-index:440;background:rgba(17,24,39,.48);opacity:0;transition:opacity .22s}
@@ -1476,7 +1553,7 @@ body.m-on-shop .mobile-nav{border-radius:0;box-shadow:none}
 .m-action.m-blue{color:#1d4ed8;font-weight:700}
 .m-action:active{background:#f5f9ff}
 .m-action .m-check{margin-inline-start:auto;color:#1d4ed8;font-weight:700}
-/* Similar Products: a second sheet over the three-dot menu, listing the
+/* Similar Products: a second sheet over the product menu, listing the
    shop's other products from the same category. Rows rather than a grid,
    because the preview categories hold one to three other products and a
    half-empty grid row would read as something missing. */
@@ -3913,12 +3990,18 @@ window.addEventListener('scroll',()=>{
     search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.2-4.2"/></svg>',
     burger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg>',
     home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9v11h13V9"/><path d="M9.5 20v-6h5v6"/></svg>',
+    // A storefront, not a bag or a cart: the tab goes to the shop itself,
+    // and the cart already lives in the header.
+    shop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5 5.5 3.5h13l2 4"/><path d="M3.5 7.5c0 1.9 1.3 3.2 2.9 3.2 1.2 0 2.2-.7 2.8-1.8.6 1.1 1.6 1.8 2.8 1.8s2.2-.7 2.8-1.8c.6 1.1 1.6 1.8 2.8 1.8 1.6 0 2.9-1.3 2.9-3.2"/><path d="M5.5 13.2V20.5h13v-7.3"/><path d="M10 20.5v-4.2h4v4.2"/></svg>',
     heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5C7 16.5 3 13.3 3 9.6 3 7 5 5 7.5 5c1.7 0 3.4 1 4.5 2.6C13.1 6 14.8 5 16.5 5 19 5 21 7 21 9.6c0 3.7-4 6.9-9 10.9Z"/></svg>',
     user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>',
     grid9:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+[5,12,19].map(y=>[5,12,19].map(x=>'<circle cx="'+x+'" cy="'+y+'" r="1.9"/>').join('')).join('')+'</svg>',
     funnel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5h17l-6.7 7.8v5L10.2 20v-7.2Z"/></svg>',
     sort:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h4M17 5v13M13.5 14.5 17 18l3.5-3.5"/></svg>',
-    dots:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>',
+    // A short list under an upward chevron, so the control reads as the
+    // product's menu and hints at the sheet rising from the bottom. The
+    // chevron carries its own class because it leads the lift animation.
+    cardMenu:'<span class="m-card-menu-face" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="m-menu-chev" d="m6.5 9.5 5.5-4.2 5.5 4.2"/><circle cx="4.8" cy="14.5" r="1.25" fill="currentColor" stroke="none"/><path d="M8.6 14.5h10.6"/><circle cx="4.8" cy="19.2" r="1.25" fill="currentColor" stroke="none"/><path d="M8.6 19.2h7.2"/></svg></span>',
     cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M2.5 3.5h2l2.6 11.9a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L19.5 7H6"/></svg>',
     eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
     compare:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>',
@@ -4144,7 +4227,7 @@ window.addEventListener('scroll',()=>{
   const nav=$('.mobile-nav');
   if(nav){
     nav.innerHTML=
-      '<a href="#/home-1" data-m-nav="home-1">'+I.home+'<span>Home</span></a>'
+      '<a href="#/shop" data-m-toggle>'+I.shop+'<span>Shop</span></a>'
       +'<button type="button" data-m-nav-search>'+I.search+'<span>Search</span></button>'
       +'<button type="button" class="m-circle" data-m-quick aria-label="Quick Access">'+I.grid9+'</button>'
       +'<a href="#/wishlist" data-m-nav="wishlist">'+I.heart+'<span>Wishlist</span></a>'
@@ -4244,7 +4327,7 @@ window.addEventListener('scroll',()=>{
     document.body.classList.add('m-lock');
   });
 
-  /* ---------- three dots on every product card ---------- */
+  /* ---------- the animated menu icon on every product card ---------- */
   const prodSheet=make('m-sheet','<div class="m-sheet-grab"></div><div data-m-prod></div>');
   const simSheet=make('m-sheet m-sim-sheet','<div class="m-sheet-grab"></div><div data-m-sim></div>');
   // One star drawing for the menu header and the similar rows, so a rating
@@ -4375,14 +4458,17 @@ window.addEventListener('scroll',()=>{
     simSheet.scrollTop=0;
     showSheet(simSheet);
   }
-  $$('.product-card .product-media').forEach(media=>{
+  $$('.product-card .product-media').forEach((media,i)=>{
     const card=media.closest('.product-card');
-    const dots=document.createElement('button');
-    dots.type='button';dots.className='m-dots';
-    dots.setAttribute('aria-label','Product actions: '+(card._p?.title||'Product'));
-    dots.innerHTML=I.dots;
-    dots.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openProductSheet(card);});
-    media.appendChild(dots);
+    const menu=document.createElement('button');
+    menu.type='button';menu.className='m-card-menu';
+    menu.setAttribute('aria-label','Product actions: '+(card._p?.title||'Product'));
+    menu.innerHTML=I.cardMenu;
+    // Cards take turns lifting, in a short wave across the grid, rather
+    // than every icon on screen moving at the same moment.
+    menu.style.setProperty('--m-menu-delay',((i%8)*.4)+'s');
+    menu.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openProductSheet(card);});
+    media.appendChild(menu);
   });
 
   /* ---------- search overlay ---------- */
@@ -4494,13 +4580,176 @@ window.addEventListener('scroll',()=>{
   searchBtn.addEventListener('click',openSearch);
   nav?.querySelector('[data-m-nav-search]')?.addEventListener('click',openSearch);
 
+  /* ---------- swipe right to go back, swipe left to go forward ----------
+     The preview keeps its own page history, because the browser's would
+     happily swipe the shopper clean out of the preview to whatever site
+     came before it, and because a grey, resisting arrow needs to know
+     whether there's actually a page in that direction. Every entry also
+     remembers where the page was scrolled to, so going back lands where
+     you left off rather than at the top.
+
+     The gesture gives way to everything that owns a horizontal drag of its
+     own: a row that really scrolls sideways (the categories strip, the
+     gallery thumbs) keeps the touch outright, as do fields, sliders and
+     the fixed bars. A drag that starts out mostly vertical is a scroll and
+     stays one. What's left -- a clear horizontal swipe over the page --
+     pulls the arrow in, and an open sheet, filter popup, search or dialog
+     is what "back" closes first, exactly as it would on Android. */
+  const swipeHistory=[{hash:location.hash||'#/home-1',y:window.scrollY}];
+  let swipeIndex=0,swipePending=null;
+  const saveScroll=()=>{const e=swipeHistory[swipeIndex];
+    if(e&&e.hash===(location.hash||'#/home-1'))e.y=window.scrollY;};
+  let scrollQueued=false;
+  window.addEventListener('scroll',()=>{
+    if(scrollQueued)return;scrollQueued=true;
+    requestAnimationFrame(()=>{scrollQueued=false;saveScroll();});
+  },{passive:true});
+  document.addEventListener('click',saveScroll,true);
+  window.addEventListener('hashchange',()=>{
+    const hash=location.hash||'#/home-1';
+    if(swipeHistory[swipeIndex]?.hash!==hash){
+      if(swipeHistory[swipeIndex-1]?.hash===hash)swipeIndex--;
+      else if(swipeHistory[swipeIndex+1]?.hash===hash)swipeIndex++;
+      else{swipeHistory.splice(swipeIndex+1);swipeHistory.push({hash,y:0});swipeIndex++;}
+    }
+    if(!swipePending)return;
+    const {y,forward}=swipePending;swipePending=null;
+    requestAnimationFrame(()=>{
+      window.scrollTo(0,y||0);
+      const page=pageEl();if(!page)return;
+      document.body.classList.add('m-swipe-nav');
+      page.classList.remove('m-page-in-back','m-page-in-forward');
+      void page.offsetWidth;
+      page.classList.add(forward?'m-page-in-forward':'m-page-in-back');
+      page.addEventListener('animationend',()=>{
+        page.classList.remove('m-page-in-back','m-page-in-forward');
+        document.body.classList.remove('m-swipe-nav');
+      },{once:true});
+      setTimeout(()=>document.body.classList.remove('m-swipe-nav'),400);
+    });
+  });
+  // Whatever is sitting over the page, topmost first. Dialogs close through
+  // their own close button so focus and scroll-lock cleanup still happen.
+  function openLayer(){
+    const dialog=[['#notifyView.open','[data-close-notify]'],['#quickView.open','[data-close-modal]'],
+      ['#cartDrawer.open','[data-close-cart]'],['#accountDrawer.open','[data-close-account]']]
+      .map(([s,c])=>{const el=$(s);return el?()=>($(c,el)?.click(),el.classList.remove('open')):null;})
+      .find(Boolean);
+    if(dialog)return dialog;
+    if($('.filters.open'))return ()=>$$('.filters.open').forEach(f=>f.classList.remove('open'));
+    if($('.m-sheet.open'))return closeSheets;
+    if($('.m-search.open'))return closeSearch;
+    if($('.m-screen.open'))return closeScreens;
+    return null;
+  }
+  const swipeHint=make('m-swipe',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5"/><path d="m11 5-7 7 7 7"/></svg>');
+  swipeHint.setAttribute('aria-hidden','true');
+  const PHONE=window.matchMedia('(max-width:767.98px)');
+  const SWIPE_AT=70;   // pixels of travel before the page actually changes
+  let swipe=null;
+  function ownsHorizontalDrag(el){
+    if(!el||!el.closest)return true;
+    if(el.closest('input,textarea,select,[contenteditable],.mobile-nav,.m-shopbar'))return true;
+    for(let n=el;n&&n!==document.body;n=n.parentElement){
+      if(n.scrollWidth>n.clientWidth+4){
+        const o=getComputedStyle(n).overflowX;
+        if(o==='auto'||o==='scroll')return true;
+      }
+    }
+    return false;
+  }
+  function paintSwipe(){
+    const {forward,allowed,dx,y}=swipe;
+    const travel=Math.abs(dx),progress=Math.min(1,travel/SWIPE_AT);
+    // The circle trails the finger and stiffens as it arrives; with no page
+    // that way it barely comes out at all.
+    const pull=Math.min(78,travel*.62)*(allowed?1:.38);
+    const ready=allowed&&travel>=SWIPE_AT;
+    if(ready&&!swipe.ready&&navigator.vibrate)navigator.vibrate(8);
+    swipe.ready=ready;
+    swipeHint.className='m-swipe'+(forward?' is-forward':'')+(allowed?'':' is-blocked')+(ready?' is-ready':'');
+    swipeHint.style.top=Math.max(84,Math.min(window.innerHeight-132,y-24))+'px';
+    swipeHint.style.opacity=String(Math.min(1,progress*1.6));
+    swipeHint.style.transform='translateX('+((forward?56-pull:pull-56))+'px) scale('+(.78+.22*progress)+')';
+  }
+  function endSwipe(commit){
+    const done=swipe;swipe=null;
+    swipeHint.classList.add('is-settling');
+    swipeHint.style.opacity='0';
+    swipeHint.style.transform='translateX('+(done.forward?56:-56)+'px) scale(.78)';
+    setTimeout(()=>swipeHint.classList.remove('is-settling'),220);
+    if(!commit||!done.allowed)return;
+    if(!done.forward&&done.layer){done.layer();return;}
+    saveScroll();
+    swipeIndex+=done.forward?1:-1;
+    const entry=swipeHistory[swipeIndex];
+    if(!entry)return;
+    swipePending={y:entry.y,forward:done.forward};
+    location.hash=entry.hash;
+  }
+  document.addEventListener('touchstart',e=>{
+    swipe=null;
+    if(!PHONE.matches||e.touches.length!==1)return;
+    if(ownsHorizontalDrag(e.target))return;
+    const t=e.touches[0];
+    swipe={x:t.clientX,y:t.clientY,dx:0,locked:false,ready:false,
+      moves:[{x:t.clientX,at:e.timeStamp}]};
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!swipe||e.touches.length!==1)return;
+    const t=e.touches[0],dx=t.clientX-swipe.x,dy=t.clientY-swipe.y;
+    if(!swipe.locked){
+      if(Math.max(Math.abs(dx),Math.abs(dy))<12)return;
+      // Mostly vertical is somebody reading the page. Let it scroll.
+      if(Math.abs(dx)<=Math.abs(dy)*1.2){swipe=null;return;}
+      swipe.locked=true;
+      swipe.forward=dx<0;
+      swipe.layer=swipe.forward?null:openLayer();
+      swipe.allowed=swipe.forward
+        ? !openLayer()&&swipeIndex<swipeHistory.length-1
+        : !!swipe.layer||swipeIndex>0;
+      swipe.y=t.clientY;
+    }
+    // Reversing past the start point just winds the arrow back in; the
+    // direction the swipe committed to is the one it keeps.
+    swipe.dx=swipe.forward?Math.min(0,dx):Math.max(0,dx);
+    swipe.moves.push({x:t.clientX,at:e.timeStamp});
+    if(swipe.moves.length>6)swipe.moves.shift();
+    e.preventDefault();
+    paintSwipe();
+  },{passive:false});
+  document.addEventListener('touchend',e=>{
+    if(!swipe)return;
+    if(!swipe.locked){swipe=null;return;}
+    e.preventDefault();   // the swipe isn't also a tap on whatever's under it
+    const first=swipe.moves[0],last=swipe.moves[swipe.moves.length-1];
+    const speed=last.at>first.at?Math.abs(last.x-first.x)/(last.at-first.at):0;
+    const flicked=Math.abs(swipe.dx)>=36&&speed>.45
+      &&(swipe.forward?last.x<first.x:last.x>first.x);
+    endSwipe(Math.abs(swipe.dx)>=SWIPE_AT||flicked);
+  },{passive:false});
+  document.addEventListener('touchcancel',()=>{if(swipe?.locked)endSwipe(false);else swipe=null;});
+
   /* ---------- page sync ---------- */
   function syncChrome(){
     const name=pageName();
     document.body.classList.toggle('m-on-shop',SHOP_PAGES.includes(name));
     closeSheets();closeScreens();closeSearch();
-    $$('[data-m-nav]',nav||document).forEach(a=>
-      a.classList.toggle('m-nav-on',a.dataset.mNav===name||(a.dataset.mNav==='home-1'&&name==='home-2')));
+    $$('[data-m-nav]',nav||document).forEach(a=>a.classList.toggle('m-nav-on',a.dataset.mNav===name));
+    // Home offers the shop, and the shop -- like every page beyond it --
+    // offers the way home.
+    const toggle=nav?.querySelector('[data-m-toggle]');
+    if(toggle){
+      const target=(name==='home-1'||name==='home-2')?'shop':'home';
+      if(toggle.dataset.mTarget!==target){
+        const swap=!!toggle.dataset.mTarget;
+        toggle.dataset.mTarget=target;
+        toggle.setAttribute('href',target==='shop'?'#/shop':'#/home-1');
+        toggle.innerHTML=target==='shop'?I.shop+'<span>Shop</span>':I.home+'<span>Home</span>';
+        if(swap){toggle.classList.remove('m-nav-pop');void toggle.offsetWidth;toggle.classList.add('m-nav-pop');}
+      }
+    }
     syncSortLabels();
   }
   window.addEventListener('hashchange',()=>setTimeout(syncChrome,0));
