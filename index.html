@@ -548,7 +548,27 @@ h2{font-size:26px}
 .notify-bar{white-space:nowrap}
 .notify-bar,.qv-notify{background:#15803d;color:#fff}
 .notify-bar:hover,.qv-notify:hover{background:#166534}
-.stock-ribbon{transition:opacity .3s ease,transform .3s ease}
+.stock-ribbon{transition:opacity .3s ease,transform .3s ease;text-transform:uppercase}
+[dir="rtl"] .stock-ribbon{letter-spacing:0}
+/* Fewer than five left: the same ribbon slot as OUT OF STOCK, in amber
+   with the exact count, so urgency never has to compete with the price
+   or the colour swatches for room. The card stays buyable — Add to Cart
+   keeps its place and rises over the ribbon on desktop exactly as it
+   does on a sold-out card. */
+.product-media .stock-ribbon.low{display:flex;align-items:center;justify-content:center;gap:.4rem;
+  background:#f59e0b;color:#2b1700;font-size:11.5px;font-weight:700;letter-spacing:.05em;line-height:1.35}
+.stock-ribbon.low svg{width:15px;height:15px;flex:0 0 auto}
+@media(max-width:767.98px){
+/* The phone card's animated menu icon hangs over the ribbon's end, so
+   the words start from the other side instead of centring under it. */
+.product-media .stock-ribbon{text-align:start;padding-inline:12px 8px}
+.product-media .stock-ribbon.low{justify-content:flex-start;font-size:11px;letter-spacing:.02em;gap:.35rem}
+}
+.qv-stock.low{color:#b45309}
+.filter-stock-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto}
+.filter-stock-dot.in{background:#16a34a}
+.filter-stock-dot.low{background:#f59e0b}
+.filter-stock-dot.out{background:#dc2626}
 .product-card:hover .stock-ribbon,.product-card.is-hover .stock-ribbon,.product-card:has(:focus-visible) .stock-ribbon{opacity:0;transform:translateY(100%)}
 @media (prefers-reduced-motion:reduce){.stock-ribbon{transition-duration:.15s}}
 .notify-bar svg{flex:0 0 auto}
@@ -1593,6 +1613,8 @@ body.m-swipe-nav{overflow-x:clip}
 .m-prod-stock i{width:8px;height:8px;border-radius:50%;background:#16a34a;flex:0 0 auto}
 .m-prod-stock.out{color:#b91c1c}
 .m-prod-stock.out i{background:#dc2626}
+.m-prod-stock.low{color:#b45309}
+.m-prod-stock.low i{background:#f59e0b}
 .m-action{display:flex;align-items:center;gap:18px;width:100%;min-height:66px;padding:0 22px;border:0;
   border-top:1px solid #eceef1;background:#fff;font:inherit;font-size:16px;font-weight:500;color:#111827;
   cursor:pointer;text-align:start;text-decoration:none}
@@ -1735,10 +1757,13 @@ body.m-swipe-nav{overflow-x:clip}
 .m-screen-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;background:#fff;
   padding:12px 12px 12px 20px}
 .m-screen-head h2{flex:1;font-size:20px;font-weight:600;margin:0}
-.m-back{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 6px;border:0;background:none;
+.m-back{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 6px;border:0;background:none;flex:0 0 auto;
   font:inherit;font-family:"Poppins","Alexandria",Arial,sans-serif;font-size:19px;font-weight:600;color:#111827;cursor:pointer}
 .m-back svg{width:22px;height:22px}
 [dir="rtl"] .m-back svg{transform:scaleX(-1)}
+/* The subcategory screen keeps the same Back header and names the category
+   beside it, so the shopper always knows whose subcategories these are. */
+.m-screen-head .m-sub-title{font-size:17.5px;line-height:1.3;min-width:0}
 .m-cat-list{border-top:1px solid #e3e6eb;border-bottom:1px solid #e3e6eb;border-radius:10px;overflow:hidden;margin:6px 0}
 .m-cat-list button{display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:10px 18px;
   border:0;border-top:1px solid #eceef1;background:#fff;font:inherit;cursor:pointer;text-align:start}
@@ -1750,7 +1775,9 @@ body.m-swipe-nav{overflow-x:clip}
 [dir="rtl"] .m-cat-list>button>svg{transform:scaleX(-1)}
 .m-big-cats{border-top:1px solid #e3e6eb}
 .m-big-cat{position:relative;display:flex;align-items:center;width:100%;min-height:118px;padding:0;
-  border:0;border-bottom:1px solid #e3e6eb;background:#fff;font:inherit;cursor:pointer;text-align:start;overflow:hidden}
+  border:0;border-bottom:1px solid #e3e6eb;background:#fff;font:inherit;color:inherit;text-decoration:none;
+  cursor:pointer;text-align:start;overflow:hidden}
+.m-big-cat:active{background:#f7f8fa}
 .m-big-text{position:relative;z-index:2;padding:18px 8px 18px 18px;max-width:59%}
 [dir="rtl"] .m-big-text{padding:18px 18px 18px 8px}
 .m-big-text b{display:flex;align-items:center;gap:10px;font-family:"Poppins","Alexandria",Arial,sans-serif;
@@ -2109,7 +2136,7 @@ modal?.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('
 document.querySelectorAll('[data-open-filters]').forEach(b=>b.addEventListener('click',()=>b.closest('[data-page]')?.querySelector('.filters')?.classList.toggle('open')));
 document.querySelectorAll('[data-tabs]').forEach(group=>group.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;group.querySelectorAll('button').forEach(b=>b.classList.remove('active'));e.target.classList.add('active')}));
 document.querySelectorAll('.pills').forEach(group=>group.addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;group.querySelectorAll('button').forEach(b=>b.classList.remove('active'));e.target.classList.add('active')}));
-document.querySelectorAll('[data-qty]').forEach(b=>b.addEventListener('click',()=>{const input=b.closest('.qty')?.querySelector('input');if(input)input.value=Math.max(1,Number(input.value||1)+Number(b.dataset.qty))}));
+document.querySelectorAll('[data-qty]').forEach(b=>b.addEventListener('click',()=>{const input=b.closest('.qty')?.querySelector('input');if(input)input.value=Math.max(1,Math.min(Number(input.max)||99,Number(input.value||1)+Number(b.dataset.qty)))}));
 document.querySelectorAll('.thumbs button').forEach(b=>b.addEventListener('click',()=>{const img=b.closest('[data-page]')?.querySelector('.main-image');if(img&&b.dataset.image)img.src=b.dataset.image}));
 document.querySelectorAll('[data-countdown]').forEach(el=>{let end=Date.now()+2*864e5+14*36e5;setInterval(()=>{let d=Math.max(0,end-Date.now());let days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;el.textContent=`${days}d ${h}h ${m}m ${s}s`},1000)});
 
@@ -2284,6 +2311,50 @@ showPage(pageFromHash(), false);
                      colors:['Black','Blue','Yellow','Red'],
                      tags:['Bluetooth','Subwoofer','Voice Assistant','Wi-Fi','Electric','Gadget']}]
   };
+  // One inventory for the whole preview, keyed by name and price because
+  // the catalogue repeats a name at a higher spec and the home pages
+  // repeat whole cards. Every copy of a product therefore shows the same
+  // state wherever it appears, and the ribbons, the Availability filter,
+  // Quick View, the phone sheets and the cart's quantity limit all read
+  // this table instead of keeping opinions of their own. Four products
+  // are sold out, four are down to their last few pieces, and the rest
+  // have comfortable stock.
+  const LOW_STOCK_AT=5;   // fewer than this earns the amber warning
+  const STOCK={
+    'MacBook Air|499':3,'iPhone Pro|636':18,'Wireless Headphones|773':4,
+    'Smart Watch Ultra|910':12,'Mirrorless Camera|1047':0,'4K Smart TV|1184':2,
+    'Tablet Pro|1321':9,'Bluetooth Speaker|1458':0,'MacBook Air|1595':7,
+    'iPhone Pro|1732':0,'Wireless Headphones|1869':11,'Smart Watch Ultra|2006':1,
+    'Mirrorless Camera|2143':6,'4K Smart TV|2280':0,'Tablet Pro|2417':14
+  };
+  const STOCK_BELL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>';
+  const STOCK_WARN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.8 21.6 20H2.4Z"/><path d="M12 10v4.4M12 17.3h.01"/></svg>';
+  // Paint the state onto a card before anything binds its buttons: a
+  // sold-out card's Add to Cart becomes the green Notify Me bar in the
+  // same slot, which is the button the notify dialog later picks up, so
+  // no card can end up buyable and sold out at once.
+  function applyStock(card,stock){
+    card.classList.toggle('is-out-of-stock',stock===0);
+    card.classList.toggle('is-low-stock',stock>0&&stock<LOW_STOCK_AT);
+    const link=card.querySelector('.product-image-link')||card.querySelector('.product-media');
+    if(link&&!card.querySelector('.stock-ribbon')&&(stock===0||stock<LOW_STOCK_AT)){
+      const ribbon=document.createElement('span');
+      ribbon.className='stock-ribbon'+(stock?' low':'');
+      if(stock)ribbon.innerHTML=STOCK_WARN+'<span>Low stock · '+stock+' left</span>';
+      else ribbon.textContent='OUT OF STOCK';
+      link.appendChild(ribbon);
+    }
+    if(stock===0){
+      const buy=card.querySelector('[data-add-cart]');
+      if(buy){
+        buy.removeAttribute('data-add-cart');
+        buy.classList.add('notify-bar');
+        buy.dataset.notify='';
+        buy.setAttribute('aria-haspopup','dialog');
+        buy.innerHTML=STOCK_BELL+'<span>Notify Me</span>';
+      }
+    }
+  }
   const SUBCATS={
     'Computers & Accessories':['Laptops','Gaming Laptops','Accessories'],
     'Smartphones & Tablets':['Smartphones','Tablets','Cases & Covers'],
@@ -2334,14 +2405,19 @@ showPage(pageFromHash(), false);
       if(/new/i.test(tag))tags.push('New');
       if(/trending/i.test(tag))tags.push('Trending');
       if(card.querySelector('.price del'))tags.push('Sale');
+      const price=parsePrice(card.querySelector('.price strong')?.textContent);
+      const stockKey=title+'|'+price;
+      const stock=stockKey in STOCK?STOCK[stockKey]
+        :(card.classList.contains('is-out-of-stock')?0:10);
+      applyStock(card,stock);
       card._p={
-        idx,title,
+        idx,title,stockKey,stock,
         category:card.querySelector('.meta span')?.textContent.trim()||'Others',
         brand:a.brand||'',sub:a.sub||'',storages:a.storages||[],displays:a.displays||[],
-        price:parsePrice(card.querySelector('.price strong')?.textContent),
+        price,
         rating:parseFloat((card.querySelector('.rating')?.textContent||'').replace(/[^0-9.]/g,''))||0,
         colors:[...new Set([...(a.colors||[]),...[...card.querySelectorAll('.swatch')].map(b=>b.dataset.colorName).filter(Boolean)])],
-        inStock:!card.classList.contains('is-out-of-stock'),
+        inStock:stock>0,lowStock:stock>0&&stock<LOW_STOCK_AT,
         tags:[...new Set([...(a.tags||[]),...(/exclusive/i.test(tag)?['Exclusive']:[])])],isNew:/new/i.test(tag)
       };
     });
@@ -2370,7 +2446,7 @@ showPage(pageFromHash(), false);
       +'<div class="price"><strong>'+money(l.price)+'</strong></div>'
       +'<div class="cart-line-controls"><div class="qty">'
       +'<button type="button" data-cart-step="-1" aria-label="Decrease quantity of '+esc(l.title)+'">−</button>'
-      +'<input value="'+l.qty+'" data-cart-qty inputmode="numeric" aria-label="Quantity of '+esc(l.title)+'">'
+      +'<input value="'+l.qty+'" min="1" max="'+cartLineMax(l)+'" data-cart-qty inputmode="numeric" aria-label="Quantity of '+esc(l.title)+'">'
       +'<button type="button" data-cart-step="1" aria-label="Increase quantity of '+esc(l.title)+'">+</button></div>'
       +'<button type="button" class="cart-remove" data-cart-remove>Remove</button>'
       +'<span class="cart-line-total">'+money(l.price*l.qty)+'</span></div></div></article>';
@@ -2400,12 +2476,33 @@ showPage(pageFromHash(), false);
     const pageContent=document.querySelector('[data-cart-page-content]');
     if(pageContent)pageContent.hidden=!lines.length;
   }
+  // A product's stock is shared by its colours and sizes, so the limit
+  // counts every cart line for that product rather than each line alone.
+  // Products without an inventory entry (the detail pages, the menu's
+  // mini products) keep the plain 99.
+  const cartLineMax=item=>{
+    if(!item.stockKey||!Number.isFinite(item.stock))return 99;
+    const elsewhere=[...cart.values()]
+      .filter(l=>l.stockKey===item.stockKey&&l.key!==item.key)
+      .reduce((t,l)=>t+l.qty,0);
+    return Math.max(1,Math.min(99,item.stock-elsewhere));
+  };
   function addItem(item,open=true){
     const qty=Math.max(1,Math.min(99,Number(item.qty)||1));
     const key=[item.title,item.price,item.variant||''].join('|');
     const existing=cart.get(key);
-    if(existing)existing.qty=Math.min(99,existing.qty+qty);
-    else cart.set(key,{...item,key,qty,variant:item.variant||''});
+    if(existing)existing.qty=Math.min(cartLineMax(existing),existing.qty+qty);
+    else{
+      const line={...item,key,qty,variant:item.variant||''};
+      // The whole stock may already sit in the cart under another
+      // colour; then there's no new line to open, and the drawer that
+      // opens shows the shopper exactly why.
+      const room=line.stockKey&&Number.isFinite(line.stock)
+        ?line.stock-[...cart.values()].filter(l=>l.stockKey===line.stockKey)
+          .reduce((t,l)=>t+l.qty,0)
+        :99;
+      if(room>0){line.qty=Math.min(qty,room);cart.set(key,line);}
+    }
     renderCart();
     if(open)openCart();
   }
@@ -2417,6 +2514,7 @@ showPage(pageFromHash(), false);
       price:card._p?.price??parsePrice(card.querySelector('.price strong')?.textContent),
       image:card.querySelector('.img-primary')?.getAttribute('src')||'',
       variant:[color,opts.storage].filter(Boolean).join(' • '),
+      stockKey:card._p?.stockKey,stock:card._p?.stock,
       qty:opts.qty||1
     },opts.open!==false);
     return true;
@@ -2477,13 +2575,13 @@ showPage(pageFromHash(), false);
     if(!item)return;
     if(e.target.closest('[data-cart-remove]')){cart.delete(item.key);renderCart();return;}
     const step=e.target.closest('[data-cart-step]');
-    if(step){item.qty=Math.max(1,Math.min(99,item.qty+Number(step.dataset.cartStep)));renderCart();}
+    if(step){item.qty=Math.max(1,Math.min(cartLineMax(item),item.qty+Number(step.dataset.cartStep)));renderCart();}
   });
   document.addEventListener('change',e=>{
     const input=e.target.closest('[data-cart-qty]');
     if(!input)return;
     const item=cart.get(input.closest('[data-cart-key]')?.dataset.cartKey);
-    if(item){item.qty=Math.max(1,Math.min(99,Number(input.value)||1));renderCart();}
+    if(item){item.qty=Math.max(1,Math.min(cartLineMax(item),Number(input.value)||1));renderCart();}
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();document.querySelectorAll('.filters.open').forEach(f=>f.classList.remove('open'));}});
   window.PrimeCart={addFromCard,addItem,open:openCart,close:closeCart};
@@ -2578,11 +2676,15 @@ showPage(pageFromHash(), false);
     const color=card('Color','<div class="filter-scroll">'
       +FILTER_COLORS.map(([v,n,hex])=>check('Color',v,esc(v),countIf(p=>p.colors.includes(v)),
         '<span class="filter-swatch" style="background:'+hex+'" aria-hidden="true"></span>')).join('')+'</div>');
-    // Two choices, not a lone "Hide out of stock": ticking one shows only
-    // that stock state, ticking both brings everything back.
+    // Three choices, not a lone "Hide out of stock". Low stock sits
+    // inside In stock rather than beside it as a separate pile, so the
+    // counts say what each box really shows: everything buyable, the
+    // last-few-pieces subset of it, and what's sold out.
+    const stockDot=tone=>'<span class="filter-stock-dot '+tone+'" aria-hidden="true"></span>';
     const availability=card('Availability',
-      check('Availability','In stock','In stock',countIf(p=>p.inStock))
-      +check('Availability','Out of stock','Out of stock',countIf(p=>!p.inStock)));
+      check('Availability','In stock','In stock',countIf(p=>p.inStock),stockDot('in'))
+      +check('Availability','Low stock','Low stock',countIf(p=>p.lowStock),stockDot('low'))
+      +check('Availability','Out of stock','Out of stock',countIf(p=>!p.inStock),stockDot('out')));
     const rating=card('Rating',FILTER_RATING.map(([n])=>
       check('Rating',String(n),n+' <span class="star" aria-hidden="true">★</span> &amp; above',countIf(p=>p.rating>=n))).join(''));
     const tags=card('Tags',searchBox('Tags')+'<div class="filter-scroll" data-filter-list="Tags">'
@@ -2709,9 +2811,12 @@ showPage(pageFromHash(), false);
       &&has('Storage',v=>v.some(x=>p.storages.includes(x)))
       &&has('Display Size',v=>v.some(x=>p.displays.includes(x)))
       &&has('Color',v=>v.some(c=>p.colors.includes(c)))
-      // OR inside Availability like the rest: both boxes ticked matches
-      // every product, one box keeps only that stock state.
-      &&has('Availability',v=>v.includes(p.inStock?'In stock':'Out of stock'))
+      // OR inside Availability like the rest, with the overlap kept
+      // honest: a low-stock product answers to both In stock and Low
+      // stock, so In stock + Out of stock is still the whole catalogue
+      // and Low stock + Out of stock is just the urgent end of it.
+      &&has('Availability',v=>v.some(x=>x==='In stock'?p.inStock
+        :x==='Low stock'?p.lowStock:!p.inStock))
       &&has('Tags',v=>v.some(t=>p.tags.includes(t)))
       // OR inside Rating too: 4★ or 3★ means anything from 3★ up.
       &&has('Rating',v=>p.rating>=Math.min(...v.map(x=>parseFloat(x)||0)));
@@ -2904,6 +3009,12 @@ showPage(pageFromHash(), false);
   const CHECK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
   const notifyModal=document.querySelector('#notifyView');
   const notifications=new Map();
+  // Alerts belong to a product, not to a name: the catalogue sells a
+  // Mirrorless Camera at two prices and only one of them is sold out, so
+  // the inventory key keeps an alert from lighting up the other one.
+  // The detail pages have no inventory entry, so name and price stand in.
+  const notifyKey=card=>card._p?.stockKey
+    ||cardTitle(card)+'|'+(card.querySelector('.pd-price strong,.price strong')?.textContent.trim()||'');
   let notifyCard=null,notifyTrigger=null;
   const notifyFields={
     phone:notifyModal?.querySelector('input[name="whatsapp"]'),
@@ -3031,8 +3142,8 @@ showPage(pageFromHash(), false);
   // The first field that's actually usable, for focus after opening,
   // removing an alert, or a validation message.
   const firstNotifyField=()=>[notifyFields.phone,notifyFields.email].find(f=>f&&!f.disabled);
-  function paintNotifyButton(btn,title){
-    const set=notifications.has(title);
+  function paintNotifyButton(btn,title,key){
+    const set=notifications.has(key||title);
     btn.classList.toggle('is-set',set);
     btn.innerHTML=(set?CHECK_ICON:BELL_ICON)+'<span>'+(set?'Alert Set':'Notify Me')+'</span>';
     btn.setAttribute('aria-label',(set?'Notification set for ':'Notify me when available: ')+title);
@@ -3040,17 +3151,17 @@ showPage(pageFromHash(), false);
   function syncNotifyButtons(){
     document.querySelectorAll('[data-notify]').forEach(btn=>{
       const card=btn.closest('.product-card')||btn.closest('[data-page]');
-      if(card)paintNotifyButton(btn,cardTitle(card));
+      if(card)paintNotifyButton(btn,cardTitle(card),notifyKey(card));
     });
-    if(qv.notify&&currentCard)paintNotifyButton(qv.notify,cardTitle(currentCard));
+    if(qv.notify&&currentCard)paintNotifyButton(qv.notify,cardTitle(currentCard),notifyKey(currentCard));
   }
   function renderNotifyState(){
     if(!notifyModal||!notifyCard)return;
-    const title=cardTitle(notifyCard),set=notifications.has(title);
+    const title=cardTitle(notifyCard),key=notifyKey(notifyCard),set=notifications.has(key);
     notifyModal.querySelector('[data-notify-form-wrap]').hidden=set;
     notifyModal.querySelector('[data-notify-done]').hidden=!set;
     if(set){
-      const c=notifications.get(title),parts=[];
+      const c=notifications.get(key),parts=[];
       if(c.phone)parts.push('on WhatsApp at '+c.phone);
       if(c.email)parts.push('by email at '+c.email);
       if(c.browser)parts.push('in this browser');
@@ -3069,7 +3180,7 @@ showPage(pageFromHash(), false);
     const img=notifyModal.querySelector('[data-notify-image]');
     const src=card.querySelector('.img-primary')?.getAttribute('src')||card.querySelector('.main-image')?.getAttribute('src');
     if(img&&src)img.src=src;
-    const saved=notifications.get(title);
+    const saved=notifications.get(notifyKey(card));
     fillNotifyForm(saved||lastNotifyContact,!!saved);
     renderNotifyState();
     notifyModal.classList.add('open');
@@ -3150,14 +3261,14 @@ showPage(pageFromHash(), false);
       setNotifyError('Please fill in at least one of the channels you turned on.',firstNotifyField());
       return;
     }
-    notifications.set(cardTitle(notifyCard),{phone,email,browser});
+    notifications.set(notifyKey(notifyCard),{phone,email,browser});
     lastNotifyContact={phone:phone||lastNotifyContact.phone,email:email||lastNotifyContact.email};
     syncNotifyButtons();renderNotifyState();
     notifyModal.querySelector('[data-notify-done] [data-close-notify]')?.focus({preventScroll:true});
   });
   notifyModal?.querySelector('[data-notify-remove]')?.addEventListener('click',()=>{
     if(!notifyCard)return;
-    notifications.delete(cardTitle(notifyCard));
+    notifications.delete(notifyKey(notifyCard));
     syncNotifyButtons();renderNotifyState();syncNotifyChannels();
     (firstNotifyField()||notifySwitches.whatsapp)?.focus({preventScroll:true});
   });
@@ -3237,17 +3348,22 @@ showPage(pageFromHash(), false);
       qv.badge.hidden=!tag;
     }
     const outOfStock=card.classList.contains('is-out-of-stock');
+    const lowStock=!!card._p?.lowStock;
     if(qv.stock){
-      qv.stock.textContent=outOfStock?'Out of stock':'In stock';
+      qv.stock.textContent=outOfStock?'Out of stock'
+        :lowStock?'Low stock · '+card._p.stock+' left':'In stock';
       qv.stock.classList.toggle('out',outOfStock);
+      qv.stock.classList.toggle('low',lowStock);
     }
     // Sold out: no quantity or dead buy buttons, just the notify button.
     [qv.qty,qv.addCart,qv.buy].forEach(el=>{if(el)el.hidden=outOfStock});
     if(qv.notify){
       qv.notify.hidden=!outOfStock;
-      if(outOfStock)paintNotifyButton(qv.notify,cardTitle(card));
+      if(outOfStock)paintNotifyButton(qv.notify,cardTitle(card),notifyKey(card));
     }
-    if(qv.qtyInput)qv.qtyInput.value=1;
+    // The quantity can't promise pieces the shelf doesn't have.
+    if(qv.qtyInput){qv.qtyInput.value=1;
+      qv.qtyInput.max=Number.isFinite(card._p?.stock)&&card._p.stock>0?card._p.stock:99;}
     if(qv.swatches){
       qv.swatches.innerHTML='';
       card.querySelectorAll('.swatch').forEach(cardBtn=>{
@@ -3844,6 +3960,7 @@ window.addEventListener('scroll',()=>{
     "All Products":"كل المنتجات","Brand":"العلامة التجارية","Storage":"التخزين",
     "Display Size":"مقاس الشاشة","Color":"اللون","Availability":"التوفر","Rating":"التقييم",
     "Tags":"الوسوم","RESET":"إعادة تعيين","In stock":"متوفر","Out of stock":"غير متوفر",
+    "Low stock":"مخزون قليل",
     "& above":"فأكثر","Clear Filters":"مسح الفلاتر","Clear filters":"مسح الفلاتر",
     "Filters":"الفلاتر","Close filters":"إغلاق الفلاتر","New":"جديد","Arrival":"وصل للتو",
     "New Arrival":"وصل للتو","Desktop PCs":"أجهزة سطح المكتب","Monitors":"الشاشات",
@@ -3918,8 +4035,15 @@ window.addEventListener('scroll',()=>{
     "Search products...":"ابحث عن منتجات...","Search products":"البحث عن منتجات",
     "No results found for":"مفيش نتائج لـ","Please try another search.":"جرّب تبحث بكلمة تانية.",
     "See all products":"عرض كل المنتجات",
-    "Lowest price":"الأقل سعرًا","Highest price":"الأعلى سعرًا","Name A-Z":"الاسم أ-ي"});
+    "Lowest price":"الأقل سعرًا","Highest price":"الأعلى سعرًا","Name A-Z":"الاسم أ-ي",
+    "1 Product":"منتج واحد"});
+  // Pieces left, said the way a person would: one and two get their own
+  // words instead of a number bolted onto a plural.
+  const leftAr=n=>n===1?'باقية قطعة واحدة':n===2?'باقي قطعتين':'باقي '+n+' قطع';
   PATTERNS.push(
+    [/^Low stock · (\d+) left$/,m=>'مخزون قليل · '
+      +(+m[1]===1?'قطعة واحدة':+m[1]===2?'قطعتين':m[1]+' قطع')],
+    [/^Only (\d+) left$/,m=>leftAr(+m[1])+' بس'],
     [/^(\d+) items found\.$/,m=>'لقينا '+m[1]+' منتج.'],
     [/^(\d+) products$/,m=>m[1]+' '+plural(+m[1],'منتج','منتجات','منتج')],
     [/^(\d+) Products$/,m=>m[1]+' '+plural(+m[1],'منتج','منتجات','منتج')],
@@ -4113,6 +4237,28 @@ window.addEventListener('scroll',()=>{
     ['Wearable Electronics',6,6,'#f2c9b8','data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMC4wMCIgc3RvcC1jb2xvcj0iI2Q5ZDlkNiIvPjxzdG9wIG9mZnNldD0iMS4wMCIgc3RvcC1jb2xvcj0iI2I5YmFiNSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJmIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwLjAwIiBzdG9wLWNvbG9yPSIjMzE1MDZlIi8+PHN0b3Agb2Zmc2V0PSIxLjAwIiBzdG9wLWNvbG9yPSIjMTAxYzJhIi8+PC9saW5lYXJHcmFkaWVudD48ZmlsdGVyIGlkPSJzaCIgeD0iLTMwJSIgeT0iLTMwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTYwJSI+PGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjE4IiBzdGREZXZpYXRpb249IjE4IiBmbG9vZC1jb2xvcj0iIzBmMTcyYSIgZmxvb2Qtb3BhY2l0eT0iMC4xOCIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSIjZjNmNGY0Ii8+PHBhdGggZD0iTTQyMCA5MGgxNjBsMjYgMjUwSDM5NHoiIGZpbGw9InVybCgjYikiLz48cGF0aCBkPSJNMzk0IDY2MGgyMTJMNTgwIDkyMEg0MjB6IiBmaWxsPSJ1cmwoI2IpIi8+CiAgICA8ZyBmaWxsPSIjMGYxNzJhIiBvcGFjaXR5PSIuMTgiPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjcwMCIgcj0iMTEiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSI3NDQiIHI9IjExIi8+PGNpcmNsZSBjeD0iNTAwIiBjeT0iNzg4IiByPSIxMSIvPjxjaXJjbGUgY3g9IjUwMCIgY3k9IjgzMiIgcj0iMTEiLz48Y2lyY2xlIGN4PSI1MDAiIGN5PSI4NzYiIHI9IjExIi8+PC9nPgogICAgPGcgZmlsdGVyPSJ1cmwoI3NoKSI+PHJlY3QgeD0iMzAwIiB5PSIzMDAiIHdpZHRoPSI0MDAiIGhlaWdodD0iNDMwIiByeD0iMTIwIiBmaWxsPSIjOGY5Mjk2Ii8+CiAgICA8cmVjdCB4PSIzMjIiIHk9IjMyMiIgd2lkdGg9IjM1NiIgaGVpZ2h0PSIzODYiIHJ4PSIxMDAiIGZpbGw9IiMwZDBmMTMiLz4KICAgIDxjbGlwUGF0aCBpZD0iYyI+PHJlY3QgeD0iMzIyIiB5PSIzMjIiIHdpZHRoPSIzNTYiIGhlaWdodD0iMzg2IiByeD0iMTAwIi8+PC9jbGlwUGF0aD4KICAgIDxnIGNsaXAtcGF0aD0idXJsKCNjKSI+PHJlY3QgeD0iMzIyIiB5PSIzMjIiIHdpZHRoPSIzNTYiIGhlaWdodD0iMzg2IiBmaWxsPSJ1cmwoI2YpIi8+CiAgICA8dGV4dCB4PSI1MDAiIHk9IjUyMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEzMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiI+MTA8L3RleHQ+CiAgICA8dGV4dCB4PSI1MDAiIHk9IjY0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEzMCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjgyIj4wOTwvdGV4dD48L2c+CiAgICA8cmVjdCB4PSI3MDAiIHk9IjQyMCIgd2lkdGg9IjE4IiBoZWlnaHQ9IjgwIiByeD0iOSIgZmlsbD0iIzhmOTI5NiIvPjwvZz48L3N2Zz4='],
     ['Others',5,6,'#9aa1ad','data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzRiNTU2MyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMTgyNyIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0ic2giIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPjxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxNiIgc3RkRGV2aWF0aW9uPSIxNiIgZmxvb2QtY29sb3I9IiMwZjE3MmEiIGZsb29kLW9wYWNpdHk9IjAuMiIvPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIxMDAwIiBmaWxsPSIjZjNmNGY0Ii8+PGcgZmlsdGVyPSJ1cmwoI3NoKSI+PHBhdGggZD0iTTMwMCAzMjBoNDAwYzkwIDAgMTUwIDYwIDE4MCAxOTBsMzQgMTUwYzEwIDQ2LTE4IDg4LTYyIDk2LTM0IDYtNjYtOC05NC0zNGwtNjItNThIMzA0bC02MiA1OGMtMjggMjYtNjAgNDAtOTQgMzQtNDQtOC03Mi01MC02Mi05NmwzNC0xNTBjMzAtMTMwIDkwLTE5MCAxODAtMTkweiIgZmlsbD0idXJsKCNiKSIvPjxyZWN0IHg9IjQzMCIgeT0iMzYwIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjcwIiByeD0iMTQiIGZpbGw9IiMxZjI5MzciLz48cGF0aCBkPSJNMjYwIDQ0MGg0NnYtNDZoNTJ2NDZoNDZ2NTJoLTQ2djQ2aC01MnYtNDZoLTQ2eiIgZmlsbD0iI2U1ZTdlYiIvPjxjaXJjbGUgY3g9IjcwMCIgY3k9IjQyMCIgcj0iMzAiIGZpbGw9IiMyMmM1NWUiLz48Y2lyY2xlIGN4PSI3NjgiIGN5PSI0ODgiIHI9IjMwIiBmaWxsPSIjZWY0NDQ0Ii8+PGNpcmNsZSBjeD0iNzAwIiBjeT0iNTU2IiByPSIzMCIgZmlsbD0iIzNiODJmNiIvPjxjaXJjbGUgY3g9IjYzMiIgY3k9IjQ4OCIgcj0iMzAiIGZpbGw9IiNmNTllMGIiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSI1OTAiIHI9IjUyIiBmaWxsPSIjMWYyOTM3Ii8+PGNpcmNsZSBjeD0iNDAwIiBjeT0iNTkwIiByPSIzNCIgZmlsbD0iIzM3NDE1MSIvPjxjaXJjbGUgY3g9IjU2MCIgY3k9IjU5MCIgcj0iNTIiIGZpbGw9IiMxZjI5MzciLz48Y2lyY2xlIGN4PSI1NjAiIGN5PSI1OTAiIHI9IjM0IiBmaWxsPSIjMzc0MTUxIi8+PC9nPjwvc3ZnPg==']
   ];
+  // Each category's subcategories, in CATS order, with the reference
+  // store's own counts, exactly as CATS carries them for the categories
+  // themselves. The names are the ones the shop filters list under each
+  // category, so a tap here filters by a subcategory the shop really
+  // knows. The last value names the subcategory's
+  // picture under assets/img/sub/. "Others" has no subcategories in the
+  // reference either, which is why its row carries no arrow.
+  const SUB_CATS=[
+    [['Desktop PCs',2,'#1d4ed8','desktop-pcs'],['Laptops',8,'#12b5c9','laptops'],
+     ['Gaming Laptops',1,'#8b5cf6','gaming-laptops'],['Monitors',1,'#f5b93f','monitors'],
+     ['Printers',1,'#5b7186','printers']],
+    [['Smartphones',13,'#12b5c9','smartphones'],['Tablets',2,'#1d4ed8','tablets'],
+     ['Cases & Covers',1,'#f07c1f','cases-covers'],['Screen Guards',1,'#0f9d63','screen-guards']],
+    [['Smart TV',2,'#f5b93f','smart-tv'],['Sound Systems',1,'#1d4ed8','sound-systems'],
+     ['Home Theaters',1,'#8b5cf6','home-theaters']],
+    [['Photo Cameras',1,'#8b5cf6','photo-cameras'],['Video Cameras',1,'#5b7186','video-cameras'],
+     ['DSLR Cameras',1,'#d6408f','dslr-cameras']],
+    [['Earbuds',1,'#0f9d63','earbuds'],['Over-Ear Headphones',2,'#5b7186','over-ear-headphones'],
+     ['Bluetooth Headsets',1,'#1d4ed8','bluetooth-headsets']],
+    [['Smart Watches',3,'#f2c9b8','smart-watches'],['Fitness Trackers',3,'#0f9d63','fitness-trackers']],
+    []
+  ];
   const SHOP_PAGES=['shop','category','subcategory'];
   const pageName=()=>($('[data-page]:not([hidden])')||{}).dataset?.page||'home-1';
   const pageEl=()=> $('[data-page]:not([hidden])');
@@ -4135,6 +4281,8 @@ window.addEventListener('scroll',()=>{
     if(e.key!=='Escape')return;
     if(openSheetEl)closeSheets();
     else if($('.m-search.open'))closeSearch();
+    else if(subScreen.classList.contains('open'))backFromSubs();
+    else if(bigScreen.classList.contains('open'))backFromBig();
     else if($('.m-screen.open'))closeScreens();
   });
   const make=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;
@@ -4181,43 +4329,100 @@ window.addEventListener('scroll',()=>{
     +'<div class="m-cat-list">'+CATS.map((c,i)=>
       '<button type="button" data-m-cat="'+i+'"><img src="'+c[4]+'" alt="">'
       +'<b>'+esc(c[0])+' <span>('+c[1]+')</span></b>'+(i<6?I.chev:'')+'</button>').join('')+'</div>');
+  // One builder for the big coloured row, because the categories and
+  // their subcategories are the same design: name and arrow, product
+  // count underneath, picture on a coloured shape. A category row is a
+  // button that opens the next screen; a subcategory row is a real
+  // subcategory link, which is what makes the shop filter itself.
+  const bigRow=(tag,attrs,name,count,color,img,chev)=>
+    '<'+tag+' class="m-big-cat" '+attrs+'>'
+    +'<span class="m-big-text"><b>'+esc(name)+(chev?I.chev:'')+'</b>'
+    +'<span>'+(count===1?'1 Product':count+' Products')+'</span></span>'
+    +'<span class="m-big-art" style="background:'+color+'"><img src="'+img+'" alt=""></span></'+tag+'>';
   const bigScreen=make('m-screen',
     '<div class="m-screen-head"><button type="button" class="m-back" data-m-back>'+I.back+'<span>Back</span></button></div>'
     +'<div class="m-big-cats">'+CATS.map((c,i)=>
-      '<button type="button" class="m-big-cat" data-m-big="'+i+'">'
-      +'<span class="m-big-text"><b>'+esc(c[0].toUpperCase())+(i<6?I.chev:'')+'</b>'
-      +'<span>'+c[2]+' Products</span></span>'
-      +'<span class="m-big-art" style="background:'+c[3]+'"><img src="'+c[4]+'" alt=""></span></button>').join('')+'</div>');
+      bigRow('button','type="button" data-m-big="'+i+'"',c[0].toUpperCase(),c[2],c[3],c[4],i<6)).join('')+'</div>');
+  const subScreen=make('m-screen',
+    '<div class="m-screen-head"><button type="button" class="m-back" data-m-sub-back>'+I.back+'<span>Back</span></button>'
+    +'<h2 class="m-sub-title" data-m-sub-title></h2></div>'
+    +'<div class="m-big-cats" data-m-sub-list></div>');
   function closeScreens(){
     $$('.m-screen.open').forEach(s=>s.classList.remove('open'));
     document.body.classList.remove('m-lock');
   }
-  function openCategories(){closeSheets();bigScreen.classList.remove('open');
-    catScreen.classList.add('open');catScreen.scrollTop=0;document.body.classList.add('m-lock');}
+  // Going back lands where you left off, not at the top of the list again.
+  // The strict true matters: openCategories also serves as a click
+  // handler, where the first argument is the event.
+  let catScroll=0,bigScroll=0;
+  function openCategories(restore){closeSheets();
+    $$('.m-screen.open').forEach(s=>s.classList.remove('open'));
+    catScreen.classList.add('open');
+    catScreen.scrollTop=restore===true?catScroll:0;
+    document.body.classList.add('m-lock');}
   $('[data-m-close]',catScreen).addEventListener('click',closeScreens);
-  // The big category rows open from the Categories list and from "Shop by
-  // category" in the hamburger menu; Back returns to whichever sent you.
-  let bigOrigin='list';
-  function openBigCategories(origin){
+  // The big category rows open from "Shop by category" in the hamburger
+  // menu; Back returns to whichever screen sent you.
+  let bigOrigin='list',subOrigin='list';
+  function openBigCategories(origin,restore){
     bigOrigin=origin||'list';
     closeSheets();
     $$('.m-screen.open').forEach(s=>s.classList.remove('open'));
-    bigScreen.classList.add('open');bigScreen.scrollTop=0;
+    bigScreen.classList.add('open');
+    bigScreen.scrollTop=restore===true?bigScroll:0;
     document.body.classList.add('m-lock');
   }
-  $$('[data-m-cat]',catScreen).forEach(b=>b.addEventListener('click',()=>openBigCategories('list')));
-  $('[data-m-back]',bigScreen).addEventListener('click',()=>{
-    if(bigOrigin==='menu'){bigScreen.classList.remove('open');
-      document.querySelector('.m-menu')?.classList.add('open');}
-    else openCategories();
-  });
-  $$('[data-m-big]',bigScreen).forEach(b=>b.addEventListener('click',()=>{
-    const name=CATS[+b.dataset.mBig][0];
+  function goCategory(name){
     closeScreens();
     // Reuse a real category link so the category page filters itself.
-    const link=$$('a[href="#/category"]').find(a=>a.dataset.category===name);
+    const link=$$('a[href="#/category"]')
+      .find(a=>a.dataset.category===name&&!a.closest('.m-screen'));
     if(link)link.click();else location.hash='#/category';
-  }));
+  }
+  // Tapping a category shows its own subcategories in the big coloured
+  // rows, not the categories again. The name stays in title case here —
+  // the row's CSS uppercases it — because that is the wording the Arabic
+  // pass knows how to translate. "All Products" closes the list with the
+  // category's own picture, so the whole category is still one tap away
+  // now that the category row itself opens this screen. A category with
+  // no subcategories ("Others", the row without an arrow) skips straight
+  // to its products.
+  function openSubcategories(i,origin){
+    const cat=CATS[i],subs=SUB_CATS[i]||[];
+    if(!subs.length){goCategory(cat[0]);return;}
+    subOrigin=origin||'list';
+    if(subOrigin==='big')bigScroll=bigScreen.scrollTop;
+    else catScroll=catScreen.scrollTop;
+    $('[data-m-sub-title]',subScreen).textContent=cat[0];
+    $('[data-m-sub-list]',subScreen).innerHTML=
+      subs.map(s=>bigRow('a','href="#/subcategory" data-subcategory="'+esc(s[0])+'" data-m-sub-go',
+          s[0],s[1],s[2],'assets/img/sub/'+s[3]+'.svg',true)).join('')
+      +bigRow('a','href="#/category" data-category="'+esc(cat[0])+'" data-m-sub-go',
+          'All Products',cat[1],cat[3],cat[4],true);
+    // The shop logic hears the same click and applies the filter; this
+    // only takes the screen out of the way, including when the shopper is
+    // already on the subcategory page and the hash won't change.
+    $$('[data-m-sub-go]',subScreen).forEach(a=>a.addEventListener('click',closeScreens));
+    closeSheets();
+    $$('.m-screen.open').forEach(s=>s.classList.remove('open'));
+    subScreen.classList.add('open');subScreen.scrollTop=0;
+    document.body.classList.add('m-lock');
+  }
+  function backFromBig(){
+    if(bigOrigin==='menu'){bigScreen.classList.remove('open');
+      document.querySelector('.m-menu')?.classList.add('open');}
+    else openCategories(true);
+  }
+  function backFromSubs(){
+    if(subOrigin==='big')openBigCategories(bigOrigin,true);
+    else openCategories(true);
+  }
+  $$('[data-m-cat]',catScreen).forEach(b=>
+    b.addEventListener('click',()=>openSubcategories(+b.dataset.mCat,'list')));
+  $$('[data-m-big]',bigScreen).forEach(b=>
+    b.addEventListener('click',()=>openSubcategories(+b.dataset.mBig,'big')));
+  $('[data-m-back]',bigScreen).addEventListener('click',backFromBig);
+  $('[data-m-sub-back]',subScreen).addEventListener('click',backFromSubs);
 
   /* ---------- shop head, strip and sort ---------- */
   const sortSheet=make('m-sheet','<div class="m-sheet-grab"></div>'
@@ -4422,6 +4627,12 @@ window.addEventListener('scroll',()=>{
       +Math.min(100,Math.max(0,rating/5*100))+'%">★★★★★</i></span>'
       +'<span aria-hidden="true">'+rating.toFixed(1)+'</span></span>'
     :'';
+  // The same three states the card ribbon shows, shortened to what fits
+  // beside a price: the count is the part worth keeping, so "Only 3 left"
+  // carries it and the amber dot says why it's being mentioned.
+  const stockHTML=(p,out)=>'<span class="m-prod-stock'
+    +(out?' out':p?.lowStock?' low':'')+'"><i></i><span>'
+    +(out?'Out of stock':p?.lowStock?'Only '+p.stock+' left':'In stock')+'</span></span>';
   function openProductSheet(card){
     const title=card._p?.title||$('h3',card)?.textContent.trim()||'Product';
     const img=$('.img-primary',card)?.getAttribute('src')||'';
@@ -4444,8 +4655,7 @@ window.addEventListener('scroll',()=>{
       +'<div class="m-prod-price-row">'
       +(price?'<span class="price m-prod-price"><strong>'+esc(price)+'</strong>'
         +(old?'<del>'+esc(old)+'</del>':'')+'</span>':'')
-      +'<span class="m-prod-stock'+(out?' out':'')+'"><i></i><span>'
-      +(out?'Out of stock':'In stock')+'</span></span></div>'
+      +stockHTML(card._p,out)+'</div>'
       +'</div></div>'
       +(out
         ?'<button type="button" class="m-action m-blue" data-m-act="notify">'+I.bell+'<span>Notify Me</span></button>'
@@ -4498,8 +4708,7 @@ window.addEventListener('scroll',()=>{
           +(p.sub?'<span>'+esc(p.sub)+'</span>':'')+'</div>':'')
         +'<button type="button" class="m-sim-title" data-m-sim-open="'+i+'">'+esc(p.title)+'</button>'
         +'<div class="m-sim-rating-row">'+ratingHTML(p.rating)
-        +'<span class="m-prod-stock'+(out?' out':'')+'"><i></i><span>'
-        +(out?'Out of stock':'In stock')+'</span></span></div>'
+        +stockHTML(p,out)+'</div>'
         +(price?'<div class="m-prod-price-row"><span class="price m-prod-price"><strong>'+esc(price)+'</strong>'
           +(old?'<del>'+esc(old)+'</del>':'')+'</span></div>':'')
         +(out
@@ -4791,6 +5000,10 @@ window.addEventListener('scroll',()=>{
     if($('.filters.open'))return ()=>$$('.filters.open').forEach(f=>f.classList.remove('open'));
     if($('.m-sheet.open'))return closeSheets;
     if($('.m-search.open'))return closeSearch;
+    // A drilled-in screen steps back one level, the way its own Back
+    // button does, instead of dropping the shopper out to the page.
+    if(subScreen.classList.contains('open'))return backFromSubs;
+    if(bigScreen.classList.contains('open'))return backFromBig;
     if($('.m-screen.open'))return closeScreens;
     return null;
   }
