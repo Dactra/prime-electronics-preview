@@ -4283,6 +4283,7 @@ window.addEventListener('scroll',()=>{
     else if($('.m-search.open'))closeSearch();
     else if(subScreen.classList.contains('open'))backFromSubs();
     else if(bigScreen.classList.contains('open'))backFromBig();
+    else if(catScreen.classList.contains('open'))backFromCategories();
     else if($('.m-screen.open'))closeScreens();
   });
   const make=(cls,html)=>{const d=document.createElement('div');d.className=cls;d.innerHTML=html;
@@ -4353,16 +4354,27 @@ window.addEventListener('scroll',()=>{
   }
   // Going back lands where you left off, not at the top of the list again.
   // The strict true matters: openCategories also serves as a click
-  // handler, where the first argument is the event.
-  let catScroll=0,bigScroll=0;
-  function openCategories(restore){closeSheets();
+  // handler, where the first argument is the event. Every entry point —
+  // "Shop by category" in the hamburger menu included — opens this plain
+  // Categories list; the big coloured rows are for subcategories only.
+  // The origin sticks through a restore, so backing out of a list the
+  // menu opened lands in the menu again, while the X still closes all.
+  let catScroll=0,bigScroll=0,catOrigin='page';
+  function openCategories(restore,origin){closeSheets();
+    if(origin)catOrigin=origin;
+    else if(restore!==true)catOrigin='page';
     $$('.m-screen.open').forEach(s=>s.classList.remove('open'));
     catScreen.classList.add('open');
     catScreen.scrollTop=restore===true?catScroll:0;
     document.body.classList.add('m-lock');}
   $('[data-m-close]',catScreen).addEventListener('click',closeScreens);
-  // The big category rows open from "Shop by category" in the hamburger
-  // menu; Back returns to whichever screen sent you.
+  function backFromCategories(){
+    if(catOrigin==='menu'){catScreen.classList.remove('open');
+      document.querySelector('.m-menu')?.classList.add('open');
+      document.body.classList.add('m-lock');}
+    else closeScreens();
+  }
+  // Back returns to whichever screen sent you.
   let bigOrigin='list',subOrigin='list';
   function openBigCategories(origin,restore){
     bigOrigin=origin||'list';
@@ -4582,7 +4594,7 @@ window.addEventListener('scroll',()=>{
     +'</div>');
   $('[data-m-close]',menuScreen).addEventListener('click',closeScreens);
   $$('[data-m-go]',menuScreen).forEach(a=>a.addEventListener('click',closeScreens));
-  $('[data-m-menu-cats]',menuScreen).addEventListener('click',()=>openBigCategories('menu'));
+  $('[data-m-menu-cats]',menuScreen).addEventListener('click',()=>openCategories(false,'menu'));
   $$('[data-m-expand]',menuScreen).forEach(b=>b.addEventListener('click',()=>{
     const sub=b.nextElementSibling;
     const open=sub.hidden;
@@ -5004,6 +5016,7 @@ window.addEventListener('scroll',()=>{
     // button does, instead of dropping the shopper out to the page.
     if(subScreen.classList.contains('open'))return backFromSubs;
     if(bigScreen.classList.contains('open'))return backFromBig;
+    if(catScreen.classList.contains('open'))return backFromCategories;
     if($('.m-screen.open'))return closeScreens;
     return null;
   }
