@@ -1786,10 +1786,12 @@ body.m-swipe-nav{overflow-x:clip}
 /* Notify me when available: its bell swings from the top every four
    seconds, with the rest of the animated icons at the end of the
    stylesheet. */
-/* Similar Products: a second sheet over the product menu, listing the
-   shop's other products from the same category. Rows rather than a grid,
-   because the preview categories hold one to three other products and a
-   half-empty grid row would read as something missing. */
+/* Similar Products: a second sheet over the product menu, listing up to
+   seven products -- the same category first, then the closest ones from
+   neighbouring categories, so a small category still shows a full list.
+   Rows rather than a grid, because each row carries the brand, rating,
+   stock, price and its own Add to cart / Notify me button. The sheet
+   scrolls under its sticky head, with View all in this category last. */
 .m-sim-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;
   background:#fff;padding:4px 10px 12px;border-bottom:1px solid #eceef1}
 .m-sim-back{display:grid;place-items:center;width:44px;height:44px;flex:0 0 auto;border:0;
@@ -5335,23 +5337,59 @@ window.addEventListener('scroll',()=>{
     }));
     showSheet(prodSheet);
   }
-  /* ---------- Similar Products, from the same category ---------- */
+  /* ---------- Similar Products ---------- */
   // The shop's cards are the catalogue, the same source the search overlay
   // reads, so home and category repeats of one product never come back as
   // separate suggestions. The product you opened drops out by name and
   // price, because the card behind the menu is often another page's copy
-  // of it. What stays is ranked the way a shopper means "similar": the
-  // same subcategory first, then the same brand, with in-stock products
-  // ahead and the closest price breaking the remaining ties.
+  // of it. Same-category products come first, ranked the way a shopper
+  // means "similar": the same subcategory, then the same brand, with
+  // in-stock products ahead and the closest price breaking the remaining
+  // ties. The preview catalogue is small -- some categories hold only one
+  // other product -- so the list is then filled up to seven with the
+  // closest products from neighbouring categories (a laptop suggests
+  // phones and headphones before a TV), same brand and in-stock first,
+  // closest price next. A title already shown is skipped while other
+  // titles remain, so the synthetic catalogue's repeats never fill the
+  // sheet with the same name twice; repeats only return if fewer than
+  // seven distinct titles exist at all.
+  const SIMILAR_NEAR={
+    'Computers & Accessories':['Smartphones & Tablets','Headphones','Wearable Electronics','TV, Video & Audio','Camera','Others'],
+    'Smartphones & Tablets':['Wearable Electronics','Headphones','Computers & Accessories','Camera','TV, Video & Audio','Others'],
+    'TV, Video & Audio':['Headphones','Computers & Accessories','Smartphones & Tablets','Camera','Wearable Electronics','Others'],
+    'Camera':['Smartphones & Tablets','Computers & Accessories','TV, Video & Audio','Wearable Electronics','Headphones','Others'],
+    'Headphones':['Smartphones & Tablets','TV, Video & Audio','Wearable Electronics','Computers & Accessories','Camera','Others'],
+    'Wearable Electronics':['Smartphones & Tablets','Headphones','Computers & Accessories','Camera','TV, Video & Audio','Others'],
+    'Others':['Smartphones & Tablets','Computers & Accessories','Headphones','Wearable Electronics','TV, Video & Audio','Camera']
+  };
   function openSimilar(source){
     const sp=source._p||{};
     const cat=sp.category||$('.meta span',source)?.textContent.trim()||'';
     const score=p=>(sp.sub&&p.sub===sp.sub?4:0)+(sp.brand&&p.brand===sp.brand?2:0)+(p.inStock?1:0);
-    const hits=$$('[data-page="shop"] .product-card')
-      .filter(c=>c!==source&&c._p&&c._p.category===cat
-        &&!(c._p.title===sp.title&&c._p.price===sp.price))
-      .sort((a,b)=>score(b._p)-score(a._p)
-        ||Math.abs(a._p.price-(sp.price||0))-Math.abs(b._p.price-(sp.price||0)));
+    const byPrice=(a,b)=>Math.abs(a._p.price-(sp.price||0))-Math.abs(b._p.price-(sp.price||0));
+    const pool=$$('[data-page="shop"] .product-card')
+      .filter(c=>c!==source&&c._p
+        &&!(c._p.title===sp.title&&c._p.price===sp.price));
+    const same=pool.filter(c=>c._p.category===cat)
+      .sort((a,b)=>score(b._p)-score(a._p)||byPrice(a,b));
+    const near=SIMILAR_NEAR[cat]||[];
+    const nearRank=p=>{const i=near.indexOf(p.category);return i<0?near.length:i;};
+    const others=pool.filter(c=>c._p.category!==cat)
+      .sort((a,b)=>nearRank(a._p)-nearRank(b._p)
+        ||((sp.brand&&b._p.brand===sp.brand)-(sp.brand&&a._p.brand===sp.brand))
+        ||(b._p.inStock-a._p.inStock)
+        ||byPrice(a,b)
+        ||(b._p.rating||0)-(a._p.rating||0));
+    const ranked=[...same,...others],hits=[],shownTitles=new Set();
+    for(const c of ranked){
+      if(hits.length>=7)break;
+      if(shownTitles.has(c._p.title))continue;
+      shownTitles.add(c._p.title);hits.push(c);
+    }
+    for(const c of ranked){
+      if(hits.length>=7)break;
+      if(!hits.includes(c))hits.push(c);
+    }
     const row=(c,i)=>{
       const p=c._p,out=c.classList.contains('is-out-of-stock');
       const price=$('.price strong',c)?.textContent.trim()||'';
