@@ -2086,6 +2086,112 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
    height so a no-colour card's price sits level with its neighbours. */
 .price-row .swatches:empty{min-height:30px}
 @media(min-width:768px){.price-row .swatches:empty{min-height:25px}}
+
+/* ===== Calm animated icons =====
+   Short, one-shot motion where it earns its place: the Notify bell,
+   the wishlist heart, the cart, search and the menu button. Nothing
+   loops across the page -- the only idle motion is a single bell
+   (product page / Quick View / the mobile product sheet) ringing
+   briefly, then resting for a long while. Everything else moves
+   once, on hover, focus or press, and reduced motion turns it off. */
+@keyframes iconBell{
+ 0%,100%{transform:rotate(0)}
+ 18%{transform:rotate(14deg)}
+ 38%{transform:rotate(-11deg)}
+ 56%{transform:rotate(8deg)}
+ 72%{transform:rotate(-5deg)}
+ 86%{transform:rotate(2.5deg)}
+}
+@keyframes iconBellIdle{
+ 0%,100%{transform:rotate(0)}
+ 1.6%{transform:rotate(14deg)}
+ 3.4%{transform:rotate(-11deg)}
+ 5%{transform:rotate(8deg)}
+ 6.4%{transform:rotate(-5deg)}
+ 7.6%,92%{transform:rotate(0)}
+}
+@keyframes iconHeart{
+ 0%,100%{transform:scale(1)}
+ 35%{transform:scale(1.28)}
+ 60%{transform:scale(.92)}
+ 80%{transform:scale(1.08)}
+}
+@keyframes iconCart{
+ 0%,100%{transform:translateX(0) rotate(0)}
+ 30%{transform:translateX(-1.5px) rotate(-5deg)}
+ 60%{transform:translateX(2px) rotate(3.5deg)}
+ 82%{transform:translateX(-.5px) rotate(-1.5deg)}
+}
+@keyframes iconBadge{
+ 0%,100%{transform:scale(1)}
+ 40%{transform:scale(1.45)}
+ 70%{transform:scale(.9)}
+}
+@keyframes iconSearch{
+ 0%,100%{transform:rotate(0) scale(1)}
+ 35%{transform:rotate(-14deg) scale(1.12)}
+ 70%{transform:rotate(6deg) scale(1.05)}
+}
+@keyframes iconMenuPop{
+ 0%,100%{transform:scale(1)}
+ 40%{transform:scale(1.14)}
+ 70%{transform:scale(.96)}
+}
+@keyframes iconMenuLine{
+ 0%,100%{transform:translateX(0)}
+ 45%{transform:translateX(2.5px)}
+}
+.anim-bell svg{transform-origin:50% 8%;animation:iconBell .85s ease-in-out}
+.anim-heart svg{transform-origin:50% 55%;animation:iconHeart .55s ease-in-out}
+.anim-cart svg{transform-origin:50% 82%;animation:iconCart .6s ease-in-out}
+.anim-badge{animation:iconBadge .55s ease-in-out}
+[data-cart-head-count]{display:inline-block}
+.anim-search svg{transform-origin:45% 45%;animation:iconSearch .55s ease-in-out}
+.anim-menu svg{transform-origin:50% 50%;animation:iconMenuPop .5s ease-in-out}
+.anim-menu svg path{animation:iconMenuLine .5s ease-in-out}
+.anim-menu svg path:nth-child(2){animation-delay:.07s}
+.anim-menu svg path:nth-child(3){animation-delay:.14s}
+/* A wished heart stays filled, so the press has a lasting result. */
+[data-wishlist][aria-pressed="true"] svg,
+[data-pd-wishlist][aria-pressed="true"] svg,
+[data-mini-wishlist][aria-pressed="true"] svg{fill:currentColor}
+/* The one idle bell: a brief ring, then a long rest. The sheet bell
+   slows from its old 3s cycle to the same calm rhythm. */
+.m-action[data-m-act="notify"] svg{transform-origin:50% 8%;
+ animation:iconBellIdle 11s ease-in-out infinite}
+.pd-notify svg,.qv-notify svg{transform-origin:50% 8%;
+ animation:iconBellIdle 14s ease-in-out infinite}
+@media(hover:hover) and (pointer:fine){
+ .notify-bar:hover svg,.notify-bar:focus-visible svg,
+ .pd-notify:hover svg,.pd-notify:focus-visible svg,
+ .qv-notify:hover svg,.qv-notify:focus-visible svg{
+  transform-origin:50% 8%;animation:iconBell .85s ease-in-out}
+ [data-wishlist]:hover svg,[data-pd-wishlist]:hover svg,
+ [data-mini-wishlist]:hover svg,
+ .actions-nav a[href="#/wishlist"]:hover svg{
+  transform-origin:50% 55%;animation:iconHeart .55s ease-in-out}
+ .actions-nav a[href="#/cart"]:hover svg,
+ [data-add-cart]:hover svg,[data-mini-add]:hover svg{
+  transform-origin:50% 82%;animation:iconCart .6s ease-in-out}
+ .search button:hover svg,.brands-search button:hover svg{
+  transform-origin:45% 45%;animation:iconSearch .55s ease-in-out}
+ .m-icon-btn[aria-label="Menu"]:hover svg path{animation:iconMenuLine .5s ease-in-out}
+ .m-icon-btn[aria-label="Menu"]:hover svg path:nth-child(2){animation-delay:.07s}
+ .m-icon-btn[aria-label="Menu"]:hover svg path:nth-child(3){animation-delay:.14s}
+}
+@media(prefers-reduced-motion:reduce){
+ .anim-bell svg,.anim-heart svg,.anim-cart svg,.anim-badge,
+ .anim-search svg,.anim-menu svg,.anim-menu svg path,
+ .m-action[data-m-act="notify"] svg,.pd-notify svg,.qv-notify svg,
+ .notify-bar:hover svg,.pd-notify:hover svg,.qv-notify:hover svg,
+ [data-wishlist]:hover svg,[data-pd-wishlist]:hover svg,
+ [data-mini-wishlist]:hover svg,
+ .actions-nav a[href="#/wishlist"]:hover svg,
+ .actions-nav a[href="#/cart"]:hover svg,
+ [data-add-cart]:hover svg,[data-mini-add]:hover svg,
+ .search button:hover svg,.brands-search button:hover svg,
+ .m-icon-btn[aria-label="Menu"]:hover svg path{animation:none}
+}
 </style>
 </head>
 <body>
@@ -5582,6 +5688,51 @@ window.addEventListener('scroll',()=>{
         window.scrollTo(0,0);
       },80);
     });
+  });
+})();
+
+/* Calm animated icons: one short motion per interaction, nothing
+   looping. Delegated, so dynamically built sheets and menus are
+   covered without touching the existing handlers. */
+(function(){
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function play(el,cls){
+    if(!el||calm.matches)return;
+    el.classList.remove(cls);
+    void el.offsetWidth; /* restart even on a quick second press */
+    el.classList.add(cls);
+    var done=function(){el.classList.remove(cls);};
+    el.addEventListener('animationend',done,{once:true});
+    setTimeout(done,1100);
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(!t||!t.closest)return;
+    var el;
+    if(el=t.closest('[data-notify],[data-m-act="notify"]')){play(el,'anim-bell');return;}
+    if(el=t.closest('[data-wishlist],[data-pd-wishlist],[data-mini-wishlist],[data-m-act="wishlist"],[data-m-nav="wishlist"],.actions-nav a[href="#/wishlist"]')){play(el,'anim-heart');return;}
+    if(el=t.closest('[data-add-cart],[data-mini-add],[data-m-act="cart"],.actions-nav a[href="#/cart"]')){
+      play(el,'anim-cart');
+      if(!el.matches('.actions-nav a')){
+        play(document.querySelector('.actions-nav a[href="#/cart"]'),'anim-cart');
+        play(document.querySelector('[data-cart-count]'),'anim-badge');
+        play(document.querySelector('[data-cart-head-count]'),'anim-badge');
+      }
+      return;
+    }
+    if(el=t.closest('.search button,.brands-search button,[data-m-nav-search],.m-icon-btn[aria-label="Search"]')){play(el,'anim-search');return;}
+    if(el=t.closest('.m-icon-btn[aria-label="Menu"],[data-m-quick]')){play(el,'anim-menu');return;}
+  });
+  /* Focusing a search field gives its magnifier the same small sweep;
+     on mobile this is the icon inside the opened search bar. */
+  document.addEventListener('focusin',function(e){
+    var t=e.target;
+    if(!t||!t.matches)return;
+    if(t.matches('.m-search-bar input'))play(t.closest('.m-search-bar'),'anim-search');
+    else if(t.matches('.search input,.brands-search input')){
+      var form=t.closest('form');
+      play(form&&form.querySelector('button'),'anim-search');
+    }
   });
 })();
 </script>
