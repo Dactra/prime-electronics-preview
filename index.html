@@ -934,19 +934,53 @@ h2{font-size:26px}
 }
 
 
-/* ===== Categories strip on Shop (like the reference screenshot) ===== */
+/* ===== Categories strip on Shop: one row that slides sideways =====
+   All seven categories stay on a single row and the row itself moves:
+   drag it with the mouse, swipe it by touch, or use the side arrows.
+   The arrows and the small progress rail under the row are the sign
+   that it moves -- the "next" arrow nudges gently until the row is
+   first scrolled, an arrow fades out at its end of the row, and the
+   rail's thumb travels with the scroll. The native scrollbar stays
+   hidden so the rail is the one indicator. */
 .cat-strip-wrap{margin-bottom:1.6rem}
 .cat-strip-title{font-size:19px;font-weight:600;margin:0 0 .9rem}
-.chips.cat-strip{display:flex;flex-wrap:wrap;gap:.55rem;padding:0;overflow:visible;white-space:normal}
-.chips.cat-strip a{display:inline-flex;align-items:center;gap:.55rem;border:1px solid #e3e6eb;border-radius:8px;background:#fff;padding:.45rem .8rem .45rem .5rem;min-height:50px;font-size:13px;white-space:nowrap;font-weight:600;color:#111827;transition:border-color .18s,box-shadow .18s}
+.cat-strip-viewport{position:relative}
+.chips.cat-strip{display:flex;flex-wrap:nowrap;gap:.55rem;padding:2px 2px 10px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;cursor:grab;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
+.chips.cat-strip::-webkit-scrollbar{display:none}
+.chips.cat-strip.is-dragging{cursor:grabbing}
+.chips.cat-strip.is-dragging a{pointer-events:none}
+.chips.cat-strip a{flex:0 0 auto;display:inline-flex;align-items:center;gap:.55rem;border:1px solid #e3e6eb;border-radius:8px;background:#fff;padding:.45rem .8rem .45rem .5rem;min-height:50px;font-size:13px;white-space:nowrap;font-weight:600;color:#111827;transition:border-color .18s,box-shadow .18s;user-select:none;-webkit-user-select:none}
 .chips.cat-strip a:hover{border-color:#1d4ed8;box-shadow:0 4px 14px rgba(29,78,216,.12)}
 .chips.cat-strip a.active{background:#eff6ff;color:#1d4ed8;border-color:#1d4ed8}
-.chips.cat-strip img{width:42px;height:32px;border-radius:5px;object-fit:cover;flex:0 0 auto;background:#f3f4f4}
+.chips.cat-strip img{width:42px;height:32px;border-radius:5px;object-fit:cover;flex:0 0 auto;background:#f3f4f4;pointer-events:none;-webkit-user-drag:none}
+.cat-strip-arrow{position:absolute;top:calc(50% - 5px);z-index:3;display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid #e3e6eb;background:#fff;color:#1d4ed8;box-shadow:0 4px 14px rgba(15,23,42,.18);cursor:pointer;transform:translateY(-50%);transition:opacity .18s,background .18s,color .18s}
+.cat-strip-arrow:hover{background:#1d4ed8;color:#fff}
+.cat-strip-arrow svg{width:18px;height:18px}
+.cat-strip-arrow.prev{left:-8px}
+.cat-strip-arrow.next{right:-8px}
+[dir="rtl"] .cat-strip-arrow.prev{left:auto;right:-8px}
+[dir="rtl"] .cat-strip-arrow.next{right:auto;left:-8px}
+[dir="rtl"] .cat-strip-arrow svg{transform:scaleX(-1)}
+.cat-strip-arrow[disabled]{opacity:0;pointer-events:none}
+.cat-strip-wrap:not(.has-scrolled) .cat-strip-arrow.next svg{animation:catStripNudge 1.6s ease-in-out infinite}
+[dir="rtl"] .cat-strip-wrap:not(.has-scrolled) .cat-strip-arrow.next svg{animation-name:catStripNudgeRtl}
+@keyframes catStripNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes catStripNudgeRtl{0%,100%{transform:scaleX(-1) translateX(0)}50%{transform:scaleX(-1) translateX(3px)}}
+.cat-strip-rail{position:relative;height:4px;margin-top:2px;border-radius:99px;background:#e8ebf0;overflow:hidden}
+.cat-strip-thumb{position:absolute;top:0;bottom:0;left:0;width:25%;border-radius:99px;background:#1d4ed8;will-change:transform}
+.cat-strip-wrap.no-overflow .cat-strip-rail,.cat-strip-wrap.no-overflow .cat-strip-arrow{display:none}
+@media(prefers-reduced-motion:reduce){
+.cat-strip-wrap:not(.has-scrolled) .cat-strip-arrow.next svg{animation:none}
+}
 @media(max-width:767.98px){
-.chips.cat-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
-.chips.cat-strip a{min-height:56px;padding:.45rem .6rem;font-size:12.5px;line-height:1.3;white-space:normal;min-width:0}
+.chips.cat-strip a{min-height:56px;padding:.45rem .6rem;font-size:12.5px;line-height:1.3;white-space:nowrap}
 .chips.cat-strip img{width:38px;height:32px}
 .cat-strip-title{font-size:17px;margin-bottom:.7rem}
+.cat-strip-arrow{width:34px;height:34px}
+.cat-strip-arrow.prev{left:0}
+.cat-strip-arrow.next{right:0}
+[dir="rtl"] .cat-strip-arrow.prev{left:auto;right:0}
+[dir="rtl"] .cat-strip-arrow.next{right:auto;left:0}
 }
 
 /* ===== Arabic / RTL =====
@@ -1414,11 +1448,9 @@ section:has(>.category-grid) .section-head{display:none}
 .m-see-all svg{width:16px;height:16px}
 [dir="rtl"] .m-see-all svg{transform:scaleX(-1)}
 .chips.cat-strip{display:flex;flex-wrap:nowrap;gap:12px;overflow-x:auto;overflow-y:hidden;
-  padding:2px 2px 12px;margin:0 -12px;padding-inline:12px;scrollbar-width:thin;scrollbar-color:#c9ced6 #eef0f3;
+  padding:2px 2px 10px;margin:0 -12px;padding-inline:12px;scrollbar-width:none;
   -webkit-overflow-scrolling:touch}
-.chips.cat-strip::-webkit-scrollbar{height:5px}
-.chips.cat-strip::-webkit-scrollbar-thumb{background:#c9ced6;border-radius:99px}
-.chips.cat-strip::-webkit-scrollbar-track{background:#eef0f3}
+.chips.cat-strip::-webkit-scrollbar{display:none}
 .chips.cat-strip a{flex:0 0 auto;min-height:62px;gap:12px;padding:8px 18px 8px 10px;border-radius:8px;
   font-family:"Poppins","Alexandria",Arial,sans-serif;font-size:14.5px;font-weight:600;white-space:nowrap}
 [dir="rtl"] .chips.cat-strip a{padding:8px 10px 8px 18px}
@@ -5804,6 +5836,114 @@ window.addEventListener('scroll',()=>{
     });
     a.addEventListener('focus',function(){a.classList.add('is-peeking');});
     a.addEventListener('blur',function(){a.classList.remove('is-peeking');});
+  });
+})();
+
+/* Categories strip on Shop: one row, moved by dragging with the mouse,
+   swiping by touch (the row's own native scroll), or the side arrows.
+   The arrows fade at their end of the row and the progress rail's thumb
+   travels with the scroll, so it is always clear the row moves and how
+   far along it is. A drag past a few pixels swallows the click that
+   follows it, so letting go over a category does not open it. */
+(function(){
+  var chev=function(d){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(d<0?'m14.5 5-7 7 7 7':'m9.5 5 7 7-7 7')+'"/></svg>';};
+  document.querySelectorAll('.cat-strip-wrap').forEach(function(wrap){
+    var strip=wrap.querySelector('.chips.cat-strip');
+    if(!strip||wrap.querySelector('.cat-strip-viewport'))return;
+    var viewport=document.createElement('div');
+    viewport.className='cat-strip-viewport';
+    strip.before(viewport);
+    viewport.appendChild(strip);
+    var prev=document.createElement('button');
+    prev.type='button';prev.className='cat-strip-arrow prev';
+    prev.setAttribute('aria-label','Scroll categories back');
+    prev.innerHTML=chev(-1);
+    var next=document.createElement('button');
+    next.type='button';next.className='cat-strip-arrow next';
+    next.setAttribute('aria-label','Scroll categories forward');
+    next.innerHTML=chev(1);
+    viewport.appendChild(prev);
+    viewport.appendChild(next);
+    var rail=document.createElement('div');
+    rail.className='cat-strip-rail';
+    rail.setAttribute('aria-hidden','true');
+    var thumb=document.createElement('div');
+    thumb.className='cat-strip-thumb';
+    rail.appendChild(thumb);
+    viewport.after(rail);
+
+    var rtl=function(){return document.documentElement.dir==='rtl';};
+    var queued=false;
+    function sync(){
+      queued=false;
+      var max=strip.scrollWidth-strip.clientWidth;
+      wrap.classList.toggle('no-overflow',max<=4);
+      if(max<=4)return;
+      var progress=Math.min(1,Math.max(0,Math.abs(strip.scrollLeft)/max));
+      if(progress>0.01)wrap.classList.add('has-scrolled');
+      prev.disabled=progress<=0.001;
+      next.disabled=progress>=0.999;
+      var ratio=Math.max(0.12,Math.min(1,strip.clientWidth/strip.scrollWidth));
+      thumb.style.width=(ratio*100)+'%';
+      var range=rail.clientWidth-thumb.offsetWidth;
+      var x=(rtl()?1-progress:progress)*range;
+      thumb.style.transform='translateX('+x+'px)';
+    }
+    function queueSync(){
+      if(queued)return;queued=true;
+      requestAnimationFrame(sync);
+    }
+    strip.addEventListener('scroll',queueSync,{passive:true});
+    window.addEventListener('resize',queueSync);
+    window.addEventListener('hashchange',function(){setTimeout(queueSync,60);});
+    if(window.ResizeObserver)new ResizeObserver(queueSync).observe(strip);
+    if(window.MutationObserver)new MutationObserver(queueSync)
+      .observe(document.documentElement,{attributes:true,attributeFilter:['dir']});
+
+    var calm=function(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches;};
+    function slide(dir){
+      var amount=Math.max(180,strip.clientWidth*0.7);
+      strip.scrollBy({left:(rtl()?-dir:dir)*amount,behavior:calm()?'auto':'smooth'});
+    }
+    prev.addEventListener('click',function(){slide(-1);});
+    next.addEventListener('click',function(){slide(1);});
+
+    /* Mouse drag. Touch keeps the native swipe, so only the mouse is
+       handled here; move/up listen on the window so a plain click on a
+       category still lands on its link. */
+    var drag=null,suppressClick=false;
+    strip.addEventListener('dragstart',function(e){e.preventDefault();});
+    strip.addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='mouse'||e.button!==0)return;
+      drag={x:e.clientX,left:strip.scrollLeft,moved:false};
+    });
+    window.addEventListener('pointermove',function(e){
+      if(!drag)return;
+      var dx=e.clientX-drag.x;
+      if(!drag.moved&&Math.abs(dx)<6)return;
+      if(!drag.moved){
+        drag.moved=true;
+        strip.classList.add('is-dragging');
+        wrap.classList.add('has-scrolled');
+      }
+      strip.scrollLeft=drag.left-dx;
+    });
+    function endDrag(){
+      if(!drag)return;
+      if(drag.moved)suppressClick=true;
+      drag=null;
+      strip.classList.remove('is-dragging');
+    }
+    window.addEventListener('pointerup',endDrag);
+    window.addEventListener('pointercancel',endDrag);
+    strip.addEventListener('click',function(e){
+      if(!suppressClick)return;
+      suppressClick=false;
+      e.preventDefault();
+      e.stopPropagation();
+    },true);
+
+    sync();
   });
 })();
 </script>
