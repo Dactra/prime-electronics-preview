@@ -2334,7 +2334,11 @@ showPage(pageFromHash(), false);
     const color=card('Color','<div class="filter-scroll">'
       +FILTER_COLORS.map(([v,n,hex])=>check('Color',v,esc(v),countIf(p=>p.colors.includes(v)),
         '<span class="filter-swatch" style="background:'+hex+'" aria-hidden="true"></span>')).join('')+'</div>');
-    const availability=card('Availability',check('Availability','Hide out of stock','Hide out of stock',null));
+    // Two choices, not a lone "Hide out of stock": ticking one shows only
+    // that stock state, ticking both brings everything back.
+    const availability=card('Availability',
+      check('Availability','In stock','In stock',countIf(p=>p.inStock))
+      +check('Availability','Out of stock','Out of stock',countIf(p=>!p.inStock)));
     const rating=card('Rating',FILTER_RATING.map(([n])=>
       check('Rating',String(n),n+' <span class="star" aria-hidden="true">★</span> &amp; above',countIf(p=>p.rating>=n))).join(''));
     const tags=card('Tags',searchBox('Tags')+'<div class="filter-scroll" data-filter-list="Tags">'
@@ -2461,7 +2465,9 @@ showPage(pageFromHash(), false);
       &&has('Storage',v=>v.some(x=>p.storages.includes(x)))
       &&has('Display Size',v=>v.some(x=>p.displays.includes(x)))
       &&has('Color',v=>v.some(c=>p.colors.includes(c)))
-      &&(!selected(st,'Availability').length||p.inStock)
+      // OR inside Availability like the rest: both boxes ticked matches
+      // every product, one box keeps only that stock state.
+      &&has('Availability',v=>v.includes(p.inStock?'In stock':'Out of stock'))
       &&has('Tags',v=>v.some(t=>p.tags.includes(t)))
       // OR inside Rating too: 4★ or 3★ means anything from 3★ up.
       &&has('Rating',v=>p.rating>=Math.min(...v.map(x=>parseFloat(x)||0)));
@@ -3453,7 +3459,7 @@ window.addEventListener('scroll',()=>{
     "Scroll for more":"مرّر للمزيد","Edit profile":"تعديل الملف الشخصي",
     "All Products":"كل المنتجات","Brand":"العلامة التجارية","Storage":"التخزين",
     "Display Size":"مقاس الشاشة","Color":"اللون","Availability":"التوفر","Rating":"التقييم",
-    "Tags":"الوسوم","RESET":"إعادة تعيين","Hide out of stock":"إخفاء غير المتوفر",
+    "Tags":"الوسوم","RESET":"إعادة تعيين","In stock":"متوفر","Out of stock":"غير متوفر",
     "& above":"فأكثر","Clear Filters":"مسح الفلاتر","Clear filters":"مسح الفلاتر",
     "Filters":"الفلاتر","Close filters":"إغلاق الفلاتر","New":"جديد","Arrival":"وصل للتو",
     "New Arrival":"وصل للتو","Desktop PCs":"أجهزة سطح المكتب","Monitors":"الشاشات",
