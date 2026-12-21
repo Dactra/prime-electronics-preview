@@ -703,13 +703,18 @@ h2{font-size:26px}
 .pd-pager a{display:inline-flex;align-items:center;gap:.3rem;min-height:38px;padding:0 .55rem;border-radius:8px;color:#1d4ed8;font-weight:600}
 .pd-pager a:hover{background:#eff6ff}
 .pd-pager svg{width:17px;height:17px;flex:0 0 auto}
-/* Prev/next hover preview: standing on an arrow shows a small card of that
-   product (image, name, price, discount) below the pager, like the demo.
-   Desktop pointer only; tapping the arrow still navigates. */
+/* Prev/next hover popup: standing with the mouse on an arrow shows a
+   small card of that product (image, name, price, discount) below the
+   pager, like the demo. Shown by CSS :hover and, in parallel, by a
+   JS-added .is-peeking class on pointerenter/focus, so it still opens
+   on machines whose browser reports (hover:none) despite a real mouse
+   (touch laptops, tablets with a mouse). Tapping still navigates. */
+.pd-breadcrumb{position:relative;z-index:60}
 .pd-pager{position:relative}
-.pd-peek{position:absolute;top:calc(100% + 8px);right:0;z-index:40;display:flex;gap:.8rem;align-items:center;width:302px;padding:.7rem;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 14px 34px rgba(15,23,42,.16);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s ease,transform .18s ease,visibility .18s;pointer-events:none;text-align:left}
-.pd-pager a:hover .pd-peek,.pd-pager a:focus-visible .pd-peek{opacity:1;visibility:visible;transform:none}
-.pd-peek img{width:64px;height:64px;object-fit:cover;border-radius:8px;background:#f3f4f4;flex:0 0 auto}
+.pd-peek{position:absolute;top:calc(100% + 8px);right:0;z-index:90;display:flex;gap:.85rem;align-items:center;width:322px;padding:.75rem;background:#fff;border:1px solid #e5e7eb;border-radius:10px;box-shadow:0 16px 38px rgba(15,23,42,.18);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s ease,transform .18s ease,visibility .18s;pointer-events:none;text-align:left}
+.pd-pager a:hover .pd-peek,.pd-pager a:focus-visible .pd-peek,
+.pd-pager a.is-peeking .pd-peek{opacity:1;visibility:visible;transform:none}
+.pd-peek img{width:72px;height:72px;object-fit:cover;border-radius:8px;background:#f3f4f4;flex:0 0 auto}
 .pd-peek-body{display:flex;flex-direction:column;gap:.25rem;min-width:0}
 .pd-peek-body b{color:#111827;font-size:14.5px;font-weight:600;line-height:1.3}
 .pd-peek-price{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap;font-size:13px}
@@ -717,7 +722,7 @@ h2{font-size:26px}
 .pd-peek-price del{color:#6b7280}
 .pd-peek-price i{color:#f97316;font-style:normal;font-size:12px;font-weight:600}
 [dir="rtl"] .pd-peek{right:auto;left:0;text-align:right}
-@media(hover:none),(max-width:767.98px){.pd-peek{display:none}}
+@media(max-width:767.98px){.pd-peek{display:none}}
 .pd-layout{align-items:start;gap:3rem}
 /* Gallery: the stage crossfades to the next image every 4 seconds while it
    is on screen; the thin bar under it shows the time left, and hovering,
@@ -2112,30 +2117,33 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
 @media(min-width:768px){.price-row .swatches:empty{min-height:25px}}
 
 /* ===== Animated icons, clear enough to see =====
-   The Notify bell swings left and right from its top, rests, and rings
-   again every four seconds wherever it sits (product sheet, card bar,
-   product page, Quick View, the dialog itself). Everything else moves
+   The Notify bell swings left and right from its top, rests briefly,
+   and rings again wherever it sits (product sheet, card bar, product
+   page, Quick View, the dialog itself). Everything else moves
    once per press -- heart, cart, search, menu, bottom-nav tabs -- big
    enough to read on a phone with no hover involved, and hover repeats
    the same motion on desktop. Reduced motion turns all of it off. */
 @keyframes iconBell{
- 0%,100%{transform:rotate(0)}
- 16%{transform:rotate(24deg)}
- 34%{transform:rotate(-19deg)}
- 52%{transform:rotate(14deg)}
- 68%{transform:rotate(-9deg)}
- 82%{transform:rotate(5deg)}
- 92%{transform:rotate(-2deg)}
+ 0%,100%{transform:rotate(0) scale(1)}
+ 14%{transform:rotate(30deg) scale(1.14)}
+ 30%{transform:rotate(-25deg) scale(1.14)}
+ 46%{transform:rotate(19deg) scale(1.1)}
+ 62%{transform:rotate(-13deg) scale(1.08)}
+ 76%{transform:rotate(8deg) scale(1.05)}
+ 88%{transform:rotate(-4deg)}
 }
-/* One ring in the first second of each four, then a clear rest. */
+/* A clear ring for the first half of each short cycle, then a brief
+   rest, so the shake is easy to catch at a glance on a phone with no
+   hover involved -- like the animated-bell example. */
 @keyframes iconBellIdle{
- 0%,100%{transform:rotate(0)}
- 4%{transform:rotate(24deg)}
- 9%{transform:rotate(-19deg)}
- 14%{transform:rotate(14deg)}
- 19%{transform:rotate(-9deg)}
- 23%{transform:rotate(5deg)}
- 26%,96%{transform:rotate(0)}
+ 0%,100%{transform:rotate(0) scale(1)}
+ 7%{transform:rotate(30deg) scale(1.14)}
+ 15%{transform:rotate(-25deg) scale(1.14)}
+ 23%{transform:rotate(19deg) scale(1.1)}
+ 31%{transform:rotate(-13deg) scale(1.08)}
+ 38%{transform:rotate(8deg) scale(1.05)}
+ 44%{transform:rotate(-4deg)}
+ 50%,96%{transform:rotate(0) scale(1)}
 }
 @keyframes iconHeart{
  0%,100%{transform:scale(1)}
@@ -2182,15 +2190,19 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
 [data-wishlist][aria-pressed="true"] svg,
 [data-pd-wishlist][aria-pressed="true"] svg,
 [data-mini-wishlist][aria-pressed="true"] svg{fill:currentColor}
-/* Every Notify bell rings on the same four-second beat. Card bars are
-   staggered by their place in the grid so a row of sold-out cards
-   takes turns instead of ringing in unison. */
-.m-action[data-m-act="notify"] svg,.pd-notify svg,.qv-notify svg,
+/* Every Notify bell rings on its own, with no hover needed: desktop
+   card bars, the product page button and its sticky "Notify me" bar,
+   Quick View, the notify dialog, the mobile icon-menu row and the
+   Similar Products sheet button. Card bars are staggered by their
+   place in the grid so a row of sold-out cards takes turns instead
+   of ringing in unison. */
+[data-notify] svg,.m-action[data-m-act="notify"] svg,.m-sim-btn.notify svg,
+.pd-notify svg,.qv-notify svg,
 .notify-bar svg,.notify-submit svg,.notify-channel-icon.browser svg{
- transform-origin:50% 10%;animation:iconBellIdle 4s ease-in-out infinite}
-.product-card:nth-child(4n+2) .notify-bar svg{animation-delay:-1s}
-.product-card:nth-child(4n+3) .notify-bar svg{animation-delay:-2s}
-.product-card:nth-child(4n) .notify-bar svg{animation-delay:-3s}
+ transform-origin:50% 8%;animation:iconBellIdle 2.6s ease-in-out infinite}
+.product-card:nth-child(4n+2) .notify-bar svg{animation-delay:-.65s}
+.product-card:nth-child(4n+3) .notify-bar svg{animation-delay:-1.3s}
+.product-card:nth-child(4n) .notify-bar svg{animation-delay:-1.95s}
 /* Pressing the blue circle or the hamburger covers the icon itself
    with the sheet or screen it opens, so the motion lands inside what
    opened: Quick Access icons pop in turn, the menu logo gives the
@@ -2204,8 +2216,9 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
 @media(hover:hover) and (pointer:fine){
  .notify-bar:hover svg,.notify-bar:focus-visible svg,
  .pd-notify:hover svg,.pd-notify:focus-visible svg,
- .qv-notify:hover svg,.qv-notify:focus-visible svg{
-  transform-origin:50% 10%;animation:iconBell .95s ease-in-out}
+ .qv-notify:hover svg,.qv-notify:focus-visible svg,
+ .m-sim-btn.notify:hover svg,.m-sim-btn.notify:focus-visible svg{
+  transform-origin:50% 8%;animation:iconBell .95s ease-in-out}
  [data-wishlist]:hover svg,[data-pd-wishlist]:hover svg,
  [data-mini-wishlist]:hover svg,
  .actions-nav a[href="#/wishlist"]:hover svg{
@@ -2223,10 +2236,12 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){
  .anim-bell svg,.anim-heart svg,.anim-cart svg,.anim-badge,
  .anim-search svg,.anim-menu svg,.anim-menu svg path,
- .m-action[data-m-act="notify"] svg,.pd-notify svg,.qv-notify svg,
+ [data-notify] svg,.m-action[data-m-act="notify"] svg,.m-sim-btn.notify svg,
+ .pd-notify svg,.qv-notify svg,
  .notify-bar svg,.notify-submit svg,.notify-channel-icon.browser svg,
  .m-sheet.open .m-quick-grid>* i,.m-menu.open .m-menu-head .logo,
  .notify-bar:hover svg,.pd-notify:hover svg,.qv-notify:hover svg,
+ .m-sim-btn.notify:hover svg,
  [data-wishlist]:hover svg,[data-pd-wishlist]:hover svg,
  [data-mini-wishlist]:hover svg,
  .actions-nav a[href="#/wishlist"]:hover svg,
@@ -5770,7 +5785,7 @@ window.addEventListener('scroll',()=>{
     var el;
     /* Every bottom-nav tab pops when chosen. */
     play(t.closest('.mobile-nav > a,.mobile-nav > button'),'m-nav-pop');
-    if(el=t.closest('[data-notify],[data-m-act="notify"]')){play(el,'anim-bell');return;}
+    if(el=t.closest('[data-notify],[data-m-act="notify"],.m-sim-btn.notify')){play(el,'anim-bell');return;}
     if(el=t.closest('[data-wishlist],[data-pd-wishlist],[data-mini-wishlist],[data-m-act="wishlist"],[data-m-nav="wishlist"],.actions-nav a[href="#/wishlist"]')){
       play(el,'anim-heart');
       var navWish=document.querySelector('[data-m-nav="wishlist"]');
@@ -5802,6 +5817,26 @@ window.addEventListener('scroll',()=>{
       var form=t.closest('form');
       play(form&&form.querySelector('button'),'anim-search');
     }
+  });
+})();
+
+/* Prev/next product popup: standing with the mouse on a pager arrow
+   shows that product's image, name and price. CSS :hover does this on
+   most desktops; this pointer/focus class makes it open reliably even
+   when the browser reports (hover:none) for a machine that does have
+   a mouse. Touch taps are left alone so they still navigate. */
+(function(){
+  document.querySelectorAll('.pd-pager a').forEach(function(a){
+    if(!a.querySelector('.pd-peek'))return;
+    a.addEventListener('pointerenter',function(e){
+      if(e.pointerType==='touch')return;
+      a.classList.add('is-peeking');
+    });
+    a.addEventListener('pointerleave',function(){
+      a.classList.remove('is-peeking');
+    });
+    a.addEventListener('focus',function(){a.classList.add('is-peeking');});
+    a.addEventListener('blur',function(){a.classList.remove('is-peeking');});
   });
 })();
 </script>
