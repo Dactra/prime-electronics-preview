@@ -1697,6 +1697,24 @@ body.m-swipe-nav{overflow-x:clip}
 .m-action.m-blue{color:#1d4ed8;font-weight:700}
 .m-action:active{background:#f5f9ff}
 .m-action .m-check{margin-inline-start:auto;color:#1d4ed8;font-weight:700}
+/* Notify me when available: the bell rings like the animated icons on
+   shop sites — a short swing from its top, then it rests, then rings
+   again, so it catches the eye without moving non-stop. */
+.m-action[data-m-act="notify"] svg{transform-origin:50% 6%;
+  animation:mBellRing 3s ease-in-out infinite}
+@keyframes mBellRing{
+  0%,100%{transform:rotate(0)}
+  4%{transform:rotate(15deg)}
+  8%{transform:rotate(-13deg)}
+  12%{transform:rotate(10deg)}
+  16%{transform:rotate(-8deg)}
+  20%{transform:rotate(5deg)}
+  24%{transform:rotate(-3deg)}
+  28%,92%{transform:rotate(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .m-action[data-m-act="notify"] svg{animation:none}
+}
 /* Similar Products: a second sheet over the product menu, listing the
    shop's other products from the same category. Rows rather than a grid,
    because the preview categories hold one to three other products and a
