@@ -1614,37 +1614,69 @@ body.m-swipe-nav{overflow-x:clip}
   font:inherit;font-weight:600;cursor:pointer}
 .m-menu-lang button.m-on{border-color:#1d4ed8;background:#eff6ff;color:#1d4ed8}
 
-/* Search overlay */
-.m-search{position:fixed;inset:0;z-index:460;background:rgba(70,76,88,.55);padding:64px 8px 10px}
-.m-search.open{display:block}
-.m-search-card{display:flex;flex-direction:column;max-height:100%;background:#fff;border-radius:20px;overflow:hidden;
-  box-shadow:0 24px 60px rgba(15,23,42,.3)}
-.m-search-bar{display:flex;align-items:center;gap:4px;padding:10px 8px 10px 18px;border-bottom:1px solid #eceef1}
-.m-search-bar>svg{width:20px;height:20px;color:#6b7280;flex:0 0 auto}
-.m-search-bar input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:17px;padding:10px 8px;background:none;color:#111827}
+/* Search overlay, from the reference screenshots: a white card floating
+   at the top of the screen while the page behind it goes blurred and dim.
+   Empty, the card is just the bar; typing grows it with brands, products
+   and suggestions, and a query that matches nothing gets the magnifier
+   illustration instead. */
+.m-search{position:fixed;inset:0;z-index:460;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 8px calc(10px + var(--safe-bottom));
+  background:rgba(43,49,66,.38);
+  -webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .m-search{background:rgba(43,49,66,.64)}}
+.m-search.open{display:block;animation:m-search-fade .2s ease-out}
+.m-search-card{display:flex;flex-direction:column;max-height:100%;background:#fff;border-radius:16px;overflow:hidden;
+  box-shadow:0 18px 50px rgba(15,23,42,.28);animation:m-search-drop .26s cubic-bezier(.22,1,.36,1)}
+@keyframes m-search-fade{from{opacity:0}}
+@keyframes m-search-drop{from{opacity:0;transform:translateY(-10px) scale(.995)}}
+@media(prefers-reduced-motion:reduce){.m-search.open,.m-search-card{animation:none}}
+.m-search-bar{display:flex;align-items:center;gap:2px;padding-block:6px;padding-inline:16px 6px;flex:0 0 auto}
+.m-search-bar>svg{width:19px;height:19px;color:#7a828f;flex:0 0 auto}
+.m-search-bar input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:16px;padding:11px 8px;background:none;color:#111827}
+.m-search-bar input::placeholder{color:#8a919e}
 .m-search-bar input::-webkit-search-cancel-button{display:none}
-.m-search-cancel{border:0;background:none;font:inherit;font-size:15.5px;color:#4b5563;cursor:pointer;
-  min-height:44px;padding:0 10px}
-.m-search-body{overflow:auto;overscroll-behavior:contain;padding:6px 18px 14px}
-.m-search-body h3{font-family:"Poppins","Alexandria",Arial,sans-serif;font-size:12.5px;font-weight:700;
-  letter-spacing:.09em;color:#6b7280;margin:18px 0 10px}
+.m-search-cancel{border:0;background:none;font:inherit;font-size:14.5px;font-weight:500;color:#3f4756;cursor:pointer;
+  min-height:44px;padding:0 12px;flex:0 0 auto}
+.m-search-body{overflow:auto;overscroll-behavior:contain;border-top:1px solid #eceef2;padding:2px 16px 16px}
+.m-search-body:empty{display:none}
+.m-search-body h3{font-family:"Poppins","Alexandria",Arial,sans-serif;font-size:11.5px;font-weight:700;
+  letter-spacing:.07em;color:#6e7684;margin:16px 0 10px}
+[dir="rtl"] .m-search-body h3{letter-spacing:0;font-size:12.5px}
 .m-brand-chips{display:flex;flex-wrap:wrap;gap:8px}
-.m-brand-chips button{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;
-  border:1px solid #d9dee7;border-radius:999px;background:#fff;font:inherit;font-size:14.5px;cursor:pointer}
-.m-brand-chips b{font-weight:700}.m-brand-chips span{color:#6b7280}
-.m-result{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;
-  padding:9px 0;border:0;background:none;font:inherit;text-align:start;cursor:pointer}
-.m-result img{width:56px;height:56px;object-fit:cover;border-radius:9px;background:#f5f5f5}
-.m-result b{display:block;font-family:"Poppins",Arial,sans-serif;font-size:14.5px;font-weight:600;
+.m-brand-chips button{display:inline-flex;align-items:center;gap:8px;min-height:42px;
+  padding-block:5px;padding-inline:13px 15px;border:1px solid #dfe3ea;border-radius:999px;
+  background:#fff;font:inherit;font-size:14px;color:#151a24;cursor:pointer}
+.m-brand-chips button:active{background:#f5f9ff;border-color:#bfdbfe}
+.m-brand-chips img{display:block;width:auto;height:auto;max-width:64px;max-height:20px;object-fit:contain}
+.m-brand-chips b{font-weight:600}.m-brand-chips span{color:#7a828f;font-size:13px}
+.m-result{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;
+  padding:7px 0;border:0;background:none;font:inherit;text-align:start;cursor:pointer}
+.m-result:active{background:#f7f9fd}
+.m-result img{width:48px;height:48px;object-fit:cover;border-radius:8px;background:#f4f5f7}
+.m-result b{display:block;font-family:"Poppins",Arial,sans-serif;font-size:14.5px;font-weight:600;color:#151a24;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-result small{display:block;color:#6b7280;font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.m-result strong{color:#1d4ed8;font-size:14.5px;white-space:nowrap}
-.m-suggest{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;
-  padding:0;border:0;background:none;font:inherit;font-size:15px;color:#111827;cursor:pointer;text-align:start}
-.m-suggest span{color:#6b7280;font-size:13.5px}
-.m-search-empty{color:#6b7280;padding:22px 2px;line-height:1.6}
-.m-see-results{display:block;width:calc(100% - 16px);margin:8px;min-height:54px;border:0;border-radius:10px;
-  background:#e8edfd;color:#1d4ed8;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
+.m-result small{display:block;color:#7a828f;font-size:12.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* The spec line and the price stay English data in Arabic too, so they
+   keep their own direction instead of scrambling under RTL. */
+[dir="rtl"] .m-result small{direction:ltr;text-align:left}
+.m-result strong{color:#1d4ed8;font-size:14px;font-weight:700;white-space:nowrap;padding-inline-start:6px}
+[dir="rtl"] .m-result strong{direction:ltr;unicode-bidi:isolate}
+.m-suggest{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:43px;
+  padding:0;border:0;background:none;font:inherit;font-size:14.5px;color:#222936;cursor:pointer;text-align:start}
+.m-suggest:active{background:#f7f9fd}
+.m-suggest b{font-weight:700}
+.m-suggest .m-sug-count{color:#7a828f;font-size:13px}
+.m-search-none{text-align:center;padding:22px 12px 14px}
+.m-search-none>svg{width:min(232px,74%);height:auto}
+.m-search-none p{margin:12px 0 0;font-size:15px;font-weight:600;color:#3f4756;line-height:1.55}
+.m-search-none p b{color:#1d4ed8}
+.m-search-none small{display:block;margin-top:5px;font-size:13.5px;font-weight:400;color:#7a828f}
+.m-search-all{display:inline-flex;align-items:center;gap:5px;margin-top:18px;min-height:44px;padding:0 18px;
+  border:0;border-radius:8px;background:#e9eefe;color:#1d4ed8;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.m-search-all:active{background:#dbe5fd}
+.m-search-all svg{width:15px;height:15px}
+[dir="rtl"] .m-search-all svg{transform:scaleX(-1)}
 
 /* Categories list + big coloured category rows */
 .m-screen{position:fixed;inset:0;z-index:455;background:#fff;overflow:auto;overscroll-behavior:contain;
@@ -3833,16 +3865,16 @@ window.addEventListener('scroll',()=>{
     "Computers & Accessories, Smartphones & Tablets, TV, Video & Audio…":"الكمبيوتر وملحقاته، الهواتف والأجهزة اللوحية، التلفزيون والصوت…",
     "Trending now":"الأكثر رواجًا دلوقتي","Quick View":"عرض سريع","OTHERS":"أخرى",
     "BRANDS":"العلامات التجارية","PRODUCTS":"المنتجات","SUGGESTIONS":"اقتراحات",
+    "Search products...":"ابحث عن منتجات...","Search products":"البحث عن منتجات",
+    "No results found for":"مفيش نتائج لـ","Please try another search.":"جرّب تبحث بكلمة تانية.",
+    "See all products":"عرض كل المنتجات",
     "Lowest price":"الأقل سعرًا","Highest price":"الأعلى سعرًا","Name A-Z":"الاسم أ-ي"});
   PATTERNS.push(
     [/^(\d+) items found\.$/,m=>'لقينا '+m[1]+' منتج.'],
     [/^(\d+) products$/,m=>m[1]+' '+plural(+m[1],'منتج','منتجات','منتج')],
     [/^(\d+) Products$/,m=>m[1]+' '+plural(+m[1],'منتج','منتجات','منتج')],
-    [/^See all (\d+) results$/,m=>'عرض كل النتائج ('+m[1]+')'],
     [/^Product actions: (.+)$/,m=>'إجراءات المنتج: '+m[1]],
-    [/^Rated ([\d.]+) out of 5$/,m=>'التقييم '+m[1]+' من 5'],
-    [/^No products match “(.+)”\. Try a brand, like Samsung or Apple, or a category\.$/,
-      m=>'مفيش منتجات تطابق «'+m[1]+'». جرّب علامة زي Samsung أو Apple، أو تصنيف.']
+    [/^Rated ([\d.]+) out of 5$/,m=>'التقييم '+m[1]+' من 5']
   );
   Object.assign(AR,{
     "WhatsApp notifications":"إشعارات واتساب",
@@ -4472,28 +4504,61 @@ window.addEventListener('scroll',()=>{
   });
 
   /* ---------- search overlay ---------- */
-  // Built from the shop's own cards, so results, prices and counts are the
-  // preview's real ones. Brand names lead the titles the way the reference
+  // The reference search: the bar alone in a white card over the blurred
+  // page until you type, then brands as logo pills, products with a
+  // picture, a short description and the blue price, and suggestions with
+  // their counts. A query that matches nothing gets the magnifier
+  // illustration and a way back to the whole shop. Everything comes from
+  // the shop's own cards, so names, prices and counts are the preview's
+  // real ones, and brand names lead the titles the way the reference
   // lists them ("Samsung Galaxy …"), which is also what people type.
+  const priceOf=n=>Number(n||0).toLocaleString('en-US',
+    {minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+  // Marketing tags would read like specs in the description line.
+  const NOT_SPECS=new Set(['Best','Exclusive','New','Trending','Sale','Device','Gadget','Electric','Storage']);
   const catalog=$$('[data-page="shop"] .product-card').map(card=>{
     const p=card._p||{};
     const name=(p.brand&&!p.title.startsWith(p.brand)?p.brand+' ':'')+(p.title||'Product');
+    const d=p.displays||[];
+    const desc=[d.length?(d.length>1?d[0]+'–'+d[d.length-1]:d[0])+'" display':'',
+        (p.storages||[]).slice(0,2).join(' / '),
+        (p.tags||[]).filter(t=>!NOT_SPECS.has(t)).join(', ')]
+      .filter(Boolean).join(' · ')||p.sub||p.category||'';
     return {card,name,brand:p.brand||'',sub:p.sub||p.category||'',cat:p.category||'',
-      price:card.querySelector('.price strong')?.textContent.trim()||'',
-      img:$('.img-primary',card)?.getAttribute('src')||'',
-      desc:[p.sub||p.category,(p.storages||[]).slice(0,2).join(' / '),(p.tags||[]).slice(0,3).join(', ')]
-        .filter(Boolean).join(' · ')};
+      price:priceOf(p.price),img:$('.img-primary',card)?.getAttribute('src')||'',desc};
   });
+  // Hand-drawn "nothing found" art: a results list nobody filled in, and
+  // the blue magnifier asking the question.
+  const spark=(x,y,s,c)=>'<path transform="translate('+x+' '+y+') scale('+s+')" fill="'+c+'" '
+    +'d="M0-8C1.2-2.4 2.4-1.2 8 0 2.4 1.2 1.2 2.4 0 8-1.2 2.4-2.4 1.2-8 0-2.4-1.2-1.2-2.4 0-8Z"/>';
+  const NO_RESULTS_ART='<svg viewBox="0 0 240 162" fill="none" aria-hidden="true">'
+    +'<circle cx="118" cy="80" r="77" stroke="#c7d2ec" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 6.5"/>'
+    +'<circle cx="118" cy="80" r="66" fill="#edf1fd"/>'
+    +'<ellipse cx="118" cy="142" rx="58" ry="5" fill="#dde4f3"/>'
+    +'<rect x="52" y="32" width="102" height="102" rx="10" fill="#fff" stroke="#d9dfee"/>'
+    +'<rect x="65" y="44" width="76" height="17" rx="8.5" fill="#eef1f8"/>'
+    +'<circle cx="76" cy="52.5" r="4" stroke="#9aa5bd" stroke-width="1.6"/>'
+    +'<path d="m79.2 55.7 3 3" stroke="#9aa5bd" stroke-width="1.6" stroke-linecap="round"/>'
+    +'<rect x="88" y="50.5" width="34" height="4.5" rx="2.25" fill="#c9d1e3"/>'
+    +[72,93,114].map(y=>'<rect x="65" y="'+y+'" width="14" height="14" rx="3.5" fill="#f7f9fd" stroke="#bcc6da" stroke-dasharray="3 3"/>'
+      +'<rect x="87" y="'+(y+1.5)+'" width="50" height="4.5" rx="2.25" fill="#d3daea"/>'
+      +'<rect x="87" y="'+(y+8.5)+'" width="33" height="4.5" rx="2.25" fill="#e4e9f4"/>').join('')
+    +'<path d="m178 111 22 22" stroke="#465064" stroke-width="10.5" stroke-linecap="round"/>'
+    +'<circle cx="157" cy="90" r="33" fill="#fff" fill-opacity=".88" stroke="#1d4ed8" stroke-width="7"/>'
+    +'<text x="157" y="92" text-anchor="middle" dominant-baseline="central" '
+    +'font-family="Poppins,Arial,sans-serif" font-size="37" font-weight="700" fill="#1d4ed8">?</text>'
+    +spark(34,50,.8,'#8fb0f2')+spark(208,40,1,'#5b83e8')+spark(42,126,.65,'#b9c8ec')
+    +'<circle cx="26" cy="90" r="2.4" fill="#c3cfe9"/><circle cx="222" cy="74" r="2.2" fill="#c3cfe9"/>'
+    +'<circle cx="60" cy="14" r="2" fill="#c3cfe9"/></svg>';
   const search=make('m-search',
     '<div class="m-search-card"><div class="m-search-bar">'+I.search
-    +'<input type="search" placeholder="Search..." aria-label="Search" autocomplete="off">'
-    +'<button type="button" class="m-x" data-m-clear aria-label="Clear search">'+I.x+'</button>'
+    +'<input type="search" placeholder="Search products..." aria-label="Search products" '
+    +'autocomplete="off" enterkeyhint="search">'
     +'<button type="button" class="m-search-cancel" data-m-cancel>Cancel</button></div>'
-    +'<div class="m-search-body" data-m-results></div>'
-    +'<button type="button" class="m-see-results" data-m-all hidden></button></div>');
-  const input=$('input',search), results=$('[data-m-results]',search), allBtn=$('[data-m-all]',search);
+    +'<div class="m-search-body" data-m-results></div></div>');
+  const input=$('input',search), results=$('[data-m-results]',search);
   let lastMatches=[];
-  function closeSearch(){search.classList.remove('open');
+  function closeSearch(){search.classList.remove('open');input.value='';results.innerHTML='';lastMatches=[];
     if(!$('.m-screen.open'))document.body.classList.remove('m-lock');}
   function goShop(apply){
     closeSearch();
@@ -4514,51 +4579,52 @@ window.addEventListener('scroll',()=>{
   }
   function renderSearch(){
     const q=input.value.trim().toLowerCase();
-    $('[data-m-clear]',search).style.visibility=q?'visible':'hidden';
-    if(!q){
-      lastMatches=[];
-      const brands=[...new Set(catalog.map(c=>c.brand).filter(Boolean))];
-      results.innerHTML='<h3>BRANDS</h3><div class="m-brand-chips">'
-        +brands.map(b=>'<button type="button" data-m-brand="'+esc(b)+'"><b>'+esc(b)+'</b><span>'
-          +catalog.filter(c=>c.brand===b).length+'</span></button>').join('')+'</div>'
-        +'<h3>SUGGESTIONS</h3>'
-        +CATS.map(c=>'<button type="button" class="m-suggest" data-m-sugcat="'+esc(c[0])+'"><b>'+esc(c[0])
-          +'</b><span>'+c[1]+'</span></button>').join('');
-      allBtn.hidden=true;
-    }else{
-      lastMatches=catalog.filter(c=>
-        (c.name+' '+c.brand+' '+c.sub+' '+c.cat).toLowerCase().includes(q));
-      if(!lastMatches.length){
-        results.innerHTML='<p class="m-search-empty">No products match “'+esc(input.value.trim())
-          +'”. Try a brand, like Samsung or Apple, or a category.</p>';
-        allBtn.hidden=true;
-      }else{
-        const brands=[...new Set(lastMatches.map(c=>c.brand).filter(Boolean))];
-        const groups={};
-        lastMatches.forEach(c=>{const k=c.brand+' '+(c.sub||c.cat);groups[k]=(groups[k]||0)+1;});
-        results.innerHTML=
-          (brands.length?'<h3>BRANDS</h3><div class="m-brand-chips">'
-            +brands.map(b=>'<button type="button" data-m-brand="'+esc(b)+'"><b>'+esc(b)+'</b><span>'
-              +catalog.filter(c=>c.brand===b).length+'</span></button>').join('')+'</div>':'')
-          +'<h3>PRODUCTS</h3>'
-          +lastMatches.map((c,i)=>'<button type="button" class="m-result" data-m-hit="'+i+'">'
-            +'<img src="'+esc(c.img)+'" alt=""><span><b>'+esc(c.name)+'</b><small>'+esc(c.desc)
-            +'</small></span><strong>'+esc(c.price)+'</strong></button>').join('')
-          +'<h3>SUGGESTIONS</h3>'
-          +Object.entries(groups).map(g=>'<button type="button" class="m-suggest" data-m-sug="'+esc(g[0])
-            +'"><span style="color:inherit;font-size:15px"><b>'+esc(g[0].split(' ')[0])+'</b>'
-            +esc(g[0].slice(g[0].split(' ')[0].length))+'</span><span>'+g[1]+'</span></button>').join('');
-        allBtn.hidden=false;
-        allBtn.textContent='See all '+lastMatches.length+' results';
-      }
+    results.scrollTop=0;
+    if(!q){lastMatches=[];results.innerHTML='';return;}
+    lastMatches=catalog
+      .filter(c=>(c.name+' '+c.brand+' '+c.sub+' '+c.cat).toLowerCase().includes(q))
+      .sort((a,b)=>a.name.localeCompare(b.name));
+    if(!lastMatches.length){
+      results.innerHTML='<div class="m-search-none">'+NO_RESULTS_ART
+        +'<p>No results found for <b dir="auto">‘'+esc(input.value.trim())+'’</b>.'
+        +'<small>Please try another search.</small></p>'
+        +'<button type="button" class="m-search-all" data-m-all-products>See all products'
+        +I.chev+'</button></div>';
+      $('[data-m-all-products]',results)
+        .addEventListener('click',()=>goShop(()=>filterShop(null,null)));
+      return;
     }
+    const brands=[...new Set(lastMatches.map(c=>c.brand).filter(Boolean))];
+    // Suggestions group the matches the way the reference does — brand
+    // plus subcategory, busiest first ("Apple Smartphones 6").
+    const groups=new Map();
+    lastMatches.forEach(c=>{
+      if(!c.brand)return;
+      const k=c.brand+' '+(c.sub||c.cat);
+      const g=groups.get(k)||{brand:c.brand,rest:c.sub||c.cat,n:0,hit:c};
+      g.n++;groups.set(k,g);
+    });
+    const suggestions=[...groups.values()]
+      .sort((a,b)=>b.n-a.n||a.brand.localeCompare(b.brand)||a.rest.localeCompare(b.rest))
+      .slice(0,6);
+    results.innerHTML=
+      (brands.length?'<h3>BRANDS</h3><div class="m-brand-chips">'
+        +brands.map(b=>'<button type="button" data-m-brand="'+esc(b)+'">'
+          +'<img src="assets/img/brands/marks/'+esc(b.toLowerCase())+'.png" alt="" onerror="this.remove()">'
+          +'<b>'+esc(b)+'</b><span>'+catalog.filter(c=>c.brand===b).length+'</span></button>').join('')+'</div>':'')
+      +'<h3>PRODUCTS</h3>'
+      +lastMatches.slice(0,6).map((c,i)=>'<button type="button" class="m-result" data-m-hit="'+i+'">'
+        +'<img src="'+esc(c.img)+'" alt=""><span><b>'+esc(c.name)+'</b><small>'+esc(c.desc)
+        +'</small></span><strong>'+esc(c.price)+'</strong></button>').join('')
+      +(suggestions.length?'<h3>SUGGESTIONS</h3>'
+        +suggestions.map((g,i)=>'<button type="button" class="m-suggest" data-m-sug="'+i+'">'
+          +'<span><b>'+esc(g.brand)+'</b> '+esc(g.rest)+'</span>'
+          +'<span class="m-sug-count">'+g.n+'</span></button>').join(''):'');
     $$('[data-m-brand]',results).forEach(b=>b.addEventListener('click',()=>
       goShop(()=>filterShop(b.dataset.mBrand,null))));
-    $$('[data-m-sugcat]',results).forEach(b=>b.addEventListener('click',()=>
-      goShop(()=>filterShop(null,b.dataset.mSugcat))));
     $$('[data-m-sug]',results).forEach(b=>b.addEventListener('click',()=>{
-      const hit=lastMatches.find(c=>c.brand+' '+(c.sub||c.cat)===b.dataset.mSug);
-      goShop(()=>filterShop(hit?.brand||null,hit?.cat||null));
+      const g=suggestions[+b.dataset.mSug];
+      goShop(()=>filterShop(g.brand,g.hit.cat||null));
     }));
     $$('[data-m-hit]',results).forEach(b=>b.addEventListener('click',()=>{
       const c=lastMatches[+b.dataset.mHit];closeSearch();
@@ -4566,13 +4632,16 @@ window.addEventListener('scroll',()=>{
     }));
   }
   input.addEventListener('input',renderSearch);
-  $('[data-m-clear]',search).addEventListener('click',()=>{input.value='';renderSearch();input.focus();});
-  $('[data-m-cancel]',search).addEventListener('click',closeSearch);
-  search.addEventListener('click',e=>{if(e.target===search)closeSearch();});
-  allBtn.addEventListener('click',()=>{
+  // The keyboard's search key lands in the shop, filtered to the one
+  // brand when the query clearly meant it.
+  input.addEventListener('keydown',e=>{
+    if(e.key!=='Enter'||!lastMatches.length)return;
+    e.preventDefault();
     const brands=[...new Set(lastMatches.map(c=>c.brand).filter(Boolean))];
     goShop(()=>filterShop(brands.length===1?brands[0]:null,null));
   });
+  $('[data-m-cancel]',search).addEventListener('click',closeSearch);
+  search.addEventListener('click',e=>{if(e.target===search)closeSearch();});
   function openSearch(){
     closeSheets();search.classList.add('open');document.body.classList.add('m-lock');
     renderSearch();setTimeout(()=>input.focus({preventScroll:true}),40);
