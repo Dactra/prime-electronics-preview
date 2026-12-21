@@ -2220,13 +2220,14 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
 [data-mini-wishlist][aria-pressed="true"] svg{fill:currentColor}
 /* Every Notify bell rings on its own, with no hover needed: desktop
    card bars, the product page button and its sticky "Notify me" bar,
-   Quick View, the notify dialog, the mobile icon-menu row and the
-   Similar Products sheet button. Card bars are staggered by their
-   place in the grid so a row of sold-out cards takes turns instead
-   of ringing in unison. */
+   Quick View, the notify dialog's submit button, the mobile icon-menu
+   row and the Similar Products sheet button. The dialog's Browser
+   notifications channel bell stays still, like the WhatsApp and Email
+   icons beside it. Card bars are staggered by their place in the grid
+   so a row of sold-out cards takes turns instead of ringing in unison. */
 [data-notify] svg,.m-action[data-m-act="notify"] svg,.m-sim-btn.notify svg,
 .pd-notify svg,.qv-notify svg,
-.notify-bar svg,.notify-submit svg,.notify-channel-icon.browser svg{
+.notify-bar svg,.notify-submit svg{
  transform-origin:50% 8%;animation:iconBellIdle 2.6s ease-in-out infinite}
 .product-card:nth-child(4n+2) .notify-bar svg{animation-delay:-.65s}
 .product-card:nth-child(4n+3) .notify-bar svg{animation-delay:-1.3s}
@@ -2257,6 +2258,64 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
 .m-sheet.open .m-quick-grid>:nth-child(4) i{animation-delay:.21s}
 .m-menu.open .m-menu-head .logo{animation:mNavPop .55s cubic-bezier(.22,1.2,.36,1);
  transform-origin:0 50%}
+/* The product menu's icons each give one small motion of their own as
+   the sheet opens, in row order: the cart rolls a step, the eye blinks
+   and glances, the compare arrows trade places, the heart beats, and
+   the similar-products squares part and settle. Once only, then still,
+   so the menu never fidgets while it is being read. The sold-out row's
+   bell keeps its own ringing above. */
+@keyframes mActCart{
+ 0%,100%{transform:translateX(0) rotate(0)}
+ 35%{transform:translateX(-2px) rotate(-3deg)}
+ 68%{transform:translateX(2.5px) rotate(2deg)}
+}
+@keyframes mActEyeLid{
+ 0%,100%{transform:scaleY(1)}
+ 45%{transform:scaleY(.84)}
+}
+@keyframes mActPupil{
+ 0%,100%{transform:translateX(0)}
+ 35%{transform:translateX(-1.8px)}
+ 70%{transform:translateX(1.8px)}
+}
+@keyframes mActCompareTop{
+ 0%,100%{transform:translateX(0)}
+ 50%{transform:translateX(2.2px)}
+}
+@keyframes mActCompareBottom{
+ 0%,100%{transform:translateX(0)}
+ 50%{transform:translateX(-2.2px)}
+}
+@keyframes mActHeart{
+ 0%,100%{transform:scale(1)}
+ 30%{transform:scale(1.2)}
+ 55%{transform:scale(.95)}
+ 75%{transform:scale(1.08)}
+}
+@keyframes mActSimilarFront{
+ 0%,100%{transform:translate(0,0)}
+ 50%{transform:translate(1.6px,-1.6px)}
+}
+@keyframes mActSimilarBack{
+ 0%,100%{transform:translate(0,0)}
+ 50%{transform:translate(-1.6px,1.6px)}
+}
+.m-sheet.open [data-m-act="cart"] svg{transform-origin:50% 82%;
+ animation:mActCart .55s ease-in-out .16s both}
+.m-sheet.open [data-m-act="quick"] svg path{transform-box:fill-box;
+ transform-origin:center;animation:mActEyeLid .5s ease-in-out .3s both}
+.m-sheet.open [data-m-act="quick"] svg circle{
+ animation:mActPupil .55s ease-in-out .3s both}
+.m-sheet.open [data-m-act="compare"] svg path:first-child{
+ animation:mActCompareTop .5s ease-in-out .44s both}
+.m-sheet.open [data-m-act="compare"] svg path:last-child{
+ animation:mActCompareBottom .5s ease-in-out .44s both}
+.m-sheet.open [data-m-act="wishlist"] svg{transform-origin:50% 55%;
+ animation:mActHeart .55s ease-in-out .58s both}
+.m-sheet.open [data-m-act="similar"] svg rect{
+ animation:mActSimilarFront .5s ease-in-out .72s both}
+.m-sheet.open [data-m-act="similar"] svg path{
+ animation:mActSimilarBack .5s ease-in-out .72s both}
 @media(hover:hover) and (pointer:fine){
  .notify-bar:hover svg,.notify-bar:focus-visible svg,
  .pd-notify:hover svg,.pd-notify:focus-visible svg,
@@ -2282,8 +2341,10 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
  .anim-search svg,.anim-menu svg,.anim-menu svg path,
  [data-notify] svg,.m-action[data-m-act="notify"] svg,.m-sim-btn.notify svg,
  .pd-notify svg,.qv-notify svg,
- .notify-bar svg,.notify-submit svg,.notify-channel-icon.browser svg,
+ .notify-bar svg,.notify-submit svg,
  .m-sheet.open .m-quick-grid>* i,.m-menu.open .m-menu-head .logo,
+ .m-sheet.open [data-m-act] svg,.m-sheet.open [data-m-act] svg path,
+ .m-sheet.open [data-m-act] svg circle,.m-sheet.open [data-m-act] svg rect,
  .notify-bar:hover svg,.pd-notify:hover svg,.qv-notify:hover svg,
  .m-sim-btn.notify:hover svg,
  [data-wishlist]:hover svg,[data-pd-wishlist]:hover svg,
@@ -4774,7 +4835,7 @@ window.addEventListener('scroll',()=>{
     cardMenu:'<span class="m-card-menu-face" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="m-menu-layer-low" d="m4.6 16.4 7.4 4 7.4-4"/><path class="m-menu-layer-mid" d="m4.6 12.2 7.4 4 7.4-4"/><path class="m-menu-layer-top" d="M12 3.6 19.4 7.6 12 11.6 4.6 7.6Z"/><path class="m-menu-arrow" d="M12 9.9V6.3M10.1 7.5 12 5.7l1.9 1.8"/></svg></span>',
     cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M2.5 3.5h2l2.6 11.9a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L19.5 7H6"/></svg>',
     eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>',
-    compare:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4M20 17H7M11 13l-4 4 4 4"/></svg>',
+    compare:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 13l-4 4 4 4"/></svg>',
     // The overlapping-cards mark from the reference screenshot, the same
     // drawing the desktop card's Similar Products icon already uses.
     similar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
