@@ -635,6 +635,21 @@ h2{font-size:26px}
 .product-media .stock-ribbon{display:block}
 }
 @media (prefers-reduced-motion:reduce){.qv-full-product svg{transition:none}}
+
+/* Tap the card image: the picture changes first, then the product page
+   opens. These two states reuse the approved 450ms crossfade, but they
+   sit last in the sheet so the tapped card wins over :hover, focus and
+   .show-front (a selected colour) alike. Whichever picture is showing
+   when the image is pressed, the other one takes its place: on a phone
+   that is the second view, under a mouse — where hovering has already
+   brought the second view in — it settles back to the front view. The
+   % OFF badge steps aside for the second view, just as it does on hover,
+   and stays out of the way on the way back while the action icons are
+   still sitting where it lives. */
+.product-card.image-peek-alt .img-alt{opacity:1;transform:scale(1)}
+.product-card.image-peek-front .img-alt{opacity:0;transform:scale(1.07)}
+.product-card.image-peek-alt .discount,.product-card.image-peek-front .discount{visibility:hidden}
+.product-card.is-opening-product .product-image-link{cursor:progress}
 </style>
 </head>
 <body>
@@ -1551,8 +1566,9 @@ showPage(pageFromHash(), false);
       card.classList.remove('show-front','touch-hover','is-hover');
       primary.classList.remove('color-zoom');
     });
-    // Tapping or clicking the image follows its link to the product
-    // page; the action icons and purchase bar sit outside that link.
+    // Tapping or clicking the image changes the picture first and then
+    // opens the product page (see the last block in this script); the
+    // action icons and purchase bar sit outside that link.
     card.querySelectorAll('[data-compare],[data-wishlist],[data-similar]').forEach(b=>{
       b.addEventListener('click',()=>{
         const on=b.classList.toggle('active');
@@ -1617,6 +1633,72 @@ window.addEventListener('scroll',()=>{
     render();closeDropdown(dropdown);
   }));
   render();
+})();
+
+// ---- Card image: change the picture first, then open the product page ----
+// One tap or click on a product-card image crossfades it to the card's
+// other view (the same pair the hover animation uses, in the colour the
+// shopper has selected), holds that view long enough to actually see it,
+// and only then follows the link to the product page. Everything else
+// keeps its old speed: the product name, Quick View, Add to Cart and
+// Notify Me all act at once, and a modified or middle click still opens
+// a new tab straight away.
+(function(){
+  let pending=null; // {link, card, timer} while a changed picture is on show
+  const clearPeek=card=>card?.classList.remove('image-peek-alt','image-peek-front','is-opening-product');
+  function cancelPending(){
+    if(!pending)return;
+    clearTimeout(pending.timer);
+    clearPeek(pending.card);
+    pending=null;
+  }
+  function openProduct(link,card){
+    const href=link.getAttribute('href');
+    pending=null;
+    // Related-product cards sit on the product page itself, where the
+    // hash would not change and no hashchange would fire; show the page
+    // again so it still scrolls back to the top.
+    if(href===location.hash)showPage(pageFromHash());
+    else location.hash=href;
+    // Put the card back the way it was once its page is hidden, so coming
+    // back never finds a picture stuck on the changed view. A selected
+    // colour (.show-front and its swatch) is deliberately left alone.
+    setTimeout(()=>clearPeek(card),90);
+  }
+  // Capture phase, so this runs before the global hash-link handler —
+  // that one would scroll the product page to the top immediately when
+  // the hash is already #/product, before the picture could change.
+  document.addEventListener('click',e=>{
+    const link=e.target.closest?.('.product-image-link');
+    if(!link)return;
+    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    const card=link.closest('.product-card');
+    const alt=card?.querySelector('.img-alt');
+    if(!card||!alt||!alt.getAttribute('src'))return;
+    e.preventDefault();
+    e.stopPropagation();
+    // A second tap on the same picture means "don't wait": open now.
+    if(pending&&pending.link===link){clearTimeout(pending.timer);openProduct(link,card);return;}
+    cancelPending();
+    // Read what is really on screen rather than guessing from the device.
+    // A phone shows the front view, a hovered or keyboard-focused card
+    // shows the second view, and a card with a colour picked is back on
+    // the front — each one simply changes to the other picture.
+    const altShowing=parseFloat(getComputedStyle(alt).opacity)>.5;
+    card.classList.remove('image-peek-alt','image-peek-front');
+    card.classList.add(altShowing?'image-peek-front':'image-peek-alt','is-opening-product');
+    // 450ms of crossfade plus a short hold on the new picture. Reduced
+    // motion already shortens the fade to 150ms, so it waits less too.
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    pending={link,card,timer:setTimeout(()=>openProduct(link,card),reduced?300:730)};
+  },true);
+  // Pressing anything else during that hold cancels the opening and
+  // restores the picture, so a quick change of mind — Add to Cart, a
+  // swatch, another product — is never overruled by the timer.
+  document.addEventListener('pointerdown',e=>{
+    if(pending&&!pending.link.contains(e.target))cancelPending();
+  },true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')cancelPending()});
 })();
 </script>
 </body>
