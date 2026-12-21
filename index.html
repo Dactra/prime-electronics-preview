@@ -1248,11 +1248,14 @@ body.m-lock{overflow:hidden}
 
 /* Blue strip + sticky header */
 .utility{background:#1d4ed8}
-.utility-in{width:100%;min-height:42px;padding:6px 14px;justify-content:center}
-.utility-in::before{content:none}
+.utility-in{width:100%;min-height:42px;padding:6px 10px;justify-content:center}
+/* The RTL selector matters here: "[dir=rtl] .utility-in::before" from the
+   older language bar outranks a plain ".utility-in::before", and without it
+   Arabic kept that old text squeezed in beside the icon strip. */
+.utility-in::before,[dir="rtl"] .utility-in::before{content:none}
 .utility-in>span,.utility .dropdown{display:none}
-.m-utility{display:flex;align-items:center;justify-content:center;gap:16px;width:100%;
-  font-family:"Poppins","Alexandria",Arial,sans-serif;font-size:11.5px;font-weight:500;color:#fff;white-space:nowrap}
+.m-utility{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3.4vw,16px);width:100%;
+  font-family:"Poppins","Alexandria",Arial,sans-serif;font-size:clamp(10.5px,3vw,11.5px);font-weight:500;color:#fff;white-space:nowrap}
 .utility-in .m-utility>span{display:inline-flex;align-items:center;gap:5px}
 .utility-in .m-utility span:nth-child(2){display:inline}
 .m-utility svg{width:16px;height:16px;flex:0 0 auto}
@@ -1388,10 +1391,12 @@ section:has(>.category-grid) .section-head{display:none}
   grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid #e3e6eb;
   border-radius:18px 18px 0 0;box-shadow:0 -6px 20px rgba(15,23,42,.07);overflow:hidden}
 body.m-on-shop .m-shopbar{display:grid}
-.m-shopbar button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:56px;border:0;
-  background:#fff;font:inherit;font-family:"Poppins","Alexandria",Arial,sans-serif;font-size:15.5px;font-weight:600;color:#111827;cursor:pointer}
+.m-shopbar button{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;min-width:0;
+  padding:0 10px;border:0;background:#fff;font:inherit;font-family:"Poppins","Alexandria",Arial,sans-serif;
+  font-size:15.5px;font-weight:600;color:#111827;cursor:pointer;white-space:nowrap}
+.m-shopbar button>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .m-shopbar button+button{border-inline-start:1px solid #e3e6eb}
-.m-shopbar svg{width:19px;height:19px;color:#1d4ed8}
+.m-shopbar svg{width:19px;height:19px;color:#1d4ed8;flex:0 0 auto}
 
 /* Bottom navigation with the blue circle */
 .mobile-nav{grid-template-columns:repeat(5,1fr);align-items:stretch;background:#fff;
@@ -2487,7 +2492,14 @@ showPage(pageFromHash(), false);
     matched.slice(0,st.shown).forEach(c=>c.hidden=false);
     const total=matched.length,visible=Math.min(st.shown,total);
     const title=st.context.sub||st.context.category||'All Products';
-    if(st.heading)st.heading.textContent=title+' - '+total+(total===1?' item':' items');
+    if(st.heading){
+      st.heading.textContent=title+' - '+total+(total===1?' item':' items');
+      // The phone head reads these instead of parsing the heading back:
+      // once the page is Arabic the heading says "كل المنتجات - 15 منتج",
+      // which the English pattern can't read, and the count fell to 0.
+      st.heading.dataset.shopTitle=title;
+      st.heading.dataset.shopTotal=total;
+    }
     st.noResults.hidden=total>0;
     st.grid.hidden=total===0;
     if(st.loadMore){
@@ -3496,7 +3508,8 @@ window.addEventListener('scroll',()=>{
     "Menu":"القائمة","BROWSE":"تصفح","MY ACCOUNT":"حسابي","Shop by category":"تسوّق حسب التصنيف",
     "Computers & Accessories, Smartphones & Tablets, TV, Video & Audio…":"الكمبيوتر وملحقاته، الهواتف والأجهزة اللوحية، التلفزيون والصوت…",
     "Trending now":"الأكثر رواجًا دلوقتي","Quick View":"عرض سريع","OTHERS":"أخرى",
-    "BRANDS":"العلامات التجارية","PRODUCTS":"المنتجات","SUGGESTIONS":"اقتراحات"});
+    "BRANDS":"العلامات التجارية","PRODUCTS":"المنتجات","SUGGESTIONS":"اقتراحات",
+    "Lowest price":"الأقل سعرًا","Highest price":"الأعلى سعرًا","Name A-Z":"الاسم أ-ي"});
   PATTERNS.push(
     [/^(\d+) items found\.$/,m=>'لقينا '+m[1]+' منتج.'],
     [/^(\d+) products$/,m=>m[1]+' '+plural(+m[1],'منتج','منتجات','منتج')],
@@ -3801,10 +3814,16 @@ window.addEventListener('scroll',()=>{
     }));
     showSheet(sortSheet);
   }
+  // The bar button gets half a phone, so it carries a short name for the
+  // choice; the sort sheet still lists the full option wording. The value
+  // is the frozen English one, so the label is written in English and the
+  // translator turns it Arabic (and back) like everything else.
+  const SORT_SHORT={'Featured':'Featured','Newest Arrivals':'Newest','Name (A-Z)':'Name A-Z',
+    'Price - Low to High':'Lowest price','Price - High to Low':'Highest price'};
   function syncSortLabels(){
     const select=$('.shop-toolbar select',pageEl()||document);
     const label=$('[data-m-sort-label]');
-    if(select&&label)label.textContent=select.selectedOptions[0]?.textContent.trim()||select.value;
+    if(select&&label)label.textContent=SORT_SHORT[select.value]||select.value;
   }
   SHOP_PAGES.forEach(name=>{
     const el=$('[data-page="'+name+'"]');if(!el)return;
@@ -3822,8 +3841,13 @@ window.addEventListener('scroll',()=>{
     // reference's 55 on the unfiltered shop.
     const h1=$('h1',toolbar);
     const sync=()=>{
+      // applyFilters records the untranslated title and total on the
+      // heading; the text itself is Arabic half the time, so parsing it
+      // is what produced "لقينا 0 منتج" over a full grid. The pattern
+      // stays only as a fallback for a heading no filter pass has touched.
       const m=(h1?.textContent||'').match(/^(.+?) - (\d+) items?$/);
-      const title=m?m[1]:'Shop', total=m?+m[2]:0;
+      const title=h1?.dataset.shopTitle||(m?m[1]:'Shop');
+      const total=h1?.dataset.shopTotal!==undefined?+h1.dataset.shopTotal:(m?+m[2]:0);
       const unfiltered=name==='shop'&&title==='All Products'&&!$('.filters input[type=checkbox]:checked',el);
       $('[data-m-title]',head).textContent=unfiltered?'Shop':title;
       $('[data-m-count]',head).textContent=(unfiltered?55:total)+' items found.';
@@ -3831,7 +3855,8 @@ window.addEventListener('scroll',()=>{
       badge.textContent=src?.textContent||'';
       $('[data-m-filters]',head).classList.toggle('has-filters',!!badge.textContent);
     };
-    if(h1)new MutationObserver(sync).observe(h1,{childList:true,characterData:true,subtree:true});
+    if(h1)new MutationObserver(sync).observe(h1,{childList:true,characterData:true,subtree:true,
+      attributes:true,attributeFilter:['data-shop-title','data-shop-total']});
     sync();
   });
   // Categories + See All over the horizontal strip
