@@ -1282,7 +1282,7 @@ h2{font-size:26px}
    leads to the big coloured category rows. Everything here lives inside
    the phone breakpoint, so desktop and tablet keep the approved design. */
 .m-utility,.m-icon-btn,.m-shop-head,.m-fav,.m-cat-count,.m-see-all,.m-card-menu,
-.m-shopbar,.m-backdrop,.m-sheet,.m-search,.m-screen,.m-swipe,.category-grid .m-cat-count{display:none}
+.m-shopbar,.m-backdrop,.m-sheet,.m-search,.m-screen,.m-swipe,.m-footer,.category-grid .m-cat-count{display:none}
 
 @media(max-width:767.98px){
 body{padding-bottom:calc(72px + var(--safe-bottom))}
@@ -1854,6 +1854,72 @@ body.m-swipe-nav{overflow-x:clip}
 [dir="rtl"] .m-submenu a{padding:0 34px 0 18px}
 .m-cart-count{margin-inline-start:auto;display:grid;place-items:center;min-width:38px;height:38px;padding:0 8px;
   border:1.5px solid #1d4ed8;border-radius:999px;color:#1d4ed8;font-size:14.5px;font-weight:700}
+
+/* End of the page (screenshot 3): one dark navy footer, a single column
+   of sections whose headings carry the short blue line from the
+   reference, then the disclaimer, a hairline, and the centred copyright
+   with the language and currency picker under it. The desktop grid and
+   its bottom bar step aside on phones rather than squeezing, so desktop
+   keeps the approved footer untouched. The clearance for the fixed
+   bottom navigation moves off the body and into the navy itself --
+   the dark runs right to the bottom edge and behind the bar's rounded
+   corners, instead of ending in a white strip. */
+body,body.m-on-shop{padding-bottom:0}
+footer .footer-grid,footer .footer-bottom{display:none}
+.m-footer{display:block;background:#161d31;color:#fff;padding:36px 16px 0}
+.m-footer .logo{display:inline-flex;align-items:center;font-size:1.75rem;font-weight:800;
+  letter-spacing:-.03em;color:#fff}
+.m-footer .logo b{width:40px;height:40px;border-radius:3px;background:#1d4ed8;margin-inline-end:2px}
+.m-foot-tag{margin:14px 0 0;max-width:300px;font-size:14.5px;line-height:1.6;color:#c7cad4}
+.m-footer section{margin-top:32px}
+.m-footer h3{margin:0;font-family:"Poppins","Alexandria",Arial,sans-serif;font-size:15px;
+  font-weight:600;line-height:1.25;color:#fff}
+.m-footer h3::after{content:"";display:block;width:88px;height:1px;background:#2b5ce6;margin-top:10px}
+.m-footer nav{margin-top:10px}
+.m-foot-link{display:flex;align-items:center;width:100%;min-height:31px;padding:4px 0;border:0;
+  background:none;font:inherit;font-size:14.5px;line-height:1.45;color:#e6e9f0;
+  text-align:start;text-decoration:none;cursor:pointer}
+.m-foot-link:active{color:#fff}
+.m-footer a:focus-visible,.m-footer button:focus-visible{outline:2px solid #7aa5ff;outline-offset:3px}
+.m-foot-disclaimer p{margin:14px 0 0;font-size:14.5px;line-height:1.6;color:#d5d9e3}
+[dir="rtl"] .m-foot-disclaimer p,[dir="rtl"] .m-foot-tag{line-height:1.85}
+.m-foot-bottom{margin:36px -16px 0;border-top:1px solid rgba(255,255,255,.13);
+  padding:24px 16px calc(88px + var(--safe-bottom));text-align:center}
+body.m-on-shop .m-foot-bottom{padding-bottom:calc(144px + var(--safe-bottom))}
+.m-foot-bottom>p{margin:0;font-size:15.5px;font-weight:500;color:#fff}
+.m-foot-lang{position:relative;display:flex;justify-content:center;margin-top:8px}
+.m-foot-lang-btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 14px;
+  border:0;border-radius:10px;background:none;font:inherit;
+  font-family:"Poppins","Alexandria",Arial,sans-serif;font-size:15.5px;font-weight:600;
+  color:#fff;cursor:pointer}
+.m-foot-lang-btn:active{background:rgba(255,255,255,.08)}
+.m-foot-lang-btn svg{width:16px;height:16px;transition:transform .2s}
+.m-foot-lang-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+/* The flag follows the language: stars and stripes for English, the
+   Egyptian tricolour the hamburger menu already uses for Arabic. */
+.m-foot-flag{width:21px;height:21px;border-radius:50%;flex:0 0 auto;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);
+  background:linear-gradient(to right,#3c3b6e 0 46%,transparent 46%) 0 0/100% 54% no-repeat,
+    repeating-linear-gradient(to bottom,#b22234 0 3px,#fff 3px 6px)}
+.m-foot-flag.is-ar{background:linear-gradient(to bottom,#ce1126 0 33%,#fff 33% 66%,#111 66%)}
+/* The picker opens upward -- it's the last thing on the page, with the
+   bottom navigation right under it. */
+.m-foot-panel{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+  z-index:30;width:min(280px,calc(100vw - 32px));background:#fff;border-radius:14px;padding:8px;
+  box-shadow:0 18px 44px rgba(5,10,24,.45);text-align:start}
+.m-foot-panel[hidden]{display:none}
+.m-foot-panel button{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;
+  padding:0 14px;border:0;border-radius:8px;background:none;font:inherit;font-size:15px;
+  color:#111827;cursor:pointer;text-align:start}
+.m-foot-panel button.m-on{background:#eff6ff;color:#1d4ed8;font-weight:700}
+.m-foot-panel hr{border:0;border-top:1px solid #eceef1;margin:6px 4px}
+@media(prefers-reduced-motion:reduce){.m-foot-lang-btn svg{transition:none}}
+/* Footer information sheet: the links that aren't pages in this preview
+   (delivery, taxes, the blog...) answer here instead of landing the
+   shopper on a page they didn't ask for. */
+.m-foot-sheet p{margin:0;padding:6px 20px 4px;font-size:15px;line-height:1.7;color:#374151}
+.m-foot-sheet .btn{display:flex;align-items:center;justify-content:center;min-height:52px;
+  margin:18px 20px 8px;font-size:15.5px}
 }
 
 </style>
@@ -2136,7 +2202,7 @@ body.m-swipe-nav{overflow-x:clip}
 <div><h3>Categories</h3><a href="#/category">Computers & Accessories</a><a href="#/category">Smartphones & Tablets</a><a href="#/category">TV, Video & Audio</a><a href="#/category">Camera</a><a href="#/category">Headphones</a></div><div><h3>Account Info</h3><a href="#/login">Log in</a><a href="#/signup">Sign up</a><a href="#/wishlist">Wishlist</a><a href="#/cart">Cart</a></div>
 <div><h3>Useful Links</h3><a href="#/shop">Shop</a><a href="#/brands">Brands</a><a href="#/contact">Contact us</a></div>
 <div><h3>Disclaimer</h3><p>Demo design reference with virtual placeholder images. Replace content, prices and images before production.</p></div></div>
-<div class="footer-bottom"><div class="container">Copyright © MyCompany <span>English (US) · EUR</span></div></div></footer>
+<div class="footer-bottom"><div class="container">Copyright © MyCompany <span>English (US) · EUR</span></div></div><div class="m-footer"><a class="logo" href="#/home-1"><b>P</b>rime</a><p class="m-foot-tag">Electronics, computers, phones and accessories.</p><section><h3>Categories</h3><nav><a class="m-foot-link" href="#/category" data-category="Computers &amp; Accessories">Computers &amp; Accessories</a><a class="m-foot-link" href="#/category" data-category="Smartphones &amp; Tablets">Smartphones &amp; Tablets</a><a class="m-foot-link" href="#/category" data-category="TV, Video &amp; Audio">TV, Video &amp; Audio</a><a class="m-foot-link" href="#/category" data-category="Camera">Camera</a><a class="m-foot-link" href="#/category" data-category="Headphones">Headphones</a><a class="m-foot-link" href="#/category" data-category="Wearable Electronics">Wearable Electronics</a><a class="m-foot-link" href="#/category" data-category="Others">Others</a></nav></section><section><h3>Account Info</h3><nav><a class="m-foot-link" href="#/account">Your account</a><button type="button" class="m-foot-link" data-m-foot-info="refunds">Refunds &amp; replacements</button><a class="m-foot-link" href="#/orders">Order tracking</a><button type="button" class="m-foot-link" data-m-foot-info="delivery">Delivery info</button><button type="button" class="m-foot-link" data-m-foot-info="taxes">Taxes &amp; fees</button></nav></section><section><h3>Useful Links</h3><nav><button type="button" class="m-foot-link" data-m-foot-info="blog">Blog</button><button type="button" class="m-foot-link" data-m-foot-info="community">Community</button><button type="button" class="m-foot-link" data-m-foot-info="forums">Forums</button><button type="button" class="m-foot-link" data-m-foot-info="pricing">Pricing and Plans</button></nav></section><section class="m-foot-disclaimer"><h3>Disclaimer</h3><p>All product names, logos, brands, images, and product ratings used on this demo website are for demonstration purposes only and the property of their respective owners.</p><p>These brands are not affiliated with or do not endorse this product. Demo products and images are not part of the theme purchase.</p></section><div class="m-foot-bottom"><p>Copyright © MyCompany</p><div class="m-foot-lang"><button type="button" class="m-foot-lang-btn" data-m-foot-langbtn dir="ltr" aria-expanded="false" aria-haspopup="true"><span class="m-foot-flag" data-m-foot-flag aria-hidden="true"></span><span data-m-foot-label>EN | EUR</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button><div class="m-foot-panel" data-m-foot-panel hidden><button type="button" data-m-foot-pick="English (US)">English (US)</button><button type="button" data-m-foot-pick="العربية">العربية</button><hr><button type="button" data-m-foot-pick="EUR €">EUR €</button><button type="button" data-m-foot-pick="USD $">USD $</button><button type="button" data-m-foot-pick="EGP">EGP</button></div></div></div></div></footer>
 <nav class="mobile-nav" aria-label="Mobile"><a href="#/home-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></a><a href="#/shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Categories</span></a><a href="#/wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4.8 13.3a4.9 4.9 0 0 1 0-7 4.8 4.8 0 0 1 6.8 0l.4.4.4-.4a4.8 4.8 0 0 1 6.8 0 4.9 4.9 0 0 1 0 7Z"/></svg><span>Wishlist</span></a><a href="#/cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2.5 3h2l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><i class="mobile-cart-badge" data-cart-count hidden>0</i><span>Cart</span></a><a href="#/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.2 3.9-4.8 7-4.8s5.8 1.6 7 4.8"/></svg><span>Login</span></a></nav>
 <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart"><div class="cart-head"><h2>Your Cart <span data-cart-head-count></span></h2><button class="close" data-close-cart aria-label="Close cart">×</button></div><div class="cart-items" data-cart-items></div><div class="cart-empty" data-cart-empty><div class="empty-icon">🛒</div><p>Your cart is empty!</p><a class="btn" href="#/shop">Continue Shopping</a></div><div class="cart-foot" data-cart-foot hidden><div class="cart-subtotal"><span>Subtotal</span><span data-cart-subtotal>€0.00</span></div><p class="cart-note">Shipping and taxes are calculated at checkout.</p><a class="btn full" href="#/cart">View Cart</a><button class="btn outline full" data-close-cart>Continue Shopping</button></div></aside>
 <div class="modal" id="quickView" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle"><div class="modal-card"><button class="close" data-close-modal aria-label="Close quick view">×</button><div class="qv-media"><img class="qv-image" data-qv-image src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWQ0ZWQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzhiZGY4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIxOTAiIHk9IjI1MCIgd2lkdGg9IjQyMCIgaGVpZ2h0PSIyODAiIHJ4PSIyOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuOTIpIi8+PHJlY3QgeD0iMjI1IiB5PSIyODUiIHdpZHRoPSIzNTAiIGhlaWdodD0iMTgwIiByeD0iMTQiIGZpbGw9IiNkYmVhZmUiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzNzUiIHI9IjUyIiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMzMwIDUzMGgxNDBsMjggNDJIMzAyeiIgZmlsbD0iIzMzNDE1NSIvPjx0ZXh0IHg9IjQwMCIgeT0iNjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPkxhcHRvcDwvdGV4dD48L3N2Zz4=" alt=""><span class="qv-badge" data-qv-badge hidden></span></div><div class="qv-details"><p class="qv-category" data-qv-category></p><h2 id="quickViewTitle" data-qv-title>Quick View Product</h2><p class="qv-rating" data-qv-rating></p><a class="qv-full-product" href="#/product" data-qv-full-product><span>View full product</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><p class="price big"><strong data-qv-price>€999.00</strong> <del data-qv-old-price>€1,039.00</del></p><div class="qv-variant"><p class="qv-color-label"><b>Color:</b> <span data-qv-color-name>—</span></p><div class="swatches qv-swatches" data-qv-swatches role="group" aria-label="Color options"></div><p class="qv-variant-note" data-qv-variant></p></div><p class="qv-label">Storage</p><div class="pills"><button type="button">256 GB</button><button type="button" class="active">512 GB</button><button type="button">1 TB</button></div><p class="qv-stock" data-qv-stock></p><div class="qv-actions"><div class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><input value="1" aria-label="Quantity"><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div><button class="btn" data-qv-add-cart>Add to Cart</button> <button class="btn outline" data-qv-buy>Buy Now</button> <button type="button" class="btn qv-notify" data-qv-notify aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span>Notify Me</span></button></div></div></div></div>
@@ -3969,6 +4035,24 @@ window.addEventListener('scroll',()=>{
   ];
   // Mobile menus, account pages and the rebuilt shop filters.
   Object.assign(AR,{
+    "Your account":"حسابك",
+    "Refunds & replacements":"الاسترداد والاستبدال",
+    "Order tracking":"تتبع الطلب",
+    "Delivery info":"معلومات التوصيل",
+    "Taxes & fees":"الضرائب والرسوم",
+    "Blog":"المدونة",
+    "Community":"المجتمع",
+    "Forums":"المنتديات",
+    "Pricing and Plans":"الأسعار والخطط",
+    "All product names, logos, brands, images, and product ratings used on this demo website are for demonstration purposes only and the property of their respective owners.":"جميع أسماء المنتجات والشعارات والعلامات التجارية والصور وتقييمات المنتجات المستخدمة في هذا الموقع التجريبي هي لأغراض العرض فقط، وهي ملك لأصحابها.",
+    "These brands are not affiliated with or do not endorse this product. Demo products and images are not part of the theme purchase.":"هذه العلامات التجارية غير مرتبطة بهذا المنتج ولا تؤيده. والمنتجات والصور التجريبية ليست جزءًا من شراء القالب.",
+    "You have 30 days to return an item, no questions asked. Open the order it came from and we’ll take it from there — a refund or a replacement, whichever you prefer.":"عندك 30 يوم ترجع فيهم أي منتج، من غير أسئلة. افتح الطلب اللي جاي منه وإحنا هنكمل من هناك — استرداد أو استبدال، زي ما تحب.",
+    "Delivery is free on qualifying orders. Domestic orders arrive in 3–6 days and international ones in 12–26 days, with support on hand 24 x 7.":"التوصيل مجاني على الطلبات المؤهلة. الطلبات المحلية بتوصل في 3–6 أيام والدولية في 12–26 يوم، والدعم موجود على مدار الساعة.",
+    "Shipping and taxes are calculated at checkout, so you see the full total before you pay. Every invoice stays in your account afterwards.":"الشحن والضرائب بيتحسبوا عند إتمام الشراء، فبتشوف الإجمالي كامل قبل ما تدفع. وكل فاتورة بتفضل موجودة في حسابك بعدها.",
+    "New arrivals, buying guides and the tech we’re excited about. The quickest way to see what’s just landed is the shop itself.":"وصل حديثًا، وأدلة شراء، والتقنيات اللي متحمسين لها. وأسرع طريقة تشوف بيها اللي لسه واصل هي المتجر نفسه.",
+    "Questions about a product, an order or a setup at home? Our team answers 24 x 7, every day of the week.":"عندك سؤال عن منتج أو طلب أو تجهيزة في البيت؟ فريقنا بيرد على مدار الساعة، كل أيام الأسبوع.",
+    "Comparing two models or stuck on a setup? Send us the question and we’ll help you pick, connect and configure it.":"بتقارن بين موديلين أو واقف في تجهيزة؟ ابعتلنا السؤال وهنساعدك تختار وتوصل وتضبط كل حاجة.",
+    "Prices show in EUR, USD or EGP — switch anytime from the language and currency picker at the bottom of this page.":"الأسعار بتظهر باليورو أو الدولار أو الجنيه المصري — بدّل في أي وقت من اختيار اللغة والعملة في آخر الصفحة دي.",
     "Scroll for more":"مرّر للمزيد","Edit profile":"تعديل الملف الشخصي",
     "All Products":"كل المنتجات","Brand":"العلامة التجارية","Storage":"التخزين",
     "Display Size":"مقاس الشاشة","Color":"اللون","Availability":"التوفر","Rating":"التقييم",
@@ -5121,6 +5205,93 @@ window.addEventListener('scroll',()=>{
     endSwipe(Math.abs(swipe.dx)>=SWIPE_AT||flicked);
   },{passive:false});
   document.addEventListener('touchcancel',()=>{if(swipe?.locked)endSwipe(false);else swipe=null;});
+
+  /* ---------- end of the page: navy footer (screenshot 3) ---------- */
+  // Your account and Order tracking are real pages, and the categories
+  // carry their filter the way every other category link does. The rest
+  // aren't pages in this preview, so they answer in a sheet with what
+  // the store actually promises -- 30 days, 3-6 days, taxes at checkout
+  // -- and a way onward, rather than dropping the shopper somewhere they
+  // didn't ask for. Titles and copy go in as English; the language
+  // observer translates whatever lands in the sheet while Arabic is on.
+  const foot=$('.m-footer');
+  if(foot){
+    const FOOT_INFO={
+      refunds:['Refunds & replacements',
+        'You have 30 days to return an item, no questions asked. Open the order it came from and we’ll take it from there — a refund or a replacement, whichever you prefer.',
+        '#/orders','Orders'],
+      delivery:['Delivery info',
+        'Delivery is free on qualifying orders. Domestic orders arrive in 3–6 days and international ones in 12–26 days, with support on hand 24 x 7.',
+        '#/contact','Contact us'],
+      taxes:['Taxes & fees',
+        'Shipping and taxes are calculated at checkout, so you see the full total before you pay. Every invoice stays in your account afterwards.',
+        '#/invoices','Invoices'],
+      blog:['Blog',
+        'New arrivals, buying guides and the tech we’re excited about. The quickest way to see what’s just landed is the shop itself.',
+        '#/shop','Shop'],
+      community:['Community',
+        'Questions about a product, an order or a setup at home? Our team answers 24 x 7, every day of the week.',
+        '#/contact','Contact us'],
+      forums:['Forums',
+        'Comparing two models or stuck on a setup? Send us the question and we’ll help you pick, connect and configure it.',
+        '#/contact','Contact us'],
+      pricing:['Pricing and Plans',
+        'Prices show in EUR, USD or EGP — switch anytime from the language and currency picker at the bottom of this page.',
+        '#/shop','Shop']
+    };
+    const footSheet=make('m-sheet m-foot-sheet','<div class="m-sheet-grab"></div><div data-m-foot-body></div>');
+    $$('[data-m-foot-info]',foot).forEach(b=>b.addEventListener('click',()=>{
+      const info=FOOT_INFO[b.dataset.mFootInfo];
+      if(!info)return;
+      $('[data-m-foot-body]',footSheet).innerHTML=
+        '<div class="m-sheet-head"><h2>'+esc(info[0])+'</h2>'
+        +'<button type="button" class="m-x" data-m-foot-x aria-label="Close">'+I.x+'</button></div>'
+        +'<p>'+esc(info[1])+'</p>'
+        +'<a class="btn" href="'+info[2]+'" data-m-foot-go>'+esc(info[3])+'</a>';
+      $('[data-m-foot-x]',footSheet).addEventListener('click',closeSheets);
+      $('[data-m-foot-go]',footSheet).addEventListener('click',closeSheets);
+      showSheet(footSheet);
+    }));
+
+    // EN | EUR drives the real language picker, exactly like the one in
+    // the hamburger menu, so translation, direction and the desktop
+    // footer all follow. It also listens the other way: changing the
+    // language from the menu relabels this button and swaps its flag.
+    const footBtn=$('[data-m-foot-langbtn]',foot),footPanel=$('[data-m-foot-panel]',foot);
+    function syncFootLang(){
+      const toggle=$('.utility .dropdown-toggle');
+      if(toggle){
+        const label=toggle.textContent.replace('▾','').trim();
+        $('[data-m-foot-label]',foot).textContent=label;
+        $('[data-m-foot-flag]',foot).classList.toggle('is-ar',label.startsWith('AR'));
+      }
+      const selected=$$('.utility .dropdown-menu a.selected').map(a=>a.textContent.trim());
+      $$('[data-m-foot-pick]',foot).forEach(b=>b.classList.toggle('m-on',selected.includes(b.dataset.mFootPick)));
+    }
+    function closeFootPanel(){
+      footPanel.hidden=true;footBtn.setAttribute('aria-expanded','false');
+    }
+    footBtn.addEventListener('click',()=>{
+      const open=footPanel.hidden;
+      footPanel.hidden=!open;footBtn.setAttribute('aria-expanded',String(open));
+      if(open)syncFootLang();
+    });
+    $$('[data-m-foot-pick]',foot).forEach(b=>b.addEventListener('click',()=>{
+      $$('.utility .dropdown-menu a').find(a=>a.textContent.trim()===b.dataset.mFootPick)?.click();
+      syncFootLang();
+    }));
+    $$('.utility .dropdown-menu a').forEach(a=>a.addEventListener('click',()=>setTimeout(syncFootLang,0)));
+    // The real picker's own links don't count as an outside tap: driving
+    // one from this panel fires a click that bubbles from the utility
+    // bar, and closing on it would shut the panel before the shopper
+    // could pick a currency as well as a language.
+    document.addEventListener('click',e=>{
+      if(!footPanel.hidden&&!e.target.closest('.m-foot-lang,.utility .dropdown-menu'))closeFootPanel();
+    });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFootPanel();});
+    window.addEventListener('hashchange',closeFootPanel);
+    syncFootLang();
+  }
 
   /* ---------- page sync ---------- */
   function syncChrome(){
