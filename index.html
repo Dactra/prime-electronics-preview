@@ -540,18 +540,21 @@ h2{font-size:26px}
    under the actions on touch), so a sold-out card keeps the exact anatomy
    of an in-stock one. Only the icon and the words change; the short label
    stays on one line even on the narrowest phone card, and tapping it opens
-   the email dialog below. On desktop the bar rises into the exact Add to
+   the notification dialog below. The button is green with a bell beside
+   the words, so a sold-out card never looks like a buyable one. On desktop the bar rises into the exact Add to
    Cart slot while the OUT OF STOCK ribbon slides away under it (the
    discount badge already bows out the same way), so the fourth action icon
    keeps its room and nothing covers anything else. */
 .notify-bar{white-space:nowrap}
+.notify-bar,.qv-notify{background:#15803d;color:#fff}
+.notify-bar:hover,.qv-notify:hover{background:#166534}
 .stock-ribbon{transition:opacity .3s ease,transform .3s ease}
 .product-card:hover .stock-ribbon,.product-card.is-hover .stock-ribbon,.product-card:has(:focus-visible) .stock-ribbon{opacity:0;transform:translateY(100%)}
 @media (prefers-reduced-motion:reduce){.stock-ribbon{transition-duration:.15s}}
 .notify-bar svg{flex:0 0 auto}
 .notify-bar:focus-visible,.qv-notify:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
-.notify-bar.is-set,.qv-notify.is-set{background:#15803d}
-.notify-bar.is-set:hover,.qv-notify.is-set:hover{background:#166534}
+.notify-bar.is-set,.qv-notify.is-set{background:#14532d}
+.notify-bar.is-set:hover,.qv-notify.is-set:hover{background:#14532d}
 .qv-actions .qv-notify{display:inline-flex;flex:1 1 100%;align-items:center;justify-content:center;gap:.5rem;min-height:50px;font-weight:600}
 .qv-notify svg{width:18px;height:18px;flex:0 0 auto}
 @media(max-width:991.98px),(hover:none){
@@ -559,9 +562,11 @@ h2{font-size:26px}
    always stays put there. */
 .product-card:hover .stock-ribbon,.product-card.is-hover .stock-ribbon,.product-card.touch-hover .stock-ribbon,.product-card:has(:focus-visible) .stock-ribbon{opacity:1;transform:none}
 }
-/* Notify dialog: the one place the button leads, asking only for an email. */
+/* Notify dialog: three ways to hear about a restock, each with its own
+   icon — WhatsApp with a number under it, email with an address under it,
+   and browser notifications behind a switch. Any mix of the three works. */
 .notify-modal{z-index:410}
-.notify-card{position:relative;width:min(440px,100%);background:#fff;border-radius:18px;padding:1.4rem;box-shadow:0 24px 60px rgba(15,23,42,.25)}
+.notify-card{position:relative;width:min(460px,100%);max-height:calc(100dvh - 2rem);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:18px;padding:1.4rem;box-shadow:0 24px 60px rgba(15,23,42,.25)}
 .notify-card .close{position:absolute;top:.7rem;right:.7rem;float:none;z-index:2}
 .notify-product{display:grid;grid-template-columns:76px minmax(0,1fr);gap:1rem;align-items:center;padding-right:2.6rem}
 .notify-product img{width:76px;height:76px;object-fit:cover;border-radius:12px;background:#f3f4f6}
@@ -569,10 +574,31 @@ h2{font-size:26px}
 .notify-card h2{font-size:20px;font-weight:600;line-height:1.25;margin:.4rem 0 .15rem}
 .notify-product p{margin:0;color:#4b5563;font-weight:600}
 .notify-copy{color:#6b7280;margin:1.1rem 0 0}
-.notify-card form label{display:block;font-weight:700;margin:1rem 0 0}
-.notify-card input{display:block;width:100%;min-height:52px;margin-top:.45rem;border:1px solid #d1d5db;border-radius:10px;padding:.8rem .9rem;background:#fff;color:#111827}
+.notify-channels{display:grid;gap:.7rem;margin-top:1rem}
+.notify-channel{border:1px solid #e5e7eb;border-radius:14px;padding:.8rem .85rem;background:#fff;transition:border-color .2s ease,background .2s ease}
+.notify-channel:focus-within{border-color:#93c5fd}
+.notify-channel.is-active{border-color:#86efac;background:#f0fdf4}
+.notify-channel-head{display:flex;align-items:center;gap:.7rem}
+.notify-channel-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#fff;flex:0 0 auto}
+.notify-channel-icon svg{width:22px;height:22px}
+.notify-channel-icon.whatsapp{background:#1ebe5d}
+.notify-channel-icon.email{background:#1d4ed8}
+.notify-channel-icon.browser{background:#111827}
+.notify-channel-head b{display:block;font-family:"Poppins",Arial,sans-serif;font-size:15px;font-weight:600;line-height:1.25}
+.notify-channel-head small{display:block;color:#6b7280;margin-top:.08rem;line-height:1.35}
+.notify-card input{display:block;width:100%;min-height:50px;margin-top:.7rem;border:1px solid #d1d5db;border-radius:10px;padding:.75rem .9rem;background:#fff;color:#111827}
 .notify-card input:focus{outline:3px solid #bfdbfe;border-color:#1d4ed8}
+.notify-card input[aria-invalid="true"]{border-color:#dc2626}
+.notify-switch{position:relative;width:52px;height:30px;margin-left:auto;border:0;border-radius:999px;background:#d1d5db;cursor:pointer;flex:0 0 auto;transition:background .2s ease}
+.notify-switch span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.3);transition:transform .2s ease}
+.notify-switch[aria-checked="true"]{background:#15803d}
+.notify-switch[aria-checked="true"] span{transform:translateX(22px)}
+.notify-switch:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.notify-error{margin:.8rem 0 0;padding:.65rem .8rem;border:1px solid #fecaca;border-radius:10px;background:#fef2f2;color:#b91c1c;font-weight:600}
 .notify-card .btn{min-height:52px;margin-top:.9rem;font-weight:600}
+.notify-card .notify-submit{display:flex;align-items:center;justify-content:center;gap:.5rem;background:#15803d;color:#fff}
+.notify-card .notify-submit:hover{background:#166534}
+.notify-submit svg{width:18px;height:18px;flex:0 0 auto}
 .notify-done{text-align:center;padding-top:1.2rem}
 .notify-done .tick{display:grid;place-items:center;width:56px;height:56px;margin:0 auto .8rem;border-radius:50%;background:#dcfce7;color:#15803d}
 .notify-done .tick svg{width:28px;height:28px}
@@ -580,7 +606,9 @@ h2{font-size:26px}
 .notify-done p{color:#6b7280;margin:.45rem 0 0;overflow-wrap:break-word}
 .notify-remove{border:0;background:none;color:#b91c1c;font:inherit;font-weight:600;cursor:pointer;min-height:46px;padding:.4rem .8rem;margin-top:.3rem}
 @media(max-width:767.98px){
-.notify-card{padding:1.15rem 1.05rem calc(1.15rem + var(--safe-bottom));border-radius:18px}
+.notify-card{max-height:calc(100dvh - 16px);padding:1.15rem 1.05rem calc(1.15rem + var(--safe-bottom));border-radius:18px}
+.notify-channel{padding:.75rem .8rem}
+.notify-channel-icon{width:38px;height:38px}
 .notify-product{grid-template-columns:64px minmax(0,1fr);gap:.85rem}
 .notify-product img{width:64px;height:64px}
 .notify-card h2{font-size:18px}
@@ -631,7 +659,7 @@ h2{font-size:26px}
 <nav class="mobile-nav" aria-label="Mobile"><a href="#/home-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></a><a href="#/shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Categories</span></a><a href="#/wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4.8 13.3a4.9 4.9 0 0 1 0-7 4.8 4.8 0 0 1 6.8 0l.4.4.4-.4a4.8 4.8 0 0 1 6.8 0 4.9 4.9 0 0 1 0 7Z"/></svg><span>Wishlist</span></a><a href="#/cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2.5 3h2l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><i class="mobile-cart-badge" data-cart-count hidden>0</i><span>Cart</span></a><a href="#/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.2 3.9-4.8 7-4.8s5.8 1.6 7 4.8"/></svg><span>Login</span></a></nav>
 <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart"><div class="cart-head"><h2>Your Cart <span data-cart-head-count></span></h2><button class="close" data-close-cart aria-label="Close cart">×</button></div><div class="cart-items" data-cart-items></div><div class="cart-empty" data-cart-empty><div class="empty-icon">🛒</div><p>Your cart is empty!</p><a class="btn" href="#/shop">Continue Shopping</a></div><div class="cart-foot" data-cart-foot hidden><div class="cart-subtotal"><span>Subtotal</span><span data-cart-subtotal>€0.00</span></div><p class="cart-note">Shipping and taxes are calculated at checkout.</p><a class="btn full" href="#/cart">View Cart</a><button class="btn outline full" data-close-cart>Continue Shopping</button></div></aside>
 <div class="modal" id="quickView" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle"><div class="modal-card"><button class="close" data-close-modal aria-label="Close quick view">×</button><div class="qv-media"><img class="qv-image" data-qv-image src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWQ0ZWQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzhiZGY4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIxOTAiIHk9IjI1MCIgd2lkdGg9IjQyMCIgaGVpZ2h0PSIyODAiIHJ4PSIyOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuOTIpIi8+PHJlY3QgeD0iMjI1IiB5PSIyODUiIHdpZHRoPSIzNTAiIGhlaWdodD0iMTgwIiByeD0iMTQiIGZpbGw9IiNkYmVhZmUiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzNzUiIHI9IjUyIiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMzMwIDUzMGgxNDBsMjggNDJIMzAyeiIgZmlsbD0iIzMzNDE1NSIvPjx0ZXh0IHg9IjQwMCIgeT0iNjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPkxhcHRvcDwvdGV4dD48L3N2Zz4=" alt=""><span class="qv-badge" data-qv-badge hidden></span></div><div class="qv-details"><p class="qv-category" data-qv-category></p><h2 id="quickViewTitle" data-qv-title>Quick View Product</h2><p class="qv-rating" data-qv-rating></p><p class="price big"><strong data-qv-price>€999.00</strong> <del data-qv-old-price>€1,039.00</del></p><div class="qv-variant"><p class="qv-color-label"><b>Color:</b> <span data-qv-color-name>—</span></p><div class="swatches qv-swatches" data-qv-swatches role="group" aria-label="Color options"></div><p class="qv-variant-note" data-qv-variant></p></div><p class="qv-label">Storage</p><div class="pills"><button type="button">256 GB</button><button type="button" class="active">512 GB</button><button type="button">1 TB</button></div><p class="qv-stock" data-qv-stock></p><div class="qv-actions"><div class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><input value="1" aria-label="Quantity"><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div><button class="btn" data-qv-add-cart>Add to Cart</button> <button class="btn outline" data-qv-buy>Buy Now</button> <button type="button" class="btn qv-notify" data-qv-notify aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span>Notify Me</span></button></div></div></div></div>
-<div class="modal notify-modal" id="notifyView" role="dialog" aria-modal="true" aria-labelledby="notifyTitle"><div class="notify-card"><button type="button" class="close" data-close-notify aria-label="Close notification dialog">×</button><div class="notify-product"><img data-notify-image src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYmUxMjNjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmI3MTg1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIxOTAiIHk9IjI1MCIgd2lkdGg9IjQyMCIgaGVpZ2h0PSIyODAiIHJ4PSIyOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuOTIpIi8+PHJlY3QgeD0iMjI1IiB5PSIyODUiIHdpZHRoPSIzNTAiIGhlaWdodD0iMTgwIiByeD0iMTQiIGZpbGw9IiNkYmVhZmUiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzNzUiIHI9IjUyIiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMzMwIDUzMGgxNDBsMjggNDJIMzAyeiIgZmlsbD0iIzMzNDE1NSIvPjx0ZXh0IHg9IjQwMCIgeT0iNjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPlNwZWFrZXI8L3RleHQ+PC9zdmc+" alt=""><div><span class="notify-stock">OUT OF STOCK</span><h2 id="notifyTitle">Notify Me</h2><p data-notify-product></p></div></div><div data-notify-form-wrap><p class="notify-copy">Leave your email and we will let you know as soon as this product is back in stock.</p><form data-notify-form><label>Email address<input type="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@example.com"></label><button class="btn full" type="submit">Notify Me</button></form></div><div class="notify-done" data-notify-done hidden><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><b>You are on the list</b><p data-notify-done-copy></p><button type="button" class="btn full" data-close-notify>Continue Shopping</button><button type="button" class="notify-remove" data-notify-remove>Remove notification</button></div></div></div>
+<div class="modal notify-modal" id="notifyView" role="dialog" aria-modal="true" aria-labelledby="notifyTitle"><div class="notify-card"><button type="button" class="close" data-close-notify aria-label="Close notification dialog">×</button><div class="notify-product"><img data-notify-image src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYmUxMjNjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmI3MTg1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIxOTAiIHk9IjI1MCIgd2lkdGg9IjQyMCIgaGVpZ2h0PSIyODAiIHJ4PSIyOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuOTIpIi8+PHJlY3QgeD0iMjI1IiB5PSIyODUiIHdpZHRoPSIzNTAiIGhlaWdodD0iMTgwIiByeD0iMTQiIGZpbGw9IiNkYmVhZmUiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzNzUiIHI9IjUyIiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMzMwIDUzMGgxNDBsMjggNDJIMzAyeiIgZmlsbD0iIzMzNDE1NSIvPjx0ZXh0IHg9IjQwMCIgeT0iNjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPlNwZWFrZXI8L3RleHQ+PC9zdmc+" alt=""><div><span class="notify-stock">OUT OF STOCK</span><h2 id="notifyTitle">Notify Me</h2><p data-notify-product></p></div></div><div data-notify-form-wrap><p class="notify-copy">Choose how we should tell you when this product is back in stock. Pick one, or as many as you like.</p><form data-notify-form novalidate><div class="notify-channels"><div class="notify-channel" data-notify-channel="whatsapp"><div class="notify-channel-head"><span class="notify-channel-icon whatsapp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.8 21.2l4.6-1.2A9.2 9.2 0 1 0 12 2.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(5.4 5.4) scale(.55)" fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></span><span><b>WhatsApp</b><small>We will message this number</small></span></div><input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" aria-label="WhatsApp number" placeholder="+20 1xx xxx xxxx"></div><div class="notify-channel" data-notify-channel="email"><div class="notify-channel-head"><span class="notify-channel-icon email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>Email</b><small>We will email this address</small></span></div><input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="you@example.com"></div><div class="notify-channel" data-notify-channel="browser"><div class="notify-channel-head"><span class="notify-channel-icon browser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><span><b>Browser notifications</b><small>Alert me in this browser</small></span><button type="button" class="notify-switch" data-notify-browser role="switch" aria-checked="false" aria-label="Browser notifications"><span></span></button></div></div></div><p class="notify-error" data-notify-error role="alert" hidden></p><button class="btn full notify-submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span>Notify Me</span></button></form></div><div class="notify-done" data-notify-done hidden><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><b>You are on the list</b><p data-notify-done-copy></p><button type="button" class="btn full" data-close-notify>Continue Shopping</button><button type="button" class="notify-remove" data-notify-remove>Remove notification</button></div></div></div>
 <script>
 // Prime Electronics design-reference interactions
 const modal=document.querySelector('#quickView');
@@ -1200,14 +1228,41 @@ showPage(pageFromHash(), false);
   const cardTitle=card=>card.querySelector('h3')?.textContent.trim()||'Product';
   const selectedSwatch=card=>card.querySelector('.swatch.active');
 
-  // Out of stock: the card and Quick View show "Notify Me"
-  // in the Add to Cart slot. The dialog asks for an email, and the choice
-  // is kept for this session only, shared by every card for that product.
+  // Out of stock: the card and Quick View show a green "Notify Me" with a
+  // bell in the Add to Cart slot. The dialog offers three ways to hear
+  // about a restock — WhatsApp, email and browser notifications — and the
+  // choice is kept for this session only, shared by every card for that
+  // product.
   const BELL_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>';
   const CHECK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
   const notifyModal=document.querySelector('#notifyView');
   const notifications=new Map();
   let notifyCard=null,notifyTrigger=null;
+  const notifyFields={
+    phone:notifyModal?.querySelector('input[name="whatsapp"]'),
+    email:notifyModal?.querySelector('input[name="email"]'),
+    browser:notifyModal?.querySelector('[data-notify-browser]'),
+    error:notifyModal?.querySelector('[data-notify-error]')
+  };
+  let lastNotifyContact={phone:'',email:''};
+  const browserNotifyOn=()=>notifyFields.browser?.getAttribute('aria-checked')==='true';
+  function syncNotifyChannels(){
+    const active={whatsapp:!!notifyFields.phone?.value.trim(),
+      email:!!notifyFields.email?.value.trim(),browser:browserNotifyOn()};
+    notifyModal?.querySelectorAll('[data-notify-channel]').forEach(ch=>
+      ch.classList.toggle('is-active',!!active[ch.dataset.notifyChannel]));
+  }
+  function setNotifyError(message,field){
+    if(notifyFields.error){notifyFields.error.textContent=message||'';notifyFields.error.hidden=!message;}
+    [notifyFields.phone,notifyFields.email].forEach(f=>f?.removeAttribute('aria-invalid'));
+    if(message&&field){field.setAttribute('aria-invalid','true');field.focus();}
+  }
+  function fillNotifyForm(choice){
+    if(notifyFields.phone)notifyFields.phone.value=choice?.phone||'';
+    if(notifyFields.email)notifyFields.email.value=choice?.email||'';
+    notifyFields.browser?.setAttribute('aria-checked',choice?.browser?'true':'false');
+    setNotifyError('');syncNotifyChannels();
+  }
   function paintNotifyButton(btn,title){
     const set=notifications.has(title);
     btn.classList.toggle('is-set',set);
@@ -1226,8 +1281,15 @@ showPage(pageFromHash(), false);
     const title=cardTitle(notifyCard),set=notifications.has(title);
     notifyModal.querySelector('[data-notify-form-wrap]').hidden=set;
     notifyModal.querySelector('[data-notify-done]').hidden=!set;
-    if(set)notifyModal.querySelector('[data-notify-done-copy]').textContent=
-      'We will email '+notifications.get(title)+' as soon as '+title+' is back in stock.';
+    if(set){
+      const c=notifications.get(title),parts=[];
+      if(c.phone)parts.push('on WhatsApp at '+c.phone);
+      if(c.email)parts.push('by email at '+c.email);
+      if(c.browser)parts.push('in this browser');
+      const list=parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0];
+      notifyModal.querySelector('[data-notify-done-copy]').textContent=
+        'We will notify you '+list+' as soon as '+title+' is back in stock.';
+    }
   }
   function openNotify(card,trigger){
     if(!notifyModal||!card)return;
@@ -1239,11 +1301,11 @@ showPage(pageFromHash(), false);
     const img=notifyModal.querySelector('[data-notify-image]');
     const src=card.querySelector('.img-primary')?.getAttribute('src');
     if(img&&src)img.src=src;
+    fillNotifyForm(notifications.get(title)||lastNotifyContact);
     renderNotifyState();
     notifyModal.classList.add('open');
     document.body.classList.add('modal-open');
-    const input=notifyModal.querySelector('input[type="email"]');
-    if(input&&!notifications.has(title)&&hoverFine())input.focus({preventScroll:true});
+    if(notifyFields.phone&&!notifications.has(title)&&hoverFine())notifyFields.phone.focus({preventScroll:true});
     else notifyModal.querySelector('[data-close-notify]')?.focus({preventScroll:true});
   }
   function closeNotify(){
@@ -1261,21 +1323,40 @@ showPage(pageFromHash(), false);
   qv.notify?.addEventListener('click',()=>openNotify(currentCard,qv.notify));
   notifyModal?.querySelectorAll('[data-close-notify]').forEach(b=>b.addEventListener('click',closeNotify));
   notifyModal?.addEventListener('click',e=>{if(e.target===notifyModal)closeNotify()});
+  [notifyFields.phone,notifyFields.email].forEach(f=>f?.addEventListener('input',()=>{
+    setNotifyError('');syncNotifyChannels();
+  }));
+  notifyFields.browser?.addEventListener('click',()=>{
+    notifyFields.browser.setAttribute('aria-checked',browserNotifyOn()?'false':'true');
+    setNotifyError('');syncNotifyChannels();
+  });
   notifyModal?.querySelector('[data-notify-form]')?.addEventListener('submit',e=>{
     e.preventDefault();
     if(!notifyCard)return;
-    const input=notifyModal.querySelector('input[type="email"]');
-    const email=input.value.trim();
-    if(!email){input.focus();return;}
-    notifications.set(cardTitle(notifyCard),email);
+    const phone=notifyFields.phone.value.trim();
+    const email=notifyFields.email.value.trim();
+    const browser=browserNotifyOn();
+    const digits=phone.replace(/\D/g,'');
+    if(phone&&(!/^\+?[\d\s()-]+$/.test(phone)||digits.length<8||digits.length>15)){
+      setNotifyError('Please enter a valid WhatsApp number.',notifyFields.phone);return;
+    }
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      setNotifyError('Please enter a valid email address.',notifyFields.email);return;
+    }
+    if(!phone&&!email&&!browser){
+      setNotifyError('Choose at least one way to be notified: WhatsApp, email, or browser notifications.');
+      notifyFields.phone.focus();return;
+    }
+    notifications.set(cardTitle(notifyCard),{phone,email,browser});
+    lastNotifyContact={phone:phone||lastNotifyContact.phone,email:email||lastNotifyContact.email};
     syncNotifyButtons();renderNotifyState();
     notifyModal.querySelector('[data-notify-done] [data-close-notify]')?.focus({preventScroll:true});
   });
   notifyModal?.querySelector('[data-notify-remove]')?.addEventListener('click',()=>{
     if(!notifyCard)return;
     notifications.delete(cardTitle(notifyCard));
-    syncNotifyButtons();renderNotifyState();
-    notifyModal.querySelector('input[type="email"]')?.focus({preventScroll:true});
+    syncNotifyButtons();renderNotifyState();syncNotifyChannels();
+    notifyFields.phone?.focus({preventScroll:true});
   });
   // Escape closes only the notify dialog, even with Quick View underneath it.
   document.addEventListener('keydown',e=>{
