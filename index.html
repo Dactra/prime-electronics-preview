@@ -1306,8 +1306,8 @@ h2{font-size:26px}
    column category and product cards with an animated menu icon that
    opens the product sheet from the picture's lower corner, a fixed
    Filters | Featured bar over the bottom navigation, Quick Access behind
-   the blue circle, a full search overlay, and the Categories list that
-   leads to the big coloured category rows. Everything here lives inside
+   the blue circle, a full search overlay, and the simple Categories
+   list, subcategories included. Everything here lives inside
    the phone breakpoint, so desktop and tablet keep the approved design. */
 .m-utility,.m-icon-btn,.m-shop-head,.m-fav,.m-cat-count,.m-see-all,.m-card-menu,
 .m-shopbar,.m-backdrop,.m-sheet,.m-search,.m-screen,.m-swipe,.m-footer,.m-to-top,.category-grid .m-cat-count{display:none}
@@ -1872,7 +1872,9 @@ body.m-swipe-nav{overflow-x:clip}
 .m-search-all svg{width:15px;height:15px}
 [dir="rtl"] .m-search-all svg{transform:scaleX(-1)}
 
-/* Categories list + big coloured category rows */
+/* Categories list — the one simple list design, categories and
+   subcategories alike: small square picture, name with its count in
+   parentheses, arrow. */
 .m-screen{position:fixed;inset:0;z-index:455;background:#fff;overflow:auto;overscroll-behavior:contain;
   padding-bottom:calc(20px + var(--safe-bottom))}
 .m-screen.open{display:block}
@@ -1887,31 +1889,15 @@ body.m-swipe-nav{overflow-x:clip}
    beside it, so the shopper always knows whose subcategories these are. */
 .m-screen-head .m-sub-title{font-size:17.5px;line-height:1.3;min-width:0}
 .m-cat-list{border-top:1px solid #e3e6eb;border-bottom:1px solid #e3e6eb;border-radius:10px;overflow:hidden;margin:6px 0}
-.m-cat-list button{display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:10px 18px;
-  border:0;border-top:1px solid #eceef1;background:#fff;font:inherit;cursor:pointer;text-align:start}
-.m-cat-list button:first-child{border-top:0}
+.m-cat-list button,.m-cat-list a{display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:10px 18px;
+  border:0;border-top:1px solid #eceef1;background:#fff;font:inherit;color:inherit;text-decoration:none;cursor:pointer;text-align:start}
+.m-cat-list button:first-child,.m-cat-list a:first-child{border-top:0}
+.m-cat-list button:active,.m-cat-list a:active{background:#f7f8fa}
 .m-cat-list img{width:46px;height:46px;object-fit:cover;border-radius:6px;background:#f5f5f5;flex:0 0 auto}
 .m-cat-list b{flex:1;min-width:0;font-family:"Poppins","Alexandria",Arial,sans-serif;font-size:15.5px;font-weight:600;line-height:1.35}
 .m-cat-list b span{font-weight:400;color:#374151}
-.m-cat-list>button>svg{width:19px;height:19px;color:#111827;flex:0 0 auto}
-[dir="rtl"] .m-cat-list>button>svg{transform:scaleX(-1)}
-.m-big-cats{border-top:1px solid #e3e6eb}
-.m-big-cat{position:relative;display:flex;align-items:center;width:100%;min-height:118px;padding:0;
-  border:0;border-bottom:1px solid #e3e6eb;background:#fff;font:inherit;color:inherit;text-decoration:none;
-  cursor:pointer;text-align:start;overflow:hidden}
-.m-big-cat:active{background:#f7f8fa}
-.m-big-text{position:relative;z-index:2;padding:18px 8px 18px 18px;max-width:59%}
-[dir="rtl"] .m-big-text{padding:18px 18px 18px 8px}
-.m-big-text b{display:flex;align-items:center;gap:10px;font-family:"Poppins","Alexandria",Arial,sans-serif;
-  font-size:14.5px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;line-height:1.35;color:#111827}
-.m-big-text b svg{width:16px;height:16px;flex:0 0 auto}
-[dir="rtl"] .m-big-text b svg{transform:scaleX(-1)}
-.m-big-text span{display:block;margin-top:8px;font-size:14.5px;color:#111827}
-.m-big-art{position:absolute;inset-inline-end:0;top:0;bottom:0;width:43%;overflow:hidden;
-  border-radius:58% 0 0 42%/72% 0 0 58%}
-[dir="rtl"] .m-big-art{border-radius:0 58% 42% 0/0 72% 58% 0}
-.m-big-art img{position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);
-  width:82%;height:86%;object-fit:cover;border-radius:10px}
+.m-cat-list>button>svg,.m-cat-list>a>svg{width:19px;height:19px;color:#111827;flex:0 0 auto}
+[dir="rtl"] .m-cat-list>button>svg,[dir="rtl"] .m-cat-list>a>svg{transform:scaleX(-1)}
 @media(prefers-reduced-motion:reduce){.m-sheet,.m-backdrop{transition:none}}
 
 /* Hamburger menu: light grey screen, white cards */
@@ -4716,9 +4702,9 @@ window.addEventListener('scroll',()=>{
   window.addEventListener('resize',syncScrollChrome);
   window.addEventListener('hashchange',()=>setTimeout(syncScrollChrome,80));
   syncScrollChrome();
-  // The seven categories exactly as the screenshots list them: the counts
-  // in the list and on the home cards, the counts and colours on the big
-  // rows, and one product picture each.
+  // The seven categories exactly as the screenshots list them: the count
+  // in the simple list and on the home cards, and one product picture
+  // each. (The middle values are leftovers the list no longer reads.)
   const CATS=[
     ['Computers & Accessories',13,10,'#1d4ed8','data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWQ0ZWQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzhiZGY4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIxOTAiIHk9IjI1MCIgd2lkdGg9IjQyMCIgaGVpZ2h0PSIyODAiIHJ4PSIyOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuOTIpIi8+PHJlY3QgeD0iMjI1IiB5PSIyODUiIHdpZHRoPSIzNTAiIGhlaWdodD0iMTgwIiByeD0iMTQiIGZpbGw9IiNkYmVhZmUiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzNzUiIHI9IjUyIiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMzMwIDUzMGgxNDBsMjggNDJIMzAyeiIgZmlsbD0iIzMzNDE1NSIvPjx0ZXh0IHg9IjQwMCIgeT0iNjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPkxhcHRvcDwvdGV4dD48L3N2Zz4='],
     ['Smartphones & Tablets',17,13,'#12b5c9','data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAwIiBoZWlnaHQ9IjEwMDAiIHZpZXdCb3g9IjAgMCAxMDAwIDEwMDAiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMC4wMCIgc3RvcC1jb2xvcj0iI2U4ZTllYSIvPjxzdG9wIG9mZnNldD0iMC41MCIgc3RvcC1jb2xvcj0iI2M5Y2JjZSIvPjxzdG9wIG9mZnNldD0iMS4wMCIgc3RvcC1jb2xvcj0iI2E5YWRiMyIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJzY3IiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAuMDAiIHN0b3AtY29sb3I9IiNkOWQzZDgiLz48c3RvcCBvZmZzZXQ9IjAuMzMiIHN0b3AtY29sb3I9IiNiOGI0YzQiLz48c3RvcCBvZmZzZXQ9IjAuNjciIHN0b3AtY29sb3I9IiM3ZTdkOTUiLz48c3RvcCBvZmZzZXQ9IjEuMDAiIHN0b3AtY29sb3I9IiNlNmM5YmQiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ic2NyMiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMC4wMCIgc3RvcC1jb2xvcj0iI2NmZTBlZiIvPjxzdG9wIG9mZnNldD0iMC41MCIgc3RvcC1jb2xvcj0iIzhmYThjOCIvPjxzdG9wIG9mZnNldD0iMS4wMCIgc3RvcC1jb2xvcj0iIzViNmY5MiIvPjwvbGluZWFyR3JhZGllbnQ+PGZpbHRlciBpZD0ic2giIHg9Ii0zMCUiIHk9Ii0zMCUiIHdpZHRoPSIxNjAlIiBoZWlnaHQ9IjE2MCUiPjxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxOCIgc3RkRGV2aWF0aW9uPSIxOCIgZmxvb2QtY29sb3I9IiMwZjE3MmEiIGZsb29kLW9wYWNpdHk9IjAuMTgiLz48L2ZpbHRlcj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iMTAwMCIgZmlsbD0iI2YzZjRmNCIvPgogICAgICAgIDxnIGZpbHRlcj0idXJsKCNzaCkiPjxnIHRyYW5zZm9ybT0icm90YXRlKDkgMjA1IDcwMCkiPjxyZWN0IHg9IjE5NiIgeT0iNDMwIiB3aWR0aD0iMTUiIGhlaWdodD0iNDcwIiByeD0iNyIgZmlsbD0iIzNhM2Q0MiIvPjxyZWN0IHg9IjE5NiIgeT0iNDMwIiB3aWR0aD0iMTUiIGhlaWdodD0iNDYiIHJ4PSI3IiBmaWxsPSIjMjIyNTJhIi8+PHBhdGggZD0iTTE5NiA5MDBoMTVsLTcgMzR6IiBmaWxsPSIjMjIyNTJhIi8+PHJlY3QgeD0iMjAzIiB5PSI1MjAiIHdpZHRoPSI0IiBoZWlnaHQ9IjUyIiByeD0iMiIgZmlsbD0iIzZiNzA3NyIvPjwvZz48L2c+CiAgICAgICAgPGcgZmlsdGVyPSJ1cmwoI3NoKSI+PHJlY3QgeD0iMjUyIiB5PSIxNTgiIHdpZHRoPSIzMzAiIGhlaWdodD0iNzAwIiByeD0iNDIiIGZpbGw9IiM4YjkwOTYiLz48cmVjdCB4PSIyNjAiIHk9IjE2NiIgd2lkdGg9IjMxNCIgaGVpZ2h0PSI2ODQiIHJ4PSIzNiIgZmlsbD0idXJsKCNiKSIvPgogICAgICAgIDxwYXRoIGQ9Ik0yNjAgMjAyYTM2IDM2IDAgMCAxIDM2LTM2aDkwTDMwMCA4NTBoLTRhMzYgMzYgMCAwIDEtMzYtMzZ6IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIuMjIiLz4KICAgICAgICA8Y2lyY2xlIGN4PSIzNDUiIGN5PSIyNTIuMCIgcj0iNDcuODQiIGZpbGw9IiM5YWEwYTYiLz48Y2lyY2xlIGN4PSIzNDUiIGN5PSIyNTIuMCIgcj0iNDAuNDgwMDAwMDAwMDAwMDA0IiBmaWxsPSIjMTQxNjFhIi8+PGNpcmNsZSBjeD0iMzQ1IiBjeT0iMjUyLjAiIHI9IjIyLjA4MDAwMDAwMDAwMDAwMiIgZmlsbD0iIzIzMmEzNSIvPjxjaXJjbGUgY3g9IjMzNy42NCIgY3k9IjI0NC42NCIgcj0iOC4yODAwMDAwMDAwMDAwMDEiIGZpbGw9IiM0ZDZhOGEiLz48Y2lyY2xlIGN4PSIzNTEuNDQiIGN5PSIyNTcuNTIiIHI9IjMuNjgiIGZpbGw9IiNhZWJmZDIiLz48Y2lyY2xlIGN4PSIzNDUiIGN5PSIzNjAuNTYiIHI9IjQ3Ljg0IiBmaWxsPSIjOWFhMGE2Ii8+PGNpcmNsZSBjeD0iMzQ1IiBjeT0iMzYwLjU2IiByPSI0MC40ODAwMDAwMDAwMDAwMDQiIGZpbGw9IiMxNDE2MWEiLz48Y2lyY2xlIGN4PSIzNDUiIGN5PSIzNjAuNTYiIHI9IjIyLjA4MDAwMDAwMDAwMDAwMiIgZmlsbD0iIzIzMmEzNSIvPjxjaXJjbGUgY3g9IjMzNy42NCIgY3k9IjM1My4yIiByPSI4LjI4MDAwMDAwMDAwMDAwMSIgZmlsbD0iIzRkNmE4YSIvPjxjaXJjbGUgY3g9IjM1MS40NCIgY3k9IjM2Ni4wOCIgcj0iMy42OCIgZmlsbD0iI2FlYmZkMiIvPjxjaXJjbGUgY3g9IjM0NSIgY3k9IjQ2OS4xMiIgcj0iNDcuODQiIGZpbGw9IiM5YWEwYTYiLz48Y2lyY2xlIGN4PSIzNDUiIGN5PSI0NjkuMTIiIHI9IjQwLjQ4MDAwMDAwMDAwMDAwNCIgZmlsbD0iIzE0MTYxYSIvPjxjaXJjbGUgY3g9IjM0NSIgY3k9IjQ2OS4xMiIgcj0iMjIuMDgwMDAwMDAwMDAwMDAyIiBmaWxsPSIjMjMyYTM1Ii8+PGNpcmNsZSBjeD0iMzM3LjY0IiBjeT0iNDYxLjc2IiByPSI4LjI4MDAwMDAwMDAwMDAwMSIgZmlsbD0iIzRkNmE4YSIvPjxjaXJjbGUgY3g9IjM1MS40NCIgY3k9IjQ3NC42NCIgcj0iMy42OCIgZmlsbD0iI2FlYmZkMiIvPjxjaXJjbGUgY3g9IjQyOS42NCIgY3k9IjI5OS44NDAwMDAwMDAwMDAwMyIgcj0iMjMuOTIiIGZpbGw9IiM5YWEwYTYiLz48Y2lyY2xlIGN4PSI0MjkuNjQiIGN5PSIyOTkuODQwMDAwMDAwMDAwMDMiIHI9IjE4LjQwMDAwMDAwMDAwMDAwMiIgZmlsbD0iIzE3MWExZiIvPjxjaXJjbGUgY3g9IjQyNC4xMiIgY3k9IjI5NC4zMjAwMDAwMDAwMDAwNSIgcj0iNS41MjAwMDAwMDAwMDAwMDA1IiBmaWxsPSIjNTQ2YTgyIi8+PGNpcmNsZSBjeD0iNDI5LjY0IiBjeT0iNDA2LjU2IiByPSIyMy45MiIgZmlsbD0iIzlhYTBhNiIvPjxjaXJjbGUgY3g9IjQyOS42NCIgY3k9IjQwNi41NiIgcj0iMTguNDAwMDAwMDAwMDAwMDAyIiBmaWxsPSIjMTcxYTFmIi8+PGNpcmNsZSBjeD0iNDI0LjEyIiBjeT0iNDAxLjA0IiByPSI1LjUyMDAwMDAwMDAwMDAwMDUiIGZpbGw9IiM1NDZhODIiLz48Y2lyY2xlIGN4PSI0MjkuNjQiIGN5PSIzNTMuMiIgcj0iOC4yODAwMDAwMDAwMDAwMDEiIGZpbGw9IiNlOWUyYzgiLz4KICAgICAgICA8dGV4dCB4PSI0MTciIHk9Ijc2MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjIxIiBsZXR0ZXItc3BhY2luZz0iNiIgZmlsbD0iIzhiOTA5NiIgb3BhY2l0eT0iLjc1Ij5HQUxBWFk8L3RleHQ+PC9nPgogICAgICAgIDxnIGZpbHRlcj0idXJsKCNzaCkiPjxyZWN0IHg9IjUyOCIgeT0iMTUwIiB3aWR0aD0iMzM2IiBoZWlnaHQ9IjcxMiIgcng9IjQ0IiBmaWxsPSIjMjYyODJkIi8+CiAgICAgICAgPGNsaXBQYXRoIGlkPSJjIj48cmVjdCB4PSI1MzgiIHk9IjE2MCIgd2lkdGg9IjMxNiIgaGVpZ2h0PSI2OTIiIHJ4PSIzNiIvPjwvY2xpcFBhdGg+CiAgICAgICAgPGcgY2xpcC1wYXRoPSJ1cmwoI2MpIj48cmVjdCB4PSI1MzgiIHk9IjE2MCIgd2lkdGg9IjMxNiIgaGVpZ2h0PSI2OTIiIGZpbGw9InVybCgjc2NyKSIvPgogICAgICAgIDxwYXRoIGQ9Ik04NTAgMTgwQzcwMCAyNjAgNjIwIDMzMCA2NjAgNDcwYzM0IDEyMCAxNjAgMTMwIDE1MCAyNTAtOCA5Ni0xMjAgMTQwLTI3MiAxMzJ2LTY5MnoiIGZpbGw9IiNmZmZmZmYiIG9wYWNpdHk9Ii4yOCIvPgogICAgICAgIDxwYXRoIGQ9Ik01NjAgODUwYzEyMC0zMCAxOTAtOTAgMTgwLTE5MC04LTg2LTExMC0xMTAtMTIwLTIwMC05LTgyIDYwLTE4MCAxODAtMjYwbDU0LTQwdjY5MnoiIGZpbGw9IiM0YjRhNjMiIG9wYWNpdHk9Ii4zNCIvPgogICAgICAgIDxwYXRoIGQ9Ik01MzggNzAwYzExMCAxMCAyMTAtNDAgMjQwLTEzMCAyNC03Mi0xMC0xNDAtNjAtMTkwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmMGQ1YzYiIHN0cm9rZS13aWR0aD0iNDYiIG9wYWNpdHk9Ii41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L2c+CiAgICAgICAgPGNpcmNsZSBjeD0iNjk2IiBjeT0iMTg4IiByPSI5IiBmaWxsPSIjMTAxMjE2Ii8+PGNpcmNsZSBjeD0iNjk2IiBjeT0iMTg4IiByPSI0IiBmaWxsPSIjMmQzYTRhIi8+PC9nPjwvc3ZnPg=='],
@@ -4773,7 +4759,6 @@ window.addEventListener('scroll',()=>{
     if(openSheetEl)closeSheets();
     else if($('.m-search.open'))closeSearch();
     else if(subScreen.classList.contains('open'))backFromSubs();
-    else if(bigScreen.classList.contains('open'))backFromBig();
     else if(catScreen.classList.contains('open'))backFromCategories();
     else if($('.m-screen.open'))closeScreens();
   });
@@ -4814,31 +4799,24 @@ window.addEventListener('scroll',()=>{
     });
   });
 
-  /* ---------- categories list + big rows ---------- */
+  /* ---------- categories + subcategories, one simple list ---------- */
   const catScreen=make('m-screen',
     '<div class="m-screen-head"><h2>Categories</h2>'
     +'<button type="button" class="m-x" data-m-close aria-label="Close">'+I.x+'</button></div>'
     +'<div class="m-cat-list">'+CATS.map((c,i)=>
       '<button type="button" data-m-cat="'+i+'"><img src="'+c[4]+'" alt="">'
       +'<b>'+esc(c[0])+' <span>('+c[1]+')</span></b>'+(i<6?I.chev:'')+'</button>').join('')+'</div>');
-  // One builder for the big coloured row, because the categories and
-  // their subcategories are the same design: name and arrow, product
-  // count underneath, picture on a coloured shape. A category row is a
-  // button that opens the next screen; a subcategory row is a real
-  // subcategory link, which is what makes the shop filter itself.
-  const bigRow=(tag,attrs,name,count,color,img,chev)=>
-    '<'+tag+' class="m-big-cat" '+attrs+'>'
-    +'<span class="m-big-text"><b>'+esc(name)+(chev?I.chev:'')+'</b>'
-    +'<span>'+(count===1?'1 Product':count+' Products')+'</span></span>'
-    +'<span class="m-big-art" style="background:'+color+'"><img src="'+img+'" alt=""></span></'+tag+'>';
-  const bigScreen=make('m-screen',
-    '<div class="m-screen-head"><button type="button" class="m-back" data-m-back>'+I.back+'<span>Back</span></button></div>'
-    +'<div class="m-big-cats">'+CATS.map((c,i)=>
-      bigRow('button','type="button" data-m-big="'+i+'"',c[0].toUpperCase(),c[2],c[3],c[4],i<6)).join('')+'</div>');
+  // Subcategories use that same simple list and nothing else: small
+  // square picture, name with its count in parentheses, arrow. The row
+  // is a real subcategory link, which is what makes the shop filter
+  // itself.
+  const subRow=(attrs,name,count,img)=>
+    '<a '+attrs+'><img src="'+img+'" alt="">'
+    +'<b>'+esc(name)+' <span>('+count+')</span></b>'+I.chev+'</a>';
   const subScreen=make('m-screen',
     '<div class="m-screen-head"><button type="button" class="m-back" data-m-sub-back>'+I.back+'<span>Back</span></button>'
     +'<h2 class="m-sub-title" data-m-sub-title></h2></div>'
-    +'<div class="m-big-cats" data-m-sub-list></div>');
+    +'<div class="m-cat-list" data-m-sub-list></div>');
   function closeScreens(){
     $$('.m-screen.open').forEach(s=>s.classList.remove('open'));
     document.body.classList.remove('m-lock');
@@ -4847,10 +4825,11 @@ window.addEventListener('scroll',()=>{
   // The strict true matters: openCategories also serves as a click
   // handler, where the first argument is the event. Every entry point —
   // "Shop by category" in the hamburger menu included — opens this plain
-  // Categories list; the big coloured rows are for subcategories only.
+  // Categories list, and tapping a category swaps in its subcategories
+  // in the same simple list.
   // The origin sticks through a restore, so backing out of a list the
   // menu opened lands in the menu again, while the X still closes all.
-  let catScroll=0,bigScroll=0,catOrigin='page';
+  let catScroll=0,catOrigin='page';
   function openCategories(restore,origin){closeSheets();
     if(origin)catOrigin=origin;
     else if(restore!==true)catOrigin='page';
@@ -4865,16 +4844,6 @@ window.addEventListener('scroll',()=>{
       document.body.classList.add('m-lock');}
     else closeScreens();
   }
-  // Back returns to whichever screen sent you.
-  let bigOrigin='list',subOrigin='list';
-  function openBigCategories(origin,restore){
-    bigOrigin=origin||'list';
-    closeSheets();
-    $$('.m-screen.open').forEach(s=>s.classList.remove('open'));
-    bigScreen.classList.add('open');
-    bigScreen.scrollTop=restore===true?bigScroll:0;
-    document.body.classList.add('m-lock');
-  }
   function goCategory(name){
     closeScreens();
     // Reuse a real category link so the category page filters itself.
@@ -4882,26 +4851,24 @@ window.addEventListener('scroll',()=>{
       .find(a=>a.dataset.category===name&&!a.closest('.m-screen'));
     if(link)link.click();else location.hash='#/category';
   }
-  // Tapping a category shows its own subcategories in the big coloured
-  // rows, not the categories again. The name stays in title case here —
-  // the row's CSS uppercases it — because that is the wording the Arabic
-  // pass knows how to translate. "All Products" closes the list with the
+  // Tapping a category shows its own subcategories in the same simple
+  // list, not the categories again. The name stays in title case here
+  // because that is the wording the Arabic pass knows how to translate.
+  // "All Products" closes the list with the
   // category's own picture, so the whole category is still one tap away
   // now that the category row itself opens this screen. A category with
   // no subcategories ("Others", the row without an arrow) skips straight
   // to its products.
-  function openSubcategories(i,origin){
+  function openSubcategories(i){
     const cat=CATS[i],subs=SUB_CATS[i]||[];
     if(!subs.length){goCategory(cat[0]);return;}
-    subOrigin=origin||'list';
-    if(subOrigin==='big')bigScroll=bigScreen.scrollTop;
-    else catScroll=catScreen.scrollTop;
+    catScroll=catScreen.scrollTop;
     $('[data-m-sub-title]',subScreen).textContent=cat[0];
     $('[data-m-sub-list]',subScreen).innerHTML=
-      subs.map(s=>bigRow('a','href="#/subcategory" data-subcategory="'+esc(s[0])+'" data-m-sub-go',
-          s[0],s[1],s[2],'assets/img/sub/'+s[3]+'.svg',true)).join('')
-      +bigRow('a','href="#/category" data-category="'+esc(cat[0])+'" data-m-sub-go',
-          'All Products',cat[1],cat[3],cat[4],true);
+      subs.map(s=>subRow('href="#/subcategory" data-subcategory="'+esc(s[0])+'" data-m-sub-go',
+          s[0],s[1],'assets/img/sub/'+s[3]+'.svg')).join('')
+      +subRow('href="#/category" data-category="'+esc(cat[0])+'" data-m-sub-go',
+          'All Products',cat[1],cat[4]);
     // The shop logic hears the same click and applies the filter; this
     // only takes the screen out of the way, including when the shopper is
     // already on the subcategory page and the hash won't change.
@@ -4911,20 +4878,9 @@ window.addEventListener('scroll',()=>{
     subScreen.classList.add('open');subScreen.scrollTop=0;
     document.body.classList.add('m-lock');
   }
-  function backFromBig(){
-    if(bigOrigin==='menu'){bigScreen.classList.remove('open');
-      document.querySelector('.m-menu')?.classList.add('open');}
-    else openCategories(true);
-  }
-  function backFromSubs(){
-    if(subOrigin==='big')openBigCategories(bigOrigin,true);
-    else openCategories(true);
-  }
+  function backFromSubs(){openCategories(true);}
   $$('[data-m-cat]',catScreen).forEach(b=>
-    b.addEventListener('click',()=>openSubcategories(+b.dataset.mCat,'list')));
-  $$('[data-m-big]',bigScreen).forEach(b=>
-    b.addEventListener('click',()=>openSubcategories(+b.dataset.mBig,'big')));
-  $('[data-m-back]',bigScreen).addEventListener('click',backFromBig);
+    b.addEventListener('click',()=>openSubcategories(+b.dataset.mCat)));
   $('[data-m-sub-back]',subScreen).addEventListener('click',backFromSubs);
 
   /* ---------- shop head, strip and sort ---------- */
@@ -5508,7 +5464,6 @@ window.addEventListener('scroll',()=>{
     // A drilled-in screen steps back one level, the way its own Back
     // button does, instead of dropping the shopper out to the page.
     if(subScreen.classList.contains('open'))return backFromSubs;
-    if(bigScreen.classList.contains('open'))return backFromBig;
     if(catScreen.classList.contains('open'))return backFromCategories;
     if($('.m-screen.open'))return closeScreens;
     return null;
