@@ -3374,20 +3374,35 @@ html[data-theme="dark"] .cmp-clear:hover{background:#2d3b53;color:#fff}
 /* Desktop product card: the shortcut icons fill the full height of the
    card picture, spread from its top edge to its bottom edge, and their
    size grows with the card (cqw = card width, and the picture is as
-   tall as the card is wide). The Add to Cart / Notify bar no longer
-   floats over the picture or the text under it: on hover (or keyboard
-   focus) it opens in flow underneath the whole card, so the card
-   itself grows taller to make room for it. display:contents on the
-   media wrapper lets the picture, body and bar stack in that order
-   without moving any of them in the markup. Tablet/phone layouts keep
-   their existing in-flow row of icons and bar. */
+   tall as the card is wide). On hover (or keyboard focus) the Add to
+   Cart / Notify bar opens in flow directly under the picture, above
+   the card body, so the hovered card itself grows taller by the bar's
+   58px. A matching -58px bottom margin, animated in step with the
+   bar, keeps the card's outer size in the grid unchanged: the row
+   does not grow, the neighbouring cards keep their height, and the
+   taller hovered card simply paints over the card below it.
+   display:contents on the media wrapper lets the picture, bar and
+   body stack in that order without moving any of them in the markup.
+   Tablet/phone layouts keep their existing in-flow row of icons
+   and bar. */
 @media(min-width:992px) and (hover:hover) and (pointer:fine){
- .product-card{display:flex;flex-direction:column}
+ .product-card{display:flex;flex-direction:column;position:relative;
+  transition:margin-bottom .38s cubic-bezier(.22,.61,.36,1),
+   box-shadow .38s ease}
+ .product-card:hover,.product-card.is-hover,.product-card.touch-hover,
+ .product-card:has(:focus-visible){z-index:20;align-self:start;
+  height:auto;min-height:100%;margin-bottom:-58px;
+  box-shadow:0 18px 38px rgba(15,23,42,.18)}
+ html[data-theme="dark"] .product-card:hover,
+ html[data-theme="dark"] .product-card.is-hover,
+ html[data-theme="dark"] .product-card.touch-hover,
+ html[data-theme="dark"] .product-card:has(:focus-visible){
+  box-shadow:0 18px 38px rgba(0,0,0,.5)}
  .product-media{display:contents}
  .product-media .product-image-link{order:1;flex:0 0 auto;width:100%;
   height:auto;aspect-ratio:1;overflow:hidden;background:#f5f5f5}
  html[data-theme="dark"] .product-media .product-image-link{background:#182136}
- .product-body{order:2}
+ .product-body{order:3}
  .product-media .actions{top:12px;left:auto;right:auto;inset-inline-end:12px;
   height:calc(100cqw - 24px);display:flex;flex-direction:column;
   align-items:center;justify-content:space-between;gap:0}
@@ -3395,7 +3410,7 @@ html[data-theme="dark"] .cmp-clear:hover{background:#2d3b53;color:#fff}
   width:clamp(30px,14cqw,44px);height:clamp(30px,14cqw,44px)}
  .product-media .actions svg{width:clamp(15px,7cqw,22px);
   height:clamp(15px,7cqw,22px)}
- .product-media .add-to-cart-bar{order:3;position:static;flex:0 0 auto;
+ .product-media .add-to-cart-bar{order:2;position:static;flex:0 0 auto;
   height:0;margin:0 12px;padding:0;overflow:hidden;visibility:hidden;
   opacity:0;transform:translateY(8px);pointer-events:none;
   transition:height .38s cubic-bezier(.22,.61,.36,1),
@@ -3405,7 +3420,7 @@ html[data-theme="dark"] .cmp-clear:hover{background:#2d3b53;color:#fff}
  .product-card:hover .add-to-cart-bar,.product-card.is-hover .add-to-cart-bar,
  .product-card.touch-hover .add-to-cart-bar,
  .product-card:has(:focus-visible) .add-to-cart-bar{height:46px;
-  margin:2px 12px 12px;visibility:visible;opacity:1;transform:none;
+  margin:10px 12px 2px;visibility:visible;opacity:1;transform:none;
   pointer-events:auto;transition:height .38s cubic-bezier(.22,.61,.36,1),
    margin .38s cubic-bezier(.22,.61,.36,1),opacity .3s ease .05s,
    transform .38s cubic-bezier(.22,.61,.36,1),background .2s ease,
@@ -3428,8 +3443,8 @@ html[data-theme="dark"] .cmp-clear:hover{background:#2d3b53;color:#fff}
  .list-view .product-card:has(:focus-visible) .actions{bottom:72px}
 }
 @media(min-width:992px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){
- .product-media .add-to-cart-bar,.list-view .product-media .actions{
-  transition-duration:.15s}
+ .product-card,.product-media .add-to-cart-bar,
+ .list-view .product-media .actions{transition-duration:.15s}
 }
 </style>
 </head>
