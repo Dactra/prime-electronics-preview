@@ -3163,6 +3163,135 @@ html[data-theme="dark"] .pd-rf-badge{background:#0c2b1a;border-color:#1e5c38;col
 /* The sticky nav (and its Popular mega menu) must paint above the product
    breadcrumb, whose own z-index is 60 for its prev/next peek card. */
 .main-nav{z-index:120}
+/* ---- Desktop card shortcuts: named icons, Similar, wishlist toast ---- */
+.card-tip{position:fixed;z-index:490;pointer-events:none;background:#111827;color:#fff;
+  font-size:12.5px;font-weight:600;line-height:1.25;padding:.42rem .65rem;border-radius:8px;
+  box-shadow:0 10px 26px rgba(15,23,42,.28);white-space:nowrap;opacity:0;
+  transform:translateY(3px);transition:opacity .15s ease,transform .15s ease}
+.card-tip.show{opacity:1;transform:none}
+html[data-theme="dark"] .card-tip{background:#e9eff8;color:#111827}
+.wish-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));z-index:485;
+  display:flex;align-items:center;gap:.75rem;max-width:calc(100vw - 24px);
+  background:#111827;color:#fff;border-radius:14px;padding:.7rem .9rem;
+  box-shadow:0 18px 44px rgba(15,23,42,.34);opacity:0;pointer-events:none;
+  transform:translate(-50%,-14px);transition:opacity .25s ease,transform .25s ease}
+.wish-toast.show{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.wish-toast .wish-check{display:grid;place-items:center;width:30px;height:30px;flex:0 0 auto;
+  border-radius:50%;background:#16a34a;color:#fff}
+.wish-toast .wish-check svg{width:16px;height:16px}
+.wish-toast.removed .wish-check{background:#4b5563}
+.wish-toast b{display:block;font-size:14px;line-height:1.3}
+.wish-toast .wish-title{display:block;font-size:12.5px;color:#d1d5db;line-height:1.35;
+  max-width:340px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wish-toast a{flex:0 0 auto;color:#93c5fd;font-weight:700;font-size:13px;
+  text-decoration:underline;text-underline-offset:3px;padding:.4rem .2rem}
+.dsim-modal{position:fixed;inset:0;z-index:420;display:none;place-items:center;padding:16px;
+  background:rgba(17,24,39,.55)}
+.dsim-modal.open{display:grid}
+.dsim-card{position:relative;width:min(980px,100%);max-height:calc(100dvh - 32px);
+  overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:18px;
+  box-shadow:0 24px 60px rgba(15,23,42,.3)}
+.dsim-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;gap:1rem;
+  padding:1.2rem 1.4rem .9rem;background:#fff;border-bottom:1px solid #eef0f3}
+.dsim-head h2{font-size:22px;margin:0;line-height:1.25}
+.dsim-head p{display:flex;align-items:center;gap:.5rem;margin:.25rem 0 0;color:#6b7280;
+  font-size:13px;font-weight:600}
+.dsim-head p i{width:3px;height:3px;border-radius:50%;background:#cbd5e1;flex:0 0 auto}
+.dsim-close{margin-inline-start:auto;flex:0 0 auto;width:38px;height:38px;border:0;
+  border-radius:50%;background:#f3f4f6;color:#111827;font-size:1.3rem;cursor:pointer}
+.dsim-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+  padding:1.1rem 1.4rem 1.4rem}
+.dsim-item{display:flex;flex-direction:column;min-width:0;border:1px solid #e5e7eb;
+  border-radius:14px;padding:10px;background:#fff}
+.dsim-img{display:block;width:100%;border:0;padding:0;background:#f6f6f6;border-radius:10px;
+  overflow:hidden;cursor:pointer}
+.dsim-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.dsim-meta{display:flex;align-items:center;gap:6px;margin-top:.65rem;font-size:12px;min-width:0}
+.dsim-meta b{color:#1d4ed8;font-weight:700;white-space:nowrap}
+.dsim-meta i{width:3px;height:3px;border-radius:50%;background:#cbd5e1;flex:0 0 auto}
+.dsim-meta span{color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsim-title{align-self:flex-start;border:0;background:none;padding:0;margin:.3rem 0 .35rem;
+  font:inherit;font-family:var(--font-head),Arial,sans-serif;font-size:14.5px;font-weight:600;
+  line-height:1.35;text-align:start;color:#111827;cursor:pointer;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.dsim-title:hover{color:#1d4ed8;text-decoration:underline;text-underline-offset:3px}
+.dsim-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:12.5px;font-weight:600}
+.dsim-rating{color:#111827}.dsim-rating .star{color:#f59e0b}
+.dsim-stock{color:#16a34a}.dsim-stock.low{color:#b45309}.dsim-stock.out{color:#dc2626}
+.dsim-price{display:flex;align-items:baseline;gap:.45rem;flex-wrap:wrap;margin-top:.45rem}
+.dsim-price strong{color:#1d4ed8;font-size:16px}
+.dsim-price del{color:#9ca3af;font-size:13px}
+.dsim-buy{margin-top:auto;padding-top:.7rem}
+.dsim-buy button{width:100%;min-height:42px;border:0;border-radius:999px;background:#1d4ed8;
+  color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:.55rem .5rem}
+.dsim-buy button:hover{background:#1e40af}
+.dsim-buy button.notify{background:#15803d}
+.dsim-buy button.notify:hover{background:#166534}
+.dsim-empty{padding:2rem 1.4rem;color:#6b7280;text-align:center}
+.dsim-all{display:flex;align-items:center;justify-content:center;gap:.5rem;width:calc(100% - 2.8rem);
+  margin:0 1.4rem 1.4rem;min-height:46px;border:1px solid #dbeafe;border-radius:999px;
+  background:#eff6ff;color:#1d4ed8;font:inherit;font-weight:700;cursor:pointer}
+.dsim-all:hover{background:#dbeafe}
+html[data-theme="dark"] .dsim-card,html[data-theme="dark"] .dsim-head{background:#182035}
+html[data-theme="dark"] .dsim-head{border-bottom-color:#2d3b53}
+html[data-theme="dark"] .dsim-close{background:#22304d;color:#e9eff8}
+html[data-theme="dark"] .dsim-item{background:#182035;border-color:#2d3b53}
+html[data-theme="dark"] .dsim-title,html[data-theme="dark"] .dsim-rating{color:#e9eff8}
+html[data-theme="dark"] .dsim-price strong{color:#6f90ec}
+html[data-theme="dark"] .dsim-all{background:#132640;border-color:#214b83;color:#93c5fd}
+@media(max-width:991.98px){.dsim-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:767.98px){
+ .dsim-modal{padding:8px;place-items:end center}
+ .dsim-card{max-height:calc(100dvh - 16px);border-radius:18px}
+ .dsim-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:.9rem}
+ .dsim-head{padding:1rem .9rem .8rem}
+ .dsim-all{width:calc(100% - 1.8rem);margin:0 .9rem .9rem}
+}
+/* Quick View fits the screen: the card never grows past the viewport,
+   the details column scrolls inside it, and the buy buttons stay
+   pinned to its bottom instead of being cut off below the fold. */
+@media(min-width:768px){
+ #quickView{padding:16px}
+ #quickView .modal-card{width:min(920px,100%);max-height:calc(100dvh - 32px);
+  overflow:hidden;padding:1.5rem;gap:1.8rem;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #quickView .modal-card .close{z-index:6}
+ #quickView .qv-media-col{min-height:0;min-width:0}
+ #quickView .qv-media .qv-image{max-height:calc(100dvh - 210px)}
+ #quickView .qv-details{min-height:0;min-width:0;overflow-y:auto;
+  overscroll-behavior:contain;padding-inline-end:.35rem;scrollbar-width:thin}
+ #quickView .qv-actions{position:sticky;bottom:0;z-index:2;background:#fff;
+  padding-block:.75rem .25rem;margin-top:.8rem;border-top:1px solid #eef0f3}
+ html[data-theme="dark"] #quickView .qv-actions{background:#182035;border-top-color:#2d3b53}
+}
+@media(min-width:768px) and (max-height:780px){
+ #quickView .modal-card{padding:1.15rem 1.35rem;gap:1.4rem}
+ #quickView .qv-details h2{font-size:24px}
+ #quickView .qv-variant{padding:.7rem .85rem;margin:.7rem 0}
+ #quickView .qv-stock{margin-top:.6rem}
+ #quickView .qv-media .qv-image{max-height:calc(100dvh - 180px)}
+}
+/* Compare tray: a compact corner pill on desktop, with page space
+   reserved while it is up so the footer and last row stay reachable,
+   and hidden while a dialog or drawer owns the screen. */
+body.cmp-tray-open{padding-bottom:calc(96px + var(--safe-bottom))}
+body.modal-open .cmp-tray,body.drawer-open .cmp-tray,body.m-lock .cmp-tray{
+  visibility:hidden;pointer-events:none}
+@media(min-width:768px){
+ .cmp-tray{left:auto;inset-inline-end:18px;transform:translateY(160%);
+  padding:.45rem .5rem .45rem .7rem;gap:.55rem}
+ .cmp-tray.show{transform:translateY(0)}
+ .cmp-thumb,.cmp-thumb img{width:36px;height:36px}
+ .cmp-open{min-height:40px;padding:.5rem .95rem}
+}
+@media(max-width:1199.98px){.cmp-tray-hint{display:none}}
+@media(max-width:767.98px){
+ body.cmp-tray-open,body.m-on-shop.cmp-tray-open{
+  padding-bottom:calc(168px + var(--safe-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ .card-tip,.wish-toast{transition-duration:.15s}
+}
 </style>
 </head>
 <body>
@@ -6569,7 +6698,9 @@ window.addEventListener('scroll',()=>{
     "Top rated":"الأعلى تقييمًا","Clear":"مسح الكل",
     "Add one more to compare":"زوّد منتج كمان للمقارنة",
     "You can compare up to 3 products.":"تقدر تقارن لحد 3 منتجات بس.",
-    "Remove from compare":"شيل من المقارنة","Close compare":"اقفل المقارنة"
+    "Remove from compare":"شيل من المقارنة","Close compare":"اقفل المقارنة",
+    "Added to wishlist":"اتضاف للمفضلة","Removed from wishlist":"اتشال من المفضلة",
+    "View wishlist":"شوف المفضلة","Close similar products":"اقفل المنتجات المشابهة"
   });
   Object.assign(AR,{
     "Smart Home":"المنزل الذكي","Smart Switches":"مفاتيح ذكية","Gangs":"الخطوط",
@@ -6903,6 +7034,8 @@ window.addEventListener('scroll',()=>{
     [/^Compare \((\d+)\/(\d+)\)$/,m=>'قارن ('+m[1]+'/'+m[2]+')'],
     [/^Price drop alert: (.+)$/,m=>'تنبيه نزول السعر: '+m[1]],
     [/^Price alert set for (.+)$/,m=>'تم ضبط تنبيه السعر لـ '+m[1]],
+    [/^(\d+) products$/,m=>m[1]+' منتجات'],
+    [/^View product: (.+)$/,m=>'عرض المنتج: '+m[1]],
     [/^Enter a price below the current price \((.+)\)\.$/,
       m=>'اكتب سعر أقل من السعر الحالي ('+m[1]+').'],
     [/^We will notify you (.+) as soon as (.+) drops to (.+) or below\.$/,m=>'سنخبرك '+
@@ -10713,6 +10846,292 @@ window.addEventListener('scroll',()=>{
     }
     gov='';landmark='';
   });
+})();
+</script>
+<script>
+/* ---- Desktop card shortcuts, finished ----
+   Similar Products opens a real similar-products dialog on desktop
+   (the phone sheet only exists at phone widths, so the desktop icon
+   used to just change colour), Wishlist confirms with a toast and
+   keeps every copy of the product in step, every card icon names
+   itself on hover/focus without waiting for the native title, and
+   the compare tray reserves page space while it is up. */
+(function(){
+  const $=(s,r)=>(r||document).querySelector(s);
+  const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+  const esc=t=>String(t??'').replace(/[&<>"]/g,
+    c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const arabic=()=>document.documentElement.lang==='ar';
+
+  /* ---------- icon names on hover / focus ---------- */
+  function iconLabel(btn){
+    const on=btn.getAttribute('aria-pressed')==='true'||btn.classList.contains('active');
+    const ar=arabic();
+    if(btn.hasAttribute('data-quick-view'))return ar?'عرض سريع':'Quick View';
+    if(btn.hasAttribute('data-compare'))
+      return on?(ar?'أُضيف للمقارنة':'Added to compare'):(ar?'مقارنة':'Compare');
+    if(btn.hasAttribute('data-wishlist'))
+      return on?(ar?'في قائمة المفضلة':'In your wishlist')
+               :(ar?'أضف إلى المفضلة':'Add to wishlist');
+    if(btn.hasAttribute('data-similar'))return ar?'منتجات مشابهة':'Similar Products';
+    if(btn.hasAttribute('data-price-alert'))
+      return btn.classList.contains('is-set')
+        ?(ar?'تم ضبط تنبيه السعر':'Price alert set')
+        :(ar?'تنبيه نزول السعر':'Price drop alert');
+    return btn.getAttribute('aria-label')||'';
+  }
+  const tip=document.createElement('div');
+  tip.className='card-tip';tip.setAttribute('aria-hidden','true');
+  document.body.appendChild(tip);
+  let tipBtn=null;
+  function hideTip(){tipBtn=null;tip.classList.remove('show');}
+  function showTip(btn){
+    const label=iconLabel(btn);
+    if(!label){hideTip();return;}
+    tipBtn=btn;tip.textContent=label;tip.classList.add('show');
+    const r=btn.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    tip.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,
+      window.innerWidth-w-8))+'px';
+    tip.style.top=(r.top-h-8>=8?r.top-h-8:r.bottom+8)+'px';
+  }
+  // The native title is slow and would double up with this one.
+  $$('.product-media .actions button').forEach(b=>b.removeAttribute('title'));
+  document.addEventListener('mouseover',e=>{
+    const btn=e.target.closest?.('.product-media .actions button');
+    if(btn&&btn!==tipBtn)showTip(btn);
+    else if(!btn&&tipBtn&&!e.target.closest?.('.product-card')?.contains(tipBtn))hideTip();
+  });
+  document.addEventListener('mouseout',e=>{
+    const btn=e.target.closest?.('.product-media .actions button');
+    if(btn&&btn===tipBtn&&!btn.contains(e.relatedTarget))hideTip();
+  });
+  document.addEventListener('focusin',e=>{
+    const btn=e.target.closest?.('.product-media .actions button');
+    if(btn)showTip(btn);
+  });
+  document.addEventListener('focusout',e=>{
+    if(e.target===tipBtn)hideTip();
+  });
+  document.addEventListener('click',hideTip,true);
+  window.addEventListener('scroll',hideTip,{passive:true,capture:true});
+  window.addEventListener('resize',hideTip);
+
+  /* ---------- wishlist confirmation ---------- */
+  const toast=document.createElement('div');
+  toast.className='wish-toast';toast.setAttribute('role','status');
+  toast.innerHTML='<span class="wish-check" aria-hidden="true">'
+    +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" '
+    +'stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>'
+    +'<div><b></b><span class="wish-title"></span></div>'
+    +'<a href="#/wishlist" hidden>View wishlist</a>';
+  document.body.appendChild(toast);
+  let toastTimer=null;
+  function showWishToast(on,title){
+    toast.classList.toggle('removed',!on);
+    toast.querySelector('b').textContent=on?'Added to wishlist':'Removed from wishlist';
+    toast.querySelector('.wish-title').textContent=title||'';
+    toast.querySelector('a').hidden=!on;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>{toast.classList.remove('show');
+      toast.querySelector('a').hidden=true;},3400);
+  }
+  toast.querySelector('a').addEventListener('click',e=>{
+    toast.classList.remove('show');e.currentTarget.hidden=true;});
+  const cardKey=card=>card?._p?.stockKey
+    ||card?.querySelector('h3')?.textContent.trim()||'';
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest?.('[data-wishlist]');
+    if(!btn)return;
+    const card=btn.closest('.product-card');
+    // The card's own handler already flipped this copy; every other
+    // copy of the same product follows, so the state never disagrees.
+    const on=btn.classList.contains('active');
+    const key=cardKey(card);
+    $$('.product-card').forEach(c=>{
+      if(!key||cardKey(c)!==key)return;
+      const b=c.querySelector('[data-wishlist]');if(!b)return;
+      b.classList.toggle('active',on);
+      b.setAttribute('aria-pressed',String(on));
+      b.setAttribute('aria-label',on?'In your wishlist':'Add to wishlist');
+    });
+    showWishToast(on,card?._p?.title
+      ||card?.querySelector('h3')?.textContent.trim()||'');
+  });
+
+  /* ---------- Similar Products dialog (desktop) ---------- */
+  $$('[data-similar]').forEach(b=>{
+    b.removeAttribute('aria-pressed');
+    b.setAttribute('aria-haspopup','dialog');
+  });
+  const modal=document.createElement('div');
+  modal.className='dsim-modal';modal.setAttribute('role','dialog');
+  modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','dsimTitle');
+  modal.innerHTML='<div class="dsim-card">'
+    +'<div class="dsim-head"><div><h2 id="dsimTitle">Similar Products</h2>'
+    +'<p data-dsim-sub></p></div>'
+    +'<button type="button" class="dsim-close" data-dsim-close '
+    +'aria-label="Close similar products">×</button></div>'
+    +'<div data-dsim-body></div></div>';
+  document.body.appendChild(modal);
+  let lastTrigger=null,hits=[],sourceCat='';
+  // Same ranking the phone sheet uses: same subcategory, then same
+  // brand, in-stock first, closest price breaking ties; neighbouring
+  // categories fill the list up to seven distinct products.
+  const NEAR={
+    'Computers & Accessories':['Smartphones & Tablets','Headphones','Wearable Electronics','TV, Video & Audio','Camera','Others'],
+    'Smartphones & Tablets':['Wearable Electronics','Headphones','Computers & Accessories','Camera','TV, Video & Audio','Others'],
+    'TV, Video & Audio':['Headphones','Computers & Accessories','Smartphones & Tablets','Camera','Wearable Electronics','Others'],
+    'Camera':['Smartphones & Tablets','Computers & Accessories','TV, Video & Audio','Wearable Electronics','Headphones','Others'],
+    'Headphones':['Smartphones & Tablets','TV, Video & Audio','Wearable Electronics','Computers & Accessories','Camera','Others'],
+    'Wearable Electronics':['Smartphones & Tablets','Headphones','Computers & Accessories','Camera','TV, Video & Audio','Others'],
+    'Others':['Smartphones & Tablets','Computers & Accessories','Headphones','Wearable Electronics','TV, Video & Audio','Camera'],
+    'Smart Home':['Wearable Electronics','Others','Headphones','TV, Video & Audio','Smartphones & Tablets','Computers & Accessories','Camera']
+  };
+  function similarFor(source){
+    const sp=source._p||{};
+    const cat=sp.category||$('.meta span',source)?.textContent.trim()||'';
+    const score=p=>(sp.sub&&p.sub===sp.sub?4:0)
+      +(sp.brand&&p.brand===sp.brand?2:0)+(p.inStock?1:0);
+    const byPrice=(a,b)=>Math.abs(a._p.price-(sp.price||0))
+      -Math.abs(b._p.price-(sp.price||0));
+    const pool=$$('[data-page="shop"] .product-card')
+      .filter(c=>c!==source&&c._p
+        &&!(c._p.title===sp.title&&c._p.price===sp.price));
+    // Same subcategory first wherever it sits: the switch cards carry
+    // their brand in the category slot, so category alone would miss
+    // the other switches entirely.
+    const sameSub=sp.sub?pool.filter(c=>c._p.sub===sp.sub)
+      .sort((a,b)=>score(b._p)-score(a._p)||byPrice(a,b)):[];
+    const same=pool.filter(c=>c._p.category===cat&&!sameSub.includes(c))
+      .sort((a,b)=>score(b._p)-score(a._p)||byPrice(a,b));
+    const near=NEAR[cat]||[];
+    const nearRank=p=>{const i=near.indexOf(p.category);return i<0?near.length:i;};
+    const others=pool.filter(c=>c._p.category!==cat&&!sameSub.includes(c))
+      .sort((a,b)=>nearRank(a._p)-nearRank(b._p)
+        ||((sp.brand&&b._p.brand===sp.brand)-(sp.brand&&a._p.brand===sp.brand))
+        ||(b._p.inStock-a._p.inStock)||byPrice(a,b)
+        ||(b._p.rating||0)-(a._p.rating||0));
+    const ranked=[...sameSub,...same,...others],out=[],shown=new Set();
+    for(const c of ranked){
+      if(out.length>=7)break;
+      if(shown.has(c._p.title))continue;
+      shown.add(c._p.title);out.push(c);
+    }
+    for(const c of ranked){
+      if(out.length>=7)break;
+      if(!out.includes(c))out.push(c);
+    }
+    return {cat,label:sp.sub||cat,list:out};
+  }
+  function itemHTML(c,i){
+    const p=c._p;
+    const out=c.classList.contains('is-out-of-stock')
+      ||c.classList.contains('is-color-out-selected');
+    const price=$('.price strong',c)?.textContent.trim()||'';
+    const old=$('.price del',c)?.textContent.trim()||'';
+    const stock=out?'<span class="dsim-stock out">Out of stock</span>'
+      :p.lowStock?'<span class="dsim-stock low">Only '+p.stock+' left</span>'
+      :'<span class="dsim-stock">In stock</span>';
+    return '<article class="dsim-item">'
+      +'<button type="button" class="dsim-img" data-dsim-open="'+i+'" '
+      +'aria-label="View product: '+esc(p.title)+'">'
+      +'<img src="'+esc($('.img-primary',c)?.getAttribute('src')||'')+'" alt=""></button>'
+      +((p.brand||p.sub)?'<div class="dsim-meta">'
+        +(p.brand?'<b>'+esc(p.brand)+'</b>':'')
+        +(p.brand&&p.sub?'<i></i>':'')
+        +(p.sub?'<span>'+esc(p.sub)+'</span>':'')+'</div>':'')
+      +'<button type="button" class="dsim-title" data-dsim-open="'+i+'">'
+      +esc(p.title)+'</button>'
+      +'<div class="dsim-row">'
+      +(p.rating?'<span class="dsim-rating"><span class="star">★</span> '
+        +p.rating.toFixed(1)+'</span>':'')
+      +stock+'</div>'
+      +(price?'<div class="dsim-price"><strong>'+esc(price)+'</strong>'
+        +(old?'<del>'+esc(old)+'</del>':'')+'</div>':'')
+      +'<div class="dsim-buy"><button type="button"'
+      +(out?' class="notify"':'')+' data-dsim-buy="'+i+'">'
+      +(out?'Notify me when available':'Add to cart')+'</button></div>'
+      +'</article>';
+  }
+  function openSimilar(source,trigger){
+    const found=similarFor(source);
+    hits=found.list;sourceCat=found.cat;
+    lastTrigger=trigger||document.activeElement;
+    $('[data-dsim-sub]',modal).innerHTML=
+      (found.label?'<span>'+esc(found.label)+'</span>':'')
+      +(found.label&&hits.length?'<i></i>':'')
+      +(hits.length?'<span>'+(hits.length===1?'1 product'
+        :hits.length+' products')+'</span>':'');
+    $('[data-dsim-body]',modal).innerHTML=hits.length
+      ?'<div class="dsim-grid">'+hits.map(itemHTML).join('')+'</div>'
+        +(NEAR[sourceCat]?'<button type="button" class="dsim-all" data-dsim-all>'
+          +'<span>View all in this category</span></button>':'')
+      :'<p class="dsim-empty">No other products in this category yet.</p>';
+    modal.classList.add('open');
+    document.body.classList.add('modal-open');
+    $('.dsim-card',modal).scrollTop=0;
+    $('[data-dsim-close]',modal)?.focus({preventScroll:true});
+  }
+  function closeSimilar(){
+    if(!modal.classList.contains('open'))return;
+    modal.classList.remove('open');
+    if(!document.querySelector('#quickView.open,#notifyView.open,.cmp-modal.open'))
+      document.body.classList.remove('modal-open');
+    if(lastTrigger&&document.contains(lastTrigger))
+      lastTrigger.focus({preventScroll:true});
+  }
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest?.('[data-similar]');
+    if(!btn)return;
+    // It opens a dialog now; it is not a toggle, so undo the colour
+    // flip the card's generic toggle handler just applied.
+    btn.classList.remove('active');
+    btn.removeAttribute('aria-pressed');
+    // Phones keep their own similar sheet (opened from the card menu);
+    // this dialog is the desktop/tablet one, never both at once.
+    if(window.matchMedia('(max-width:767.98px)').matches)return;
+    const card=btn.closest('.product-card');
+    if(card)openSimilar(card,btn);
+  });
+  modal.addEventListener('click',e=>{
+    if(e.target===modal||e.target.closest('[data-dsim-close]')){
+      closeSimilar();return;
+    }
+    const open=e.target.closest('[data-dsim-open]');
+    if(open){
+      const c=hits[+open.dataset.dsimOpen];closeSimilar();
+      if(c)$('h3 a',c)?.click()||(location.hash='#/product');
+      return;
+    }
+    const buy=e.target.closest('[data-dsim-buy]');
+    if(buy){
+      const c=hits[+buy.dataset.dsimBuy];closeSimilar();
+      if(c)$((c.classList.contains('is-out-of-stock')
+        ||c.classList.contains('is-color-out-selected'))
+        ?'[data-notify]':'[data-add-cart]',c)?.click();
+      return;
+    }
+    if(e.target.closest('[data-dsim-all]')){
+      closeSimilar();
+      const link=$$('a[href="#/category"]')
+        .find(a=>a.dataset.category===sourceCat);
+      if(link)link.click();else location.hash='#/category';
+    }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&modal.classList.contains('open'))closeSimilar();
+  });
+
+  /* ---------- compare tray reserves its space ---------- */
+  const tray=$('.cmp-tray');
+  if(tray){
+    const sync=()=>document.body.classList.toggle('cmp-tray-open',
+      tray.classList.contains('show')&&!tray.hidden);
+    new MutationObserver(sync).observe(tray,
+      {attributes:true,attributeFilter:['class','hidden']});
+    sync();
+  }
 })();
 </script>
 </body>
