@@ -3021,6 +3021,68 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
 .bp-row a{font-weight:700;font-size:.85rem}
 @media(max-width:900px){.bp-layout{grid-template-columns:1fr}.bp-variant-cols{grid-template-columns:1fr}.brand-strip{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:767.98px){.brands-hero,.bp-hero{padding:1.5rem 1.15rem}.bp-hero-logo{width:100%}}
+
+/* ===== Gang & colour choices shaped like the switch itself =====
+   The tile takes the plate's own shape -- square for the 86x86 panel,
+   tall for the US plate -- and the picture is cropped to the plate's
+   edges, so the switch fills the whole choice with no background
+   margin or padding around it. The number/name pill and the sold-out
+   diagonal / low-stock dot stay on top. Connectivity logos keep
+   their wide tile. */
+/* Crop to the plate: EU panel sits at x 185-615, y 155-585 of its
+   800px picture; the AVATTO plate at x 210-590, y 83-717. */
+[data-page="product-switch"] .pd-pills .sw-img-pill img,
+[data-page="product-switch"] .pd-swatch img,
+.qv-sw-controls .sw-img-pill:not(:has(>img[src*="avatto"])) img,
+.sw-sheet-controls .sw-img-pill:not(:has(>img[src*="avatto"])) img,
+.qv-swatches .sw-color-tile:has(>img[src*="switch-"]) img,
+.m-prod-colors .sw-color-tile:has(>img[src*="switch-"]) img{
+  object-position:50% 50%;transform:scale(1.92);
+  transform-origin:50% 42.2%;border-radius:0}
+[data-page="product-switch-us"] .pd-pills .sw-img-pill img,
+[data-page="product-switch-us"] .pd-swatch img,
+.qv-sw-controls .sw-img-pill:has(>img[src*="avatto"]) img,
+.sw-sheet-controls .sw-img-pill:has(>img[src*="avatto"]) img,
+.qv-swatches .sw-color-tile:has(>img[src*="avatto"]) img,
+.m-prod-colors .sw-color-tile:has(>img[src*="avatto"]) img{
+  object-position:50% 50%;transform:scale(1.3);
+  transform-origin:50% 50%;border-radius:0}
+/* Product pages */
+[data-page="product-switch"] .pd-pills .sw-img-pill,
+[data-page="product-switch"] .pd-swatch{
+  width:80px;height:auto;aspect-ratio:1;padding:0}
+[data-page="product-switch-us"] .pd-pills .sw-img-pill,
+[data-page="product-switch-us"] .pd-swatch{
+  width:54px;height:auto;aspect-ratio:3/5;padding:0}
+[data-page="product-switch-us"] .pd-pills .sw-img-pill span,
+[data-page="product-switch-us"] .pd-swatch span{
+  white-space:nowrap;font-size:11px;padding:1px 6px;bottom:4px}
+/* Quick View + mobile sheet: gang row packs the plate-shaped tiles
+   together instead of stretching them across four wide columns. */
+.qv-sw-controls .sw-row:has(>.sw-img-pill),
+.sw-sheet-controls .sw-row:has(>.sw-img-pill){
+  grid-template-columns:repeat(4,auto);justify-content:start}
+.qv-sw-controls .sw-img-pill,.sw-sheet-controls .sw-img-pill{
+  width:56px;height:auto;aspect-ratio:1;padding:0}
+.qv-sw-controls .sw-img-pill:has(>img[src*="avatto"]),
+.sw-sheet-controls .sw-img-pill:has(>img[src*="avatto"]){
+  width:42px;aspect-ratio:3/5}
+.qv-swatches .sw-color-tile:has(>img[src*="switch-"]){
+  flex:0 0 auto;width:56px;height:auto;aspect-ratio:1}
+.qv-swatches .sw-color-tile:has(>img[src*="avatto"]){
+  flex:0 0 auto;width:42px;height:auto;aspect-ratio:3/5}
+.m-prod-colors .sw-color-tile:has(>img[src*="switch-"]){
+  width:52px;height:auto;aspect-ratio:1}
+.m-prod-colors .sw-color-tile:has(>img[src*="avatto"]){
+  width:40px;height:auto;aspect-ratio:3/5}
+@media(max-width:767.98px){
+  [data-page="product-switch"] .pd-pills .sw-img-pill,
+  [data-page="product-switch"] .pd-swatch{
+    flex:none;width:min(72px,calc((100% - 1.65rem)/4));height:auto}
+  [data-page="product-switch-us"] .pd-pills .sw-img-pill,
+  [data-page="product-switch-us"] .pd-swatch{
+    flex:none;width:48px;height:auto}
+}
 </style>
 </head>
 <body>
