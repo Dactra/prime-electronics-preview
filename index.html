@@ -3271,13 +3271,14 @@ html[data-theme="dark"] .dsim-all{background:#132640;border-color:#214b83;color:
  #quickView .qv-stock{margin-top:.6rem}
  #quickView .qv-media .qv-image{max-height:calc(100dvh - 180px)}
 }
-/* Compare bar: a full-width strip pinned to the bottom of the page,
-   like the reference — each picked product with its picture, name and
-   price and a remove button, then Compare with the count and Remove
-   All. Page space is reserved while it is up so the footer and last
-   row stay reachable, the sticky buy bar and the shop bar move above
-   it, and it hides while a dialog or drawer owns the screen. */
-body.cmp-tray-open{padding-bottom:calc(82px + var(--safe-bottom))}
+/* Compare bar: a full-width strip pinned to the bottom of the screen,
+   like the reference — each picked product (up to four) with its
+   picture, name and price and a remove button, then Compare with the
+   count and Remove All. It never slides over the footer: dockTray in
+   the compare script lifts it so its bottom edge stops at the top of
+   the footer and rides up with it. The sticky buy bar and the shop
+   bar move above it, and it hides while a dialog or drawer owns the
+   screen. */
 body.modal-open .cmp-tray,body.drawer-open .cmp-tray,body.m-lock .cmp-tray{
   visibility:hidden;pointer-events:none;transition:none}
 body.cmp-tray-open .sticky-product{bottom:calc(78px + var(--safe-bottom))}
@@ -3356,8 +3357,10 @@ html[data-theme="dark"] .cmp-clear:hover{background:#2d3b53;color:#fff}
   width:22px;height:22px;font-size:14px}
  .cmp-tray-actions{margin-inline-start:0;padding-inline-start:0}
  .cmp-open{flex:1 1 auto;justify-content:center}
- body.cmp-tray-open{padding-bottom:calc(207px + var(--safe-bottom))}
- body.m-on-shop.cmp-tray-open{padding-bottom:calc(263px + var(--safe-bottom))}
+ /* The tray docks above the footer, so only the bottom nav (and the
+    shop bar on the shop page) still need room reserved under it. */
+ body.cmp-tray-open{padding-bottom:calc(83px + var(--safe-bottom))}
+ body.m-on-shop.cmp-tray-open{padding-bottom:calc(139px + var(--safe-bottom))}
  body.cmp-tray-open .sticky-product{bottom:calc(199px + var(--safe-bottom))}
  body.cmp-tray-open .m-shopbar{bottom:calc(191px + var(--safe-bottom))}
  body.cmp-tray-open .m-to-top{bottom:calc(205px + var(--safe-bottom))}
@@ -3365,6 +3368,66 @@ html[data-theme="dark"] .cmp-clear:hover{background:#2d3b53;color:#fff}
 }
 @media(prefers-reduced-motion:reduce){
  .card-tip,.wish-toast,.cmp-tray{transition-duration:.15s}
+}
+/* Desktop product card: the shortcut icons fill the full height of the
+   card picture, spread from its top edge to its bottom edge, and their
+   size grows with the card (cqw = card width, and the picture is as
+   tall as the card is wide). The Add to Cart / Notify bar no longer
+   floats over the picture or the text under it: on hover (or keyboard
+   focus) it opens in flow underneath the whole card, so the card
+   itself grows taller to make room for it. display:contents on the
+   media wrapper lets the picture, body and bar stack in that order
+   without moving any of them in the markup. Tablet/phone layouts keep
+   their existing in-flow row of icons and bar. */
+@media(min-width:992px) and (hover:hover) and (pointer:fine){
+ .product-card{display:flex;flex-direction:column}
+ .product-media{display:contents}
+ .product-media .product-image-link{order:1;flex:0 0 auto;width:100%;
+  height:auto;aspect-ratio:1;overflow:hidden;background:#f5f5f5}
+ html[data-theme="dark"] .product-media .product-image-link{background:#182136}
+ .product-body{order:2}
+ .product-media .actions{top:12px;left:auto;right:auto;inset-inline-end:12px;
+  height:calc(100cqw - 24px);display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;gap:0}
+ .product-media .actions button{flex:0 0 auto;
+  width:clamp(30px,14cqw,44px);height:clamp(30px,14cqw,44px)}
+ .product-media .actions svg{width:clamp(15px,7cqw,22px);
+  height:clamp(15px,7cqw,22px)}
+ .product-media .add-to-cart-bar{order:3;position:static;flex:0 0 auto;
+  height:0;margin:0 12px;padding:0;overflow:hidden;visibility:hidden;
+  opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:height .38s cubic-bezier(.22,.61,.36,1),
+   margin .38s cubic-bezier(.22,.61,.36,1),opacity .3s ease,
+   transform .38s cubic-bezier(.22,.61,.36,1),background .2s ease,
+   visibility 0s linear .38s}
+ .product-card:hover .add-to-cart-bar,.product-card.is-hover .add-to-cart-bar,
+ .product-card.touch-hover .add-to-cart-bar,
+ .product-card:has(:focus-visible) .add-to-cart-bar{height:46px;
+  margin:2px 12px 12px;visibility:visible;opacity:1;transform:none;
+  pointer-events:auto;transition:height .38s cubic-bezier(.22,.61,.36,1),
+   margin .38s cubic-bezier(.22,.61,.36,1),opacity .3s ease .05s,
+   transform .38s cubic-bezier(.22,.61,.36,1),background .2s ease,
+   visibility 0s}
+ /* List view: picture and text side by side, the bar opens in its own
+    row under both, and the icons fill the picture column's height. */
+ .list-view .product-card{display:grid;grid-template-columns:260px 1fr;
+  grid-template-areas:"media body" "bar bar"}
+ .list-view .product-media .product-image-link{grid-area:media;
+  aspect-ratio:auto;height:100%;min-height:252px}
+ .list-view .product-body{grid-area:body}
+ .list-view .product-media .add-to-cart-bar{grid-area:bar}
+ .list-view .product-media .actions{inset-inline-end:auto;
+  inset-inline-start:204px;height:auto;bottom:12px;
+  transition:opacity .45s ease,transform .45s cubic-bezier(.22,.61,.36,1),
+   bottom .38s cubic-bezier(.22,.61,.36,1)}
+ .list-view .product-card:hover .actions,
+ .list-view .product-card.is-hover .actions,
+ .list-view .product-card.touch-hover .actions,
+ .list-view .product-card:has(:focus-visible) .actions{bottom:72px}
+}
+@media(min-width:992px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){
+ .product-media .add-to-cart-bar,.list-view .product-media .actions{
+  transition-duration:.15s}
 }
 </style>
 </head>
@@ -6771,7 +6834,7 @@ window.addEventListener('scroll',()=>{
     "Side by side: price, rating and specs.":"جنب بعض: السعر والتقييم والمواصفات.",
     "Top rated":"الأعلى تقييمًا","Clear":"مسح الكل","Remove All":"شيل الكل",
     "Add one more to compare":"زوّد منتج كمان للمقارنة",
-    "You can compare up to 3 products.":"تقدر تقارن لحد 3 منتجات بس.",
+    "You can compare up to 4 products.":"تقدر تقارن لحد 4 منتجات بس.",
     "Remove from compare":"شيل من المقارنة","Close compare":"اقفل المقارنة",
     "Added to wishlist":"اتضاف للمفضلة","Removed from wishlist":"اتشال من المفضلة",
     "View wishlist":"شوف المفضلة","Close similar products":"اقفل المنتجات المشابهة"
@@ -8931,7 +8994,7 @@ window.addEventListener('scroll',()=>{
   window.PrimeNotify?.sync();
 
   /* ---------- compare ---------- */
-  const MAX=3;
+  const MAX=4;
   const picked=new Map();   // key -> item snapshot
   const tray=document.createElement('div');
   tray.className='cmp-tray';tray.hidden=true;
@@ -9028,7 +9091,28 @@ window.addEventListener('scroll',()=>{
     const open=tray.querySelector('.cmp-open');
     open.querySelector('.cmp-count').textContent=items.length;
     open.disabled=items.length<2;
+    dockTray();
   }
+  // The strip rides the bottom of the screen, but its bottom edge
+  // stops at the top of the footer: once the footer scrolls into
+  // view the strip lifts with it and never covers it or goes below.
+  const pageFooter=document.querySelector('footer');
+  let dockRaf=0;
+  function dockTray(){
+    if(tray.hidden||!pageFooter){tray.style.bottom='';return;}
+    tray.style.bottom='';
+    const base=parseFloat(getComputedStyle(tray).bottom)||0;
+    const lift=window.innerHeight-pageFooter.getBoundingClientRect().top;
+    tray.style.bottom=Math.max(base,lift)+'px';
+  }
+  function queueDock(){
+    if(dockRaf)return;
+    dockRaf=requestAnimationFrame(()=>{dockRaf=0;dockTray();});
+  }
+  window.addEventListener('scroll',queueDock,{passive:true});
+  window.addEventListener('resize',queueDock);
+  window.addEventListener('hashchange',queueDock);
+  if(window.ResizeObserver)new ResizeObserver(queueDock).observe(document.body);
   function syncAll(){syncButtons();renderTray();}
 
   document.addEventListener('click',e=>{
@@ -9040,7 +9124,7 @@ window.addEventListener('scroll',()=>{
     if(picked.has(item.key))picked.delete(item.key);
     else if(picked.size>=MAX){
       // The card's own toggle already flipped; syncButtons flips it back.
-      showToast('You can compare up to 3 products.');
+      showToast('You can compare up to '+MAX+' products.');
     }else picked.set(item.key,item);
     syncAll();
   });
