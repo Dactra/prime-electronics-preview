@@ -2405,14 +2405,15 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
 .multi-line-total{min-width:96px;text-align:end;font-weight:700;color:#1d4ed8;white-space:nowrap}
 .multi-line-total small{display:block;color:#15803d;font-size:12px;font-weight:600}
 .multi-empty{border:1px dashed #d1d5db;border-radius:14px;padding:1.4rem;text-align:center;color:#6b7280}
-.multi-foot{border-top:1px solid #e5e7eb;background:#fff;padding:.95rem 1.4rem calc(.95rem + var(--safe-bottom,0px));display:flex;align-items:center;gap:1rem;flex-wrap:wrap;box-shadow:0 -10px 28px rgba(15,23,42,.07)}
-.multi-summary{min-width:170px;margin-inline-end:auto}
+.multi-foot{border-top:1px solid #e5e7eb;background:#fff;padding:.9rem 1.4rem calc(.95rem + var(--safe-bottom,0px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;column-gap:.75rem;row-gap:.7rem;box-shadow:0 -10px 28px rgba(15,23,42,.07)}
+.multi-summary{grid-column:1/3;min-width:0}
 .multi-summary small{display:block;color:#6b7280;font-weight:600}
-.multi-summary b{font-size:20px;color:#111827}
+.multi-summary b{font-size:20px;color:#111827;white-space:nowrap}
 .multi-summary .multi-save{display:block;color:#15803d;font-size:13px;font-weight:700}
-.multi-clear{border:0;background:none;color:#b91c1c;font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:.4rem .5rem}
+.multi-clear{grid-column:3;justify-self:end;border:0;background:none;color:#b91c1c;font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:.4rem .25rem;white-space:nowrap}
+.multi-clear:hover:not(:disabled){text-decoration:underline;text-underline-offset:3px}
 .multi-clear:disabled{opacity:.4;cursor:not-allowed}
-.multi-foot .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;font-weight:600}
+.multi-foot .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;font-weight:600;padding-inline:1rem;white-space:nowrap}
 .multi-foot .btn svg{width:19px;height:19px;flex:0 0 auto}
 .multi-foot .btn:disabled,.multi-foot .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
 .multi-whatsapp{background:#15803d;color:#fff}
@@ -2431,11 +2432,12 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
 .multi-row>img{width:50px;height:50px}
 .multi-row-controls{grid-column:1/-1;justify-content:space-between;border-top:1px solid #eef2f7;padding-top:.6rem}
 .multi-line-total{min-width:0}
-.multi-foot{padding:.8rem 1rem calc(.8rem + var(--safe-bottom,0px));gap:.6rem}
-.multi-summary{flex:1 1 150px}
-.multi-clear{margin-inline-start:auto}
-.multi-foot .btn{flex:1 1 calc(50% - .3rem);padding-inline:.7rem}
-.multi-foot .multi-whatsapp{flex-basis:100%}
+.multi-foot{padding:.8rem 1rem calc(.85rem + var(--safe-bottom,0px));grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.6rem;row-gap:.6rem}
+.multi-summary{grid-column:1}
+.multi-summary b{font-size:19px}
+.multi-clear{grid-column:2}
+.multi-foot .btn{min-height:50px;padding-inline:.6rem;font-size:14.5px}
+.multi-foot .multi-whatsapp{grid-column:1/-1}
 .pd-multi-open{width:100%}
 .shop-toolbar .multi-open-btn{flex:1 1 100%}
 }
