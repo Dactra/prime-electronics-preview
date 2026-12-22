@@ -2901,6 +2901,11 @@ html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] h4,html
 html[dir="rtl"] .main-nav,html[dir="rtl"] .nav-toggle,html[dir="rtl"] .cat-btn,html[dir="rtl"] .btn,html[dir="rtl"] .tabs button,html[dir="rtl"] .pd-tabs button,html[dir="rtl"] .chips a,html[dir="rtl"] .eyebrow{font-family:"Alexandria","IBM Plex Sans Arabic",Arial,sans-serif;letter-spacing:0}
 html[dir="rtl"] .logo{font-family:"Montserrat","Alexandria",Arial,sans-serif!important}
 .hero-promos h2,.promo-banners h2{font-size:20px;max-width:54%;overflow-wrap:break-word}
+/* Old price sits under the new price (discount label stays beside the old price) */
+.price,.pd-price,.pd-rel-price,.pd-peek-price,.mini-product p{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.45rem;row-gap:0;line-height:1.35}
+.price>strong,.pd-price>strong,.pd-rel-price>strong,.pd-peek-price>strong,.mini-product p>b{flex:0 0 100%}
+.price>del,.pd-price>del,.pd-rel-price>del,.pd-peek-price>del,.mini-product p>del{margin:0}
+[dir="rtl"] .pd-price>strong,[dir="rtl"] .pd-rel-price>strong{text-align:right}
 </style>
 </head>
 <body>
