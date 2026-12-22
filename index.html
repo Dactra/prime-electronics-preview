@@ -2938,6 +2938,107 @@ h3,h4,h5,h6{font-weight:600!important}
 .price del{font-size:12.5px}
 .pd-rel-body h3{font-size:14px}
 }
+/* ---- Product cards: one layout for every card, both languages ----
+   Old price always under the new price, colour dots never under the
+   price or clipped by the card edge, and every card in a row the same
+   height with meta / title / price on the same lines. This replaces the
+   per-product price exceptions (switch / Yasmina kept the old price
+   beside the new one, so it ran under the colour dots). */
+.grid-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1199.98px){.grid-5{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:991.98px){
+.grid-5,.grid-4{grid-template-columns:repeat(3,minmax(0,1fr))}
+.shop-layout .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:767.98px){
+.grid-5,.grid-4,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.grid>.product-card,.pd-rel-grid>.pd-rel{height:100%}
+.product-card{container-type:inline-size;min-width:0}
+.product-media{flex:0 0 auto;min-width:0}
+.product-body{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+.product-body .meta{display:flex;align-items:center;gap:8px;min-width:0;min-height:18px}
+.product-body .meta>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.product-body .meta .rating{flex:0 0 auto;margin-inline-start:auto;white-space:nowrap}
+.product-card h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;
+  overflow:hidden;min-height:calc(2em*1.45);overflow-wrap:break-word}
+.list-view .product-card h3{min-height:0}
+.product-card .price-row{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;row-gap:6px;
+  margin-top:6px;min-width:0}
+.product-card .price{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  gap:1px;flex:0 1 auto;min-width:0;min-height:40px;line-height:1.3}
+[dir="rtl"] .product-card .price{align-items:flex-end}
+.product-card .price>strong,.product-card .price>del{flex:none;margin:0;white-space:nowrap}
+.product-card .price-row .swatches{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;
+  gap:5px;flex:0 1 auto;min-width:0;margin:0;margin-inline-start:auto}
+.product-card .price-row .swatch{flex:0 0 auto;width:24px;height:24px}
+.list-view .product-card .price-row .swatches{margin-inline-start:0}
+.product-card .sw-controls,.product-card .sw-stock{min-width:0}
+.product-card .sw-stock{flex-wrap:wrap}
+.product-media .tag,.product-media .discount{max-width:calc(100% - 96px);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.product-media .stock-ribbon{max-width:100%;overflow:hidden;white-space:nowrap}
+.add-to-cart-bar{min-width:0;white-space:nowrap}
+.add-to-cart-bar span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:768px){
+/* every colour stays visible on desktop too, dots shrink on narrow cards */
+.product-card .price-row .swatch-fourth{display:block}
+.product-media .actions{top:10px;right:10px}
+[dir="rtl"] .product-media .actions{right:auto;left:10px}
+/* the stock ribbon steps aside while the cart / notify bar is showing */
+.product-card:hover .stock-ribbon,.product-card.is-hover .stock-ribbon,
+.product-card.touch-hover .stock-ribbon,.product-card:has(:focus-visible) .stock-ribbon{
+  opacity:0;transform:translateY(100%)}
+@container (max-width:272px){
+.product-card .price-row{column-gap:8px}
+.product-card .price-row .swatches{gap:4px}
+.product-card .price-row .swatch{width:20px;height:20px}
+.product-media .actions{gap:5px}
+.product-media .actions button{width:27px;height:27px}
+}
+}
+@media(max-width:767.98px){
+/* discount badge is hidden here, so the tag gets the full card width */
+.product-media .tag{max-width:calc(100% - 24px)}
+/* meta wraps instead of truncating the category, same two lines for all */
+.product-body .meta{flex-wrap:wrap;row-gap:2px;min-height:34px;align-content:flex-start}
+.product-card h3{min-height:calc(2em*1.4)}
+.list-view .product-card h3{min-height:0}
+.list-view .product-body .meta{min-height:0}
+.product-card .price{min-height:38px}
+/* price on its own lines, colour dots in a centred row under it */
+.product-card .price-row{display:block;margin-top:6px}
+.product-card .price-row .swatches{justify-content:center;gap:7px;margin:9px 0 0;min-height:30px}
+.product-card .price-row .swatch{width:min(30px,calc((100cqw - 52px)/4));height:auto;aspect-ratio:1}
+}
+/* Related-product cards follow the same rules */
+.pd-rel{display:flex;flex-direction:column;min-width:0}
+.pd-rel-body{display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+.pd-rel-body small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-rel-body h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;
+  overflow:hidden;min-height:calc(2em*1.4);overflow-wrap:break-word}
+.pd-rel-price{display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  margin-top:auto;padding-top:6px;min-height:40px;line-height:1.3}
+[dir="rtl"] .pd-rel-price{align-items:flex-end}
+.pd-rel-price>strong,.pd-rel-price>del{flex:none;margin:0;white-space:nowrap}
+/* Mobile product / similar sheets: price and stock wrap, never overlap */
+.m-prod-price-row{flex-wrap:wrap;row-gap:4px}
+.m-prod-price{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;line-height:1.3}
+[dir="rtl"] .m-prod-price{align-items:flex-end}
+.m-prod-price>strong,.m-prod-price>del{flex:none;margin:0;white-space:nowrap}
+.m-prod-colors{flex-wrap:wrap}
+/* Brand logos under the Categories menu: separate tiles in both modes
+   (they had no gap on desktop, so light mode lost them on white and
+   dark mode showed one stuck-together white strip). */
+.mega-brands{gap:12px;padding-top:18px}
+.mega-brands a{min-height:76px;padding:10px 16px;border:1px solid #d7e0ec;border-radius:10px;
+  background:#f7f9fc}
+.mega-brands a:hover{border-color:#93c5fd;background:#eef4ff}
+.mega-brands img{width:100%;height:54px;object-fit:contain}
+html[data-theme="dark"] .mega-brands a{border:1px solid #33415e;background:#eef2f8!important}
+html[data-theme="dark"] .mega-brands a:hover{border-color:#5b9bff;background:#dfe9fa!important}
 </style>
 </head>
 <body>
