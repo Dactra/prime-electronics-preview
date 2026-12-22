@@ -2418,6 +2418,87 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
  .color-notify .notify-label-short{display:inline}
  .product-card.is-color-out-selected .stock-ribbon.color-ribbon{display:flex}
 }
+
+/* ===== Price-drop alert, compare tray/modal, low-stock bar =====
+   The price alert reuses the notify dialog (same three channels); only
+   the badge, words and the target-price field change. Compare collects
+   two or three products into a tray that floats above the phone's
+   bottom navigation, then opens them side by side. The low-stock bar
+   sits on the ribbon's bottom edge, so card heights never move. */
+.product-media .actions button:nth-child(5){transition-delay:.2s,.2s,0s,0s,0s}
+.product-media .actions button[data-price-alert].is-set{background:#15803d;border-color:#15803d;color:#fff}
+.pd-links button[data-pd-price-alert].is-set{font-weight:700;color:#15803d}
+.notify-stock.is-price{background:#eff6ff;color:#1d4ed8}
+.notify-target{margin-top:1rem;border:1px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:.8rem .85rem}
+.notify-target label{display:block;font-family:"Poppins",Arial,sans-serif;font-size:15px;font-weight:600}
+.notify-target small{display:block;color:#4b5563;margin-top:.15rem;font-weight:600}
+.notify-target-row{display:flex;align-items:center;gap:.5rem;margin-top:.6rem}
+.notify-target-row span{font-weight:700;color:#1d4ed8;font-size:18px}
+.notify-target input{margin-top:0!important;font-weight:700;font-size:17px}
+.stock-ribbon.low{padding-bottom:calc(.45rem + 4px)}
+.stock-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(43,23,0,.22)}
+.stock-bar b{display:block;height:100%;background:#92400e;border-radius:0 2px 2px 0}
+[dir="rtl"] .stock-bar b{border-radius:2px 0 0 2px}
+.qv-stock-bar{height:6px;border-radius:999px;background:#fde68a;overflow:hidden;margin-top:.45rem;max-width:280px}
+.qv-stock-bar b{display:block;height:100%;background:#d97706;border-radius:999px}
+.m-prod-stock .m-stock-bar{display:inline-block;width:44px;height:5px;border-radius:999px;background:#fde68a;overflow:hidden;flex:0 0 auto}
+.m-prod-stock .m-stock-bar b{display:block;height:100%;background:#d97706;border-radius:999px}
+.cmp-tray{position:fixed;left:50%;transform:translate(-50%,140%);bottom:calc(18px + var(--safe-bottom));z-index:380;
+  display:flex;align-items:center;gap:.7rem;max-width:calc(100vw - 20px);padding:.55rem .6rem .55rem .8rem;
+  background:#111827;color:#fff;border-radius:999px;box-shadow:0 18px 44px rgba(15,23,42,.35);
+  transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.cmp-tray.show{transform:translate(-50%,0)}
+.cmp-tray-thumbs{display:flex;gap:.4rem}
+.cmp-thumb{position:relative;width:42px;height:42px;border-radius:50%;overflow:visible;flex:0 0 auto}
+.cmp-thumb img{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#fff;border:2px solid #fff;display:block}
+.cmp-thumb button{position:absolute;top:-5px;inset-inline-end:-5px;width:18px;height:18px;border:0;border-radius:50%;
+  background:#dc2626;color:#fff;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0}
+.cmp-tray-hint{font-size:13px;font-weight:600;color:#d1d5db;white-space:nowrap}
+.cmp-open{border:0;border-radius:999px;background:#1d4ed8;color:#fff;font:inherit;font-weight:700;
+  min-height:44px;padding:.6rem 1.15rem;cursor:pointer;white-space:nowrap}
+.cmp-open:disabled{background:#374151;color:#9ca3af;cursor:not-allowed}
+.cmp-clear{border:0;background:none;color:#d1d5db;font:inherit;font-weight:600;cursor:pointer;padding:.5rem .35rem;white-space:nowrap}
+.cmp-toast{position:fixed;left:50%;transform:translate(-50%,-16px);top:calc(14px + env(safe-area-inset-top,0px));z-index:470;
+  background:#111827;color:#fff;font-weight:600;font-size:14px;padding:.7rem 1.1rem;border-radius:999px;
+  box-shadow:0 14px 34px rgba(15,23,42,.3);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;max-width:calc(100vw - 24px);text-align:center}
+.cmp-toast.show{opacity:1;transform:translate(-50%,0)}
+.cmp-modal{position:fixed;inset:0;z-index:405;display:none;place-items:center;padding:14px;background:rgba(17,24,39,.55)}
+.cmp-modal.open{display:grid}
+.cmp-card{position:relative;width:min(880px,100%);max-height:calc(100dvh - 28px);overflow:auto;overscroll-behavior:contain;
+  background:#fff;border-radius:18px;padding:1.3rem 1.3rem calc(1.3rem + var(--safe-bottom));box-shadow:0 24px 60px rgba(15,23,42,.3)}
+.cmp-card h2{font-size:21px;margin:0 2.6rem .2rem 0}
+[dir="rtl"] .cmp-card h2{margin:0 0 .2rem 2.6rem}
+.cmp-sub{color:#6b7280;margin:0 0 1rem;font-weight:600}
+.cmp-card .close{position:absolute;top:.7rem;inset-inline-end:.7rem;z-index:2}
+.cmp-grid{display:grid;gap:0;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden}
+.cmp-cell{padding:.65rem .7rem;border-top:1px solid #eef0f3;min-width:0;overflow-wrap:break-word;font-size:14px}
+.cmp-cell.cmp-label{background:#f8fafc;font-weight:700;color:#374151}
+.cmp-head{border-top:0;text-align:center;padding:.9rem .6rem .7rem;position:relative}
+.cmp-head img{width:92px;height:92px;object-fit:cover;border-radius:12px;background:#f3f4f6}
+.cmp-head b{display:block;margin-top:.5rem;font-family:"Poppins",Arial,sans-serif;font-size:15px;line-height:1.3}
+.cmp-head .cmp-price{display:block;margin-top:.25rem;color:#1d4ed8;font-weight:800;font-size:17px}
+.cmp-head .cmp-old{color:#9ca3af;text-decoration:line-through;font-size:13px;font-weight:600}
+.cmp-remove{position:absolute;top:.45rem;inset-inline-end:.45rem;width:30px;height:30px;border:1px solid #e5e7eb;border-radius:50%;
+  background:#fff;color:#6b7280;cursor:pointer;font-size:15px;line-height:1}
+.cmp-chip{display:inline-block;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:.14rem .55rem;margin:.12rem .18rem .12rem 0;font-size:12.5px;font-weight:600}
+.cmp-best{display:inline-block;background:#dcfce7;color:#15803d;border-radius:999px;padding:.14rem .55rem;font-size:12px;font-weight:800;margin-inline-start:.35rem;vertical-align:middle}
+.cmp-price-cell{font-weight:800;color:#1d4ed8;font-size:16px}
+.cmp-stock-in{color:#15803d;font-weight:700}.cmp-stock-out{color:#b91c1c;font-weight:700}.cmp-stock-low{color:#b45309;font-weight:700}
+.cmp-cell .qv-stock-bar{max-width:120px}
+.cmp-buy{width:100%;min-height:46px;border:0;border-radius:999px;background:#1d4ed8;color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:.55rem .5rem}
+.cmp-buy.notify{background:#15803d}
+@media(max-width:767.98px){
+  .cmp-tray{bottom:calc(84px + var(--safe-bottom));gap:.5rem;padding:.45rem .5rem .45rem .65rem}
+  .cmp-thumb,.cmp-thumb img{width:36px;height:36px}
+  .cmp-tray-hint{display:none}
+  .cmp-card{padding:1rem .8rem calc(1rem + var(--safe-bottom))}
+  .cmp-cell{padding:.55rem .45rem;font-size:12.5px}
+  .cmp-head img{width:64px;height:64px}
+  .cmp-head b{font-size:13px}
+  .cmp-head .cmp-price{font-size:15px}
+  .cmp-buy{min-height:44px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.cmp-tray,.cmp-toast{transition-duration:.15s}}
 </style>
 </head>
 <body>
@@ -2703,7 +2784,7 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
 <nav class="mobile-nav" aria-label="Mobile"><a href="#/home-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 10.5 8.5-7 8.5 7"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span>Home</span></a><a href="#/shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Categories</span></a><a href="#/wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4.8 13.3a4.9 4.9 0 0 1 0-7 4.8 4.8 0 0 1 6.8 0l.4.4.4-.4a4.8 4.8 0 0 1 6.8 0 4.9 4.9 0 0 1 0 7Z"/></svg><span>Wishlist</span></a><a href="#/cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2.5 3h2l2.6 12.4a1.5 1.5 0 0 0 1.5 1.1h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg><i class="mobile-cart-badge" data-cart-count hidden>0</i><span>Cart</span></a><a href="#/login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.2-3.2 3.9-4.8 7-4.8s5.8 1.6 7 4.8"/></svg><span>Login</span></a></nav>
 <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart"><div class="cart-head"><h2>Your Cart <span data-cart-head-count></span></h2><button class="close" data-close-cart aria-label="Close cart">×</button></div><div class="cart-items" data-cart-items></div><div class="cart-empty" data-cart-empty><div class="empty-icon">🛒</div><p>Your cart is empty!</p><a class="btn" href="#/shop">Continue Shopping</a></div><div class="cart-foot" data-cart-foot hidden><div class="cart-subtotal"><span>Subtotal</span><span data-cart-subtotal>€0.00</span></div><p class="cart-note">Shipping and taxes are calculated at checkout.</p><a class="btn full" href="#/cart">View Cart</a><button class="btn outline full" data-close-cart>Continue Shopping</button></div></aside>
 <div class="modal" id="quickView" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle"><div class="modal-card"><button class="close" data-close-modal aria-label="Close quick view">×</button><div class="qv-media"><img class="qv-image" data-qv-image src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWQ0ZWQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzhiZGY4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIxOTAiIHk9IjI1MCIgd2lkdGg9IjQyMCIgaGVpZ2h0PSIyODAiIHJ4PSIyOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuOTIpIi8+PHJlY3QgeD0iMjI1IiB5PSIyODUiIHdpZHRoPSIzNTAiIGhlaWdodD0iMTgwIiByeD0iMTQiIGZpbGw9IiNkYmVhZmUiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzNzUiIHI9IjUyIiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMzMwIDUzMGgxNDBsMjggNDJIMzAyeiIgZmlsbD0iIzMzNDE1NSIvPjx0ZXh0IHg9IjQwMCIgeT0iNjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPkxhcHRvcDwvdGV4dD48L3N2Zz4=" alt=""><span class="qv-badge" data-qv-badge hidden></span></div><div class="qv-details"><p class="qv-category" data-qv-category></p><h2 id="quickViewTitle" data-qv-title>Quick View Product</h2><p class="qv-rating" data-qv-rating></p><a class="qv-full-product" href="#/product" data-qv-full-product><span>View full product</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a><p class="price big"><strong data-qv-price>€999.00</strong> <del data-qv-old-price>€1,039.00</del></p><div class="qv-variant"><p class="qv-color-label"><b>Color:</b> <span data-qv-color-name>—</span></p><div class="swatches qv-swatches" data-qv-swatches role="group" aria-label="Color options"></div><p class="qv-variant-note" data-qv-variant></p></div><p class="qv-label">Storage</p><div class="pills"><button type="button">256 GB</button><button type="button" class="active">512 GB</button><button type="button">1 TB</button></div><p class="qv-stock" data-qv-stock></p><div class="qv-actions"><div class="qty"><button type="button" data-qty="-1" aria-label="Decrease quantity">−</button><input value="1" aria-label="Quantity"><button type="button" data-qty="1" aria-label="Increase quantity">+</button></div><button class="btn" data-qv-add-cart>Add to Cart</button> <button class="btn outline" data-qv-buy>Buy Now</button> <button type="button" class="btn qv-notify" data-qv-notify aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span>Notify me when available</span></button></div></div></div></div>
-<div class="modal notify-modal" id="notifyView" role="dialog" aria-modal="true" aria-labelledby="notifyTitle"><div class="notify-card"><button type="button" class="close" data-close-notify aria-label="Close notification dialog">×</button><div class="notify-product"><img data-notify-image src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYmUxMjNjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmI3MTg1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIxOTAiIHk9IjI1MCIgd2lkdGg9IjQyMCIgaGVpZ2h0PSIyODAiIHJ4PSIyOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuOTIpIi8+PHJlY3QgeD0iMjI1IiB5PSIyODUiIHdpZHRoPSIzNTAiIGhlaWdodD0iMTgwIiByeD0iMTQiIGZpbGw9IiNkYmVhZmUiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzNzUiIHI9IjUyIiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMzMwIDUzMGgxNDBsMjggNDJIMzAyeiIgZmlsbD0iIzMzNDE1NSIvPjx0ZXh0IHg9IjQwMCIgeT0iNjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPlNwZWFrZXI8L3RleHQ+PC9zdmc+" alt=""><div><span class="notify-stock">OUT OF STOCK</span><h2 id="notifyTitle">Notify me when available</h2><p data-notify-product></p></div></div><div data-notify-form-wrap><p class="notify-copy">Choose how we should tell you when this product is back in stock. Pick one, or as many as you like.</p><form data-notify-form novalidate><div class="notify-channels"><div class="notify-channel" data-notify-channel="whatsapp"><div class="notify-channel-head"><span class="notify-channel-icon whatsapp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.8 21.2l4.6-1.2A9.2 9.2 0 1 0 12 2.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(5.4 5.4) scale(.55)" fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></span><span><b>WhatsApp</b><small>We will message this number</small></span><button type="button" class="notify-switch" data-notify-switch="whatsapp" role="switch" aria-checked="true" aria-label="WhatsApp notifications"><span></span></button></div><input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" aria-label="WhatsApp number" placeholder="+20 1xx xxx xxxx"></div><div class="notify-channel" data-notify-channel="email"><div class="notify-channel-head"><span class="notify-channel-icon email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>Email</b><small>We will email this address</small></span><button type="button" class="notify-switch" data-notify-switch="email" role="switch" aria-checked="true" aria-label="Email notifications"><span></span></button></div><input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="you@example.com"></div><div class="notify-channel" data-notify-channel="browser"><div class="notify-channel-head"><span class="notify-channel-icon browser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><span><b>Browser notifications</b><small>Alert me in this browser</small></span><button type="button" class="notify-switch" data-notify-switch="browser" data-notify-browser role="switch" aria-checked="false" aria-label="Browser notifications"><span></span></button></div><p class="notify-browser-note" data-notify-browser-note role="status" hidden></p></div></div><p class="notify-error" data-notify-error role="alert" hidden></p><p class="notify-hint" data-notify-hint hidden>All channels are off. Turn on at least one to get notified.</p><button class="btn full notify-submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span>Notify me when available</span></button></form></div><div class="notify-done" data-notify-done hidden><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><b>You are on the list</b><p data-notify-done-copy></p><button type="button" class="btn full" data-close-notify>Continue Shopping</button><button type="button" class="notify-remove" data-notify-remove>Remove notification</button></div></div></div>
+<div class="modal notify-modal" id="notifyView" role="dialog" aria-modal="true" aria-labelledby="notifyTitle"><div class="notify-card"><button type="button" class="close" data-close-notify aria-label="Close notification dialog">×</button><div class="notify-product"><img data-notify-image src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYmUxMjNjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmI3MTg1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIxOTAiIHk9IjI1MCIgd2lkdGg9IjQyMCIgaGVpZ2h0PSIyODAiIHJ4PSIyOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuOTIpIi8+PHJlY3QgeD0iMjI1IiB5PSIyODUiIHdpZHRoPSIzNTAiIGhlaWdodD0iMTgwIiByeD0iMTQiIGZpbGw9IiNkYmVhZmUiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzNzUiIHI9IjUyIiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMzMwIDUzMGgxNDBsMjggNDJIMzAyeiIgZmlsbD0iIzMzNDE1NSIvPjx0ZXh0IHg9IjQwMCIgeT0iNjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPlNwZWFrZXI8L3RleHQ+PC9zdmc+" alt=""><div><span class="notify-stock" data-notify-badge>OUT OF STOCK</span><h2 id="notifyTitle">Notify me when available</h2><p data-notify-product></p></div></div><div data-notify-form-wrap><p class="notify-copy" data-notify-copy>Choose how we should tell you when this product is back in stock. Pick one, or as many as you like.</p><form data-notify-form novalidate><div class="notify-target" data-notify-target hidden><label for="notifyTargetPrice">Alert me at or below</label><small data-notify-current></small><div class="notify-target-row"><span aria-hidden="true">€</span><input id="notifyTargetPrice" name="target" type="number" min="1" step="any" inputmode="decimal" aria-label="Target price in euros"></div></div><div class="notify-channels"><div class="notify-channel" data-notify-channel="whatsapp"><div class="notify-channel-head"><span class="notify-channel-icon whatsapp"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.8 21.2l4.6-1.2A9.2 9.2 0 1 0 12 2.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(5.4 5.4) scale(.55)" fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></span><span><b>WhatsApp</b><small>We will message this number</small></span><button type="button" class="notify-switch" data-notify-switch="whatsapp" role="switch" aria-checked="true" aria-label="WhatsApp notifications"><span></span></button></div><input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" aria-label="WhatsApp number" placeholder="+20 1xx xxx xxxx"></div><div class="notify-channel" data-notify-channel="email"><div class="notify-channel-head"><span class="notify-channel-icon email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span><b>Email</b><small>We will email this address</small></span><button type="button" class="notify-switch" data-notify-switch="email" role="switch" aria-checked="true" aria-label="Email notifications"><span></span></button></div><input type="email" name="email" autocomplete="email" inputmode="email" aria-label="Email address" placeholder="you@example.com"></div><div class="notify-channel" data-notify-channel="browser"><div class="notify-channel-head"><span class="notify-channel-icon browser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><span><b>Browser notifications</b><small>Alert me in this browser</small></span><button type="button" class="notify-switch" data-notify-switch="browser" data-notify-browser role="switch" aria-checked="false" aria-label="Browser notifications"><span></span></button></div><p class="notify-browser-note" data-notify-browser-note role="status" hidden></p></div></div><p class="notify-error" data-notify-error role="alert" hidden></p><p class="notify-hint" data-notify-hint hidden>All channels are off. Turn on at least one to get notified.</p><button class="btn full notify-submit" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span data-notify-submit-label>Notify me when available</span></button></form></div><div class="notify-done" data-notify-done hidden><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><b>You are on the list</b><p data-notify-done-copy></p><button type="button" class="btn full" data-close-notify>Continue Shopping</button><button type="button" class="notify-remove" data-notify-remove>Remove notification</button></div></div></div>
 <script>
 // Prime Electronics design-reference interactions
 const modal=document.querySelector('#quickView');
@@ -2922,7 +3003,8 @@ showPage(pageFromHash(), false);
     if(link&&!card.querySelector('.stock-ribbon')&&(stock===0||stock<LOW_STOCK_AT)){
       const ribbon=document.createElement('span');
       ribbon.className='stock-ribbon'+(stock?' low':'');
-      if(stock)ribbon.innerHTML=STOCK_WARN+'<span>Low stock · '+stock+' left</span>';
+      if(stock)ribbon.innerHTML=STOCK_WARN+'<span>Low stock · '+stock+' left</span>'
+        +'<span class="stock-bar" aria-hidden="true"><b style="width:'+Math.min(90,stock*12)+'%"></b></span>';
       else ribbon.textContent='OUT OF STOCK';
       link.appendChild(ribbon);
     }
@@ -3705,6 +3787,12 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
   const CHECK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
   const notifyModal=document.querySelector('#notifyView');
   const notifications=new Map();
+  // Price-drop alerts share the dialog and its three channels, but live
+  // in their own map with a target price, so asking about a cheaper
+  // price never lights up the restock button or the other way round.
+  const priceAlerts=new Map();
+  let notifyMode='stock';
+  const notifyMap=()=>notifyMode==='price'?priceAlerts:notifications;
   // Alerts belong to a product, not to a name: the catalogue sells a
   // Mirrorless Camera at two prices and only one of them is sold out, so
   // the inventory key keeps an alert from lighting up the other one.
@@ -3725,12 +3813,27 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
     return color?base+'|'+color:base;
   };
   let notifyCard=null,notifyTrigger=null,notifyColor='';
+  // A price alert belongs to the product, not to a colour or a storage
+  // tier: catalogue cards key by their inventory key, the detail pages
+  // by title, so changing storage there keeps the same alert.
+  const priceKeyOf=card=>card._p?.stockKey||cardTitle(card)+'|pd';
+  const notifyStoreKey=card=>notifyMode==='price'?priceKeyOf(card):notifyKey(card);
+  const currentPriceOf=card=>card._p?.price
+    ||parseFloat((card.querySelector('[data-pd-price],.price strong')?.textContent||'').replace(/[^0-9.]/g,''))||0;
+  const euro=n=>'€'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
   const notifyFields={
     phone:notifyModal?.querySelector('input[name="whatsapp"]'),
     email:notifyModal?.querySelector('input[name="email"]'),
     browser:notifyModal?.querySelector('[data-notify-browser]'),
     browserNote:notifyModal?.querySelector('[data-notify-browser-note]'),
     error:notifyModal?.querySelector('[data-notify-error]'),
+    badge:notifyModal?.querySelector('[data-notify-badge]'),
+    title:notifyModal?.querySelector('#notifyTitle'),
+    copy:notifyModal?.querySelector('[data-notify-copy]'),
+    submitLabel:notifyModal?.querySelector('[data-notify-submit-label]'),
+    targetWrap:notifyModal?.querySelector('[data-notify-target]'),
+    target:notifyModal?.querySelector('input[name="target"]'),
+    current:notifyModal?.querySelector('[data-notify-current]'),
     hint:notifyModal?.querySelector('[data-notify-hint]'),
     submit:notifyModal?.querySelector('.notify-submit')
   };
@@ -3865,31 +3968,56 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
         :'<span>Notify me when available</span>');
     btn.setAttribute('aria-label',(set?'Notification set for ':'Notify me when available: ')+title);
   }
+  function paintPriceButtons(){
+    document.querySelectorAll('[data-price-alert]').forEach(btn=>{
+      const card=btn.closest('.product-card');
+      if(!card)return;
+      const set=priceAlerts.has(priceKeyOf(card));
+      btn.classList.toggle('is-set',set);
+      btn.classList.toggle('active',set);
+      btn.setAttribute('aria-pressed',String(set));
+      btn.setAttribute('aria-label',(set?'Price alert set for ':'Price drop alert: ')+cardTitle(card));
+      btn.title=set?'Price alert set':'Price drop alert';
+    });
+    document.querySelectorAll('[data-pd-price-alert]').forEach(btn=>{
+      const page=btn.closest('[data-page]');
+      if(!page)return;
+      const set=priceAlerts.has(priceKeyOf(page));
+      btn.classList.toggle('is-set',set);
+      btn.setAttribute('aria-pressed',String(set));
+      const label=btn.querySelector('span');
+      if(label)label.textContent=set?'Price alert set':'Price drop alert';
+    });
+  }
   function syncNotifyButtons(){
     document.querySelectorAll('[data-notify]').forEach(btn=>{
       const card=btn.closest('.product-card')||btn.closest('[data-page]');
       if(card)paintNotifyButton(btn,cardTitle(card),notifyKey(card));
     });
     if(qv.notify&&currentCard)paintNotifyButton(qv.notify,cardTitle(currentCard),notifyKey(currentCard));
+    paintPriceButtons();
   }
   function renderNotifyState(){
     if(!notifyModal||!notifyCard)return;
-    const title=cardTitle(notifyCard),key=notifyKey(notifyCard),set=notifications.has(key);
+    const title=cardTitle(notifyCard),key=notifyStoreKey(notifyCard),set=notifyMap().has(key);
     notifyModal.querySelector('[data-notify-form-wrap]').hidden=set;
     notifyModal.querySelector('[data-notify-done]').hidden=!set;
     if(set){
-      const c=notifications.get(key),parts=[];
+      const c=notifyMap().get(key),parts=[];
       if(c.phone)parts.push('on WhatsApp at '+c.phone);
       if(c.email)parts.push('by email at '+c.email);
       if(c.browser)parts.push('in this browser');
       const list=parts.length>1?parts.slice(0,-1).join(', ')+' and '+parts[parts.length-1]:parts[0];
-      notifyModal.querySelector('[data-notify-done-copy]').textContent=
-        'We will notify you '+list+' as soon as '+title
-        +(notifyColor?' in '+notifyColor:'')+' is back in stock.';
+      notifyModal.querySelector('[data-notify-done-copy]').textContent=notifyMode==='price'
+        ?'We will notify you '+list+' as soon as '+title
+          +' drops to '+euro(c.target)+' or below.'
+        :'We will notify you '+list+' as soon as '+title
+          +(notifyColor?' in '+notifyColor:'')+' is back in stock.';
     }
   }
-  function openNotify(card,trigger){
+  function openNotify(card,trigger,mode){
     if(!notifyModal||!card)return;
+    notifyMode=mode==='price'?'price':'stock';
     notifyCard=card;
     notifyTrigger=trigger||document.activeElement;
     notifyColor=outColorOf(card);
@@ -3900,7 +4028,28 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
     const img=notifyModal.querySelector('[data-notify-image]');
     const src=card.querySelector('.img-primary')?.getAttribute('src')||card.querySelector('.main-image')?.getAttribute('src');
     if(img&&src)img.src=src;
-    const saved=notifications.get(notifyKey(card));
+    const priceMode=notifyMode==='price';
+    if(notifyFields.badge){
+      notifyFields.badge.textContent=priceMode?'PRICE DROP':'OUT OF STOCK';
+      notifyFields.badge.classList.toggle('is-price',priceMode);
+    }
+    if(notifyFields.title)notifyFields.title.textContent=
+      priceMode?'Price drop alert':'Notify me when available';
+    if(notifyFields.copy)notifyFields.copy.textContent=priceMode
+      ?'Choose how we should tell you when the price drops. Pick one, or as many as you like.'
+      :'Choose how we should tell you when this product is back in stock. Pick one, or as many as you like.';
+    if(notifyFields.submitLabel)notifyFields.submitLabel.textContent=
+      priceMode?'Set price alert':'Notify me when available';
+    const saved=notifyMap().get(notifyStoreKey(card));
+    if(notifyFields.targetWrap)notifyFields.targetWrap.hidden=!priceMode;
+    if(priceMode&&notifyFields.target){
+      const now=currentPriceOf(card);
+      // Ten percent under today's price is the suggestion; the shopper
+      // can type any lower figure, or leave it and hear about a real drop.
+      notifyFields.target.value=saved?.target??Math.max(1,Math.round(now*0.9));
+      notifyFields.target.removeAttribute('aria-invalid');
+      if(notifyFields.current)notifyFields.current.textContent='Now '+euro(now);
+    }
     fillNotifyForm(saved||lastNotifyContact,!!saved);
     renderNotifyState();
     notifyModal.classList.add('open');
@@ -3981,14 +4130,26 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
       setNotifyError('Please fill in at least one of the channels you turned on.',firstNotifyField());
       return;
     }
-    notifications.set(notifyKey(notifyCard),{phone,email,browser});
+    let target=null;
+    if(notifyMode==='price'){
+      target=parseFloat(notifyFields.target?.value);
+      const now=currentPriceOf(notifyCard);
+      if(!target||target<=0){
+        setNotifyError('Please enter the price you are waiting for.',notifyFields.target);return;
+      }
+      if(now&&target>=now){
+        setNotifyError('Enter a price below the current price ('+euro(now)+').',notifyFields.target);return;
+      }
+    }
+    notifyMap().set(notifyStoreKey(notifyCard),
+      notifyMode==='price'?{phone,email,browser,target}: {phone,email,browser});
     lastNotifyContact={phone:phone||lastNotifyContact.phone,email:email||lastNotifyContact.email};
     syncNotifyButtons();renderNotifyState();
     notifyModal.querySelector('[data-notify-done] [data-close-notify]')?.focus({preventScroll:true});
   });
   notifyModal?.querySelector('[data-notify-remove]')?.addEventListener('click',()=>{
     if(!notifyCard)return;
-    notifications.delete(notifyKey(notifyCard));
+    notifyMap().delete(notifyStoreKey(notifyCard));
     syncNotifyButtons();renderNotifyState();syncNotifyChannels();
     (firstNotifyField()||notifySwitches.whatsapp)?.focus({preventScroll:true});
   });
@@ -3996,8 +4157,16 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&notifyModal?.classList.contains('open')){e.stopPropagation();closeNotify();}
   },true);
+  if(qv.stock&&!modal.querySelector('.qv-stock-bar')){
+    const bar=document.createElement('div');
+    bar.className='qv-stock-bar';bar.setAttribute('aria-hidden','true');
+    bar.innerHTML='<b></b>';bar.hidden=true;
+    qv.stock.after(bar);qv.stockBar=bar;
+  }
   syncNotifyButtons();
-  window.PrimeNotify={sync:syncNotifyButtons};
+  window.PrimeNotify={sync:syncNotifyButtons,
+    openPrice:(card,trigger)=>openNotify(card,trigger,'price'),
+    hasPrice:card=>!!card&&priceAlerts.has(priceKeyOf(card))};
   function syncQuickView(card,btn){
     btn=btn||selectedSwatch(card)||card.querySelector('.swatch');
     if(qv.image){
@@ -4027,6 +4196,11 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
         :lowStock?'Low stock · '+card._p.stock+' left':'In stock';
       qv.stock.classList.toggle('out',out);
       qv.stock.classList.toggle('low',lowStock);
+    }
+    if(qv.stockBar){
+      qv.stockBar.hidden=!lowStock;
+      if(lowStock)qv.stockBar.firstElementChild.style.width=
+        Math.min(90,(card._p?.stock||0)*12)+'%';
     }
     [qv.qty,qv.addCart,qv.buy].forEach(el=>{if(el)el.hidden=out});
     if(qv.notify){
@@ -4830,6 +5004,34 @@ window.addEventListener('scroll',()=>{
     "You didn’t allow notifications, so this switch stayed off. Turn it on again whenever you’re ready.":"إنت ما سمحتش بالتنبيهات، فالسويتش فضل مقفول. شغّله تاني وقت ما تكون جاهز.",
     "This browser can’t show notifications for this site, so this switch stayed off. WhatsApp or email will still reach you.":"المتصفح ده مش بيقدر يعرض تنبيهات للموقع ده، فالسويتش فضل مقفول. واتساب أو البريد هيوصلوا لك عادي."
   });
+  Object.assign(AR,{
+    "Price drop alert":"تنبيه نزول السعر","Price alert set":"تم ضبط تنبيه السعر",
+    "PRICE DROP":"نزول السعر","Set price alert":"فعّل تنبيه السعر",
+    "Alert me at or below":"نبّهني عند أو أقل من",
+    "Target price in euros":"السعر المستهدف باليورو",
+    "Choose how we should tell you when the price drops. Pick one, or as many as you like.":
+      "اختر إزاي نبلّغك لما السعر ينزل. اختر وسيلة واحدة أو أكتر.",
+    "Please enter the price you are waiting for.":"من فضلك اكتب السعر اللي مستنيه.",
+    "Colors":"الألوان","Features":"المميزات","Price":"السعر",
+    "Compare products":"قارن المنتجات",
+    "Side by side: price, rating and specs.":"جنب بعض: السعر والتقييم والمواصفات.",
+    "Top rated":"الأعلى تقييمًا","Clear":"مسح الكل",
+    "Add one more to compare":"زوّد منتج كمان للمقارنة",
+    "You can compare up to 3 products.":"تقدر تقارن لحد 3 منتجات بس.",
+    "Remove from compare":"شيل من المقارنة","Close compare":"اقفل المقارنة"
+  });
+  PATTERNS.push(
+    [/^Now (.+)$/,m=>'دلوقتي '+m[1]],
+    [/^Compare \((\d+)\/(\d+)\)$/,m=>'قارن ('+m[1]+'/'+m[2]+')'],
+    [/^Price drop alert: (.+)$/,m=>'تنبيه نزول السعر: '+m[1]],
+    [/^Price alert set for (.+)$/,m=>'تم ضبط تنبيه السعر لـ '+m[1]],
+    [/^Enter a price below the current price \((.+)\)\.$/,
+      m=>'اكتب سعر أقل من السعر الحالي ('+m[1]+').'],
+    [/^We will notify you (.+) as soon as (.+) drops to (.+) or below\.$/,m=>'سنخبرك '+
+      m[1].replace('on WhatsApp at','على واتساب على الرقم').replace('by email at','بالبريد على')
+        .replace('in this browser','في المتصفح ده').replace(' and ',' و')+
+      ' أول ما سعر '+m[2]+' ينزل لـ '+m[3]+' أو أقل.']
+  );
   function translateString(raw){
     const key=raw.replace(/ /g,' ').replace(/\s+/g,' ').trim();
     if(!key)return null;
@@ -4982,6 +5184,7 @@ window.addEventListener('scroll',()=>{
     // The overlapping-cards mark from the reference screenshot, the same
     // drawing the desktop card's Similar Products icon already uses.
     similar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    price:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6.5 6 6 4-4 8 8"/><path d="M21 10.5v6h-6"/></svg>',
     bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>',
     bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 18 10h-6.5Z"/></svg>',
     tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5v-9h9l8 8-9 9Z"/><circle cx="8" cy="8" r="1.6"/></svg>',
@@ -5426,7 +5629,11 @@ window.addEventListener('scroll',()=>{
   // carries it and the amber dot says why it's being mentioned.
   const stockHTML=(p,out)=>'<span class="m-prod-stock'
     +(out?' out':p?.lowStock?' low':'')+'"><i></i><span>'
-    +(out?'Out of stock':p?.lowStock?'Only '+p.stock+' left':'In stock')+'</span></span>';
+    +(out?'Out of stock':p?.lowStock?'Only '+p.stock+' left':'In stock')+'</span>'
+    +(!out&&p?.lowStock
+      ?'<span class="m-stock-bar" aria-hidden="true"><b style="width:'
+        +Math.min(90,p.stock*12)+'%"></b></span>':'')
+    +'</span>';
   function openProductSheet(card){
     const title=card._p?.title||$('h3',card)?.textContent.trim()||'Product';
     // A compact summary beside the picture, read from the card itself so
@@ -5450,6 +5657,8 @@ window.addEventListener('scroll',()=>{
       +'<button type="button" class="m-action" data-m-act="quick">'+I.eye+'<span>Quick View</span></button>'
       +'<button type="button" class="m-action" data-m-act="compare">'+I.compare+'<span>Compare</span></button>'
       +'<button type="button" class="m-action" data-m-act="wishlist">'+I.heart+'<span>Add to wishlist</span></button>'
+      +'<button type="button" class="m-action" data-m-act="price">'+I.price+'<span>'
+      +(window.PrimeNotify?.hasPrice(card)?'Price alert set':'Price drop alert')+'</span></button>'
       +'<button type="button" class="m-action" data-m-act="similar">'+I.similar+'<span>Similar Products</span></button>';
     // The product's colours sit in the head so they can be switched
     // without closing the menu. The circles are copies of the card's own
@@ -5504,7 +5713,7 @@ window.addEventListener('scroll',()=>{
     }
     syncSheet();
     const targets={cart:'[data-add-cart]',notify:'[data-notify]',quick:'[data-quick-view]',
-      compare:'[data-compare]',wishlist:'[data-wishlist]'};
+      compare:'[data-compare]',wishlist:'[data-wishlist]',price:'[data-price-alert]'};
     $$('[data-m-act]',box).forEach(b=>b.addEventListener('click',()=>{
       if(b.dataset.mAct==='similar'){openSimilar(card);return;}
       closeSheets();
@@ -6349,6 +6558,256 @@ window.addEventListener('scroll',()=>{
 
     sync();
   });
+})();
+
+/* ---- Price-drop alert entry points + product compare ----
+   The alert itself lives in the notify dialog above; this block only
+   puts its button where shoppers look: the card's hover actions (the
+   phone menu presses the same button), and the product page links.
+   Compare collects two or three products — from the card icon, the
+   phone menu, or the product page — into a floating tray, then opens
+   them side by side on price, rating and specs. Everything is read
+   from the card's own catalogue entry, so the table can never disagree
+   with the listing behind it. */
+(function(){
+  const PRICE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6.5 6 6 4-4 8 8"/><path d="M21 10.5v6h-6"/></svg>';
+  const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const euro=n=>'€'+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  document.querySelectorAll('.product-card .actions').forEach(actions=>{
+    if(actions.querySelector('[data-price-alert]'))return;
+    const btn=document.createElement('button');
+    btn.type='button';btn.dataset.priceAlert='';
+    btn.setAttribute('aria-label','Price drop alert');
+    btn.title='Price drop alert';
+    btn.setAttribute('aria-pressed','false');
+    btn.setAttribute('aria-haspopup','dialog');
+    btn.innerHTML=PRICE_ICON;
+    btn.addEventListener('click',e=>{
+      e.preventDefault();e.stopPropagation();
+      window.PrimeNotify?.openPrice(btn.closest('.product-card'),btn);
+    });
+    actions.appendChild(btn);
+  });
+  document.querySelectorAll('[data-page] .pd-links').forEach(links=>{
+    if(links.querySelector('[data-pd-price-alert]'))return;
+    const btn=document.createElement('button');
+    btn.type='button';btn.dataset.pdPriceAlert='';
+    btn.setAttribute('aria-pressed','false');
+    btn.setAttribute('aria-haspopup','dialog');
+    btn.innerHTML=PRICE_ICON+'<span>Price drop alert</span>';
+    btn.addEventListener('click',()=>{
+      window.PrimeNotify?.openPrice(btn.closest('[data-page]'),btn);
+    });
+    links.appendChild(btn);
+  });
+  window.PrimeNotify?.sync();
+
+  /* ---------- compare ---------- */
+  const MAX=3;
+  const picked=new Map();   // key -> item snapshot
+  const tray=document.createElement('div');
+  tray.className='cmp-tray';tray.hidden=true;
+  tray.setAttribute('role','region');tray.setAttribute('aria-label','Compare products');
+  tray.innerHTML='<div class="cmp-tray-thumbs"></div>'
+    +'<span class="cmp-tray-hint">Add one more to compare</span>'
+    +'<button type="button" class="cmp-open"></button>'
+    +'<button type="button" class="cmp-clear">Clear</button>';
+  document.body.appendChild(tray);
+  const toast=document.createElement('div');
+  toast.className='cmp-toast';toast.setAttribute('role','status');
+  document.body.appendChild(toast);
+  let toastTimer=null;
+  function showToast(message){
+    toast.textContent=message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toast.classList.remove('show'),2600);
+  }
+  const modal=document.createElement('div');
+  modal.className='cmp-modal';modal.setAttribute('role','dialog');
+  modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','cmpTitle');
+  modal.innerHTML='<div class="cmp-card">'
+    +'<button type="button" class="close" data-cmp-close aria-label="Close compare">×</button>'
+    +'<h2 id="cmpTitle">Compare products</h2>'
+    +'<p class="cmp-sub">Side by side: price, rating and specs.</p>'
+    +'<div data-cmp-body></div></div>';
+  document.body.appendChild(modal);
+  let lastTrigger=null;
+
+  function cardItem(card){
+    const p=card._p||{};
+    return {key:p.stockKey||p.title,source:card,title:p.title||'Product',
+      price:p.price||0,oldText:card.querySelector('.price del')?.textContent.trim()||'',
+      img:card.querySelector('.img-primary')?.getAttribute('src')||'',
+      brand:p.brand||'',category:p.category||'',sub:p.sub||'',rating:p.rating||0,
+      storages:p.storages||[],displays:p.displays||[],colors:p.colors||[],tags:p.tags||[],
+      stock:p.stock,inStock:!!p.inStock,lowStock:!!p.lowStock};
+  }
+  function pageItem(page){
+    const title=page.querySelector('.product-info h1,h1')?.textContent.trim()||'Product';
+    const price=parseFloat((page.querySelector('[data-pd-price]')?.textContent||'')
+      .replace(/[^0-9.]/g,''))||0;
+    const rating=parseFloat((page.querySelector('.pd-stars')?.getAttribute('aria-label')||'')
+      .replace(/[^0-9.]/g,''))||0;
+    const out=!!page.querySelector('.pd-stockout:not([hidden])');
+    return {key:title+'|pd',source:page,title,price,
+      oldText:page.querySelector('.pd-price del')?.textContent.trim()||'',
+      img:page.querySelector('.main-image')?.getAttribute('src')||'',
+      brand:page.querySelector('.pd-brand a')?.textContent.trim()||'',
+      category:'',sub:'',rating,
+      storages:[...page.querySelectorAll('.pd-pills button')].map(b=>b.textContent.trim()),
+      displays:[],colors:[...page.querySelectorAll('[data-pd-color]')].map(b=>b.dataset.pdColor),
+      tags:[],stock:out?0:null,inStock:!out,lowStock:false};
+  }
+  // Every copy of a picked product shows the picked state, on every
+  // page, whichever copy was pressed.
+  function syncButtons(){
+    document.querySelectorAll('.product-card').forEach(card=>{
+      const btn=card.querySelector('[data-compare]');if(!btn)return;
+      const on=picked.has(card._p?.stockKey);
+      btn.classList.toggle('active',on);
+      btn.setAttribute('aria-pressed',String(on));
+    });
+    document.querySelectorAll('[data-pd-compare]').forEach(btn=>{
+      const page=btn.closest('[data-page]');if(!page)return;
+      const title=page.querySelector('.product-info h1,h1')?.textContent.trim();
+      const on=picked.has(title+'|pd');
+      btn.setAttribute('aria-pressed',String(on));
+      const label=btn.querySelector('span');
+      if(label)label.textContent=on?'Added to compare':'Compare';
+    });
+  }
+  function renderTray(){
+    const items=[...picked.values()];
+    tray.hidden=!items.length;
+    tray.classList.toggle('show',!!items.length);
+    tray.querySelector('.cmp-tray-thumbs').innerHTML=items.map(it=>
+      '<span class="cmp-thumb"><img src="'+esc(it.img)+'" alt="">'
+      +'<button type="button" data-cmp-remove="'+esc(it.key)+'" aria-label="Remove from compare">×</button></span>'
+    ).join('');
+    tray.querySelector('.cmp-tray-hint').hidden=items.length!==1;
+    const open=tray.querySelector('.cmp-open');
+    open.textContent='Compare ('+items.length+'/'+MAX+')';
+    open.disabled=items.length<2;
+  }
+  function syncAll(){syncButtons();renderTray();}
+
+  document.addEventListener('click',e=>{
+    const cardBtn=e.target.closest?.('[data-compare]');
+    const pageBtn=e.target.closest?.('[data-pd-compare]');
+    if(!cardBtn&&!pageBtn)return;
+    const item=cardBtn?cardItem(cardBtn.closest('.product-card'))
+                      :pageItem(pageBtn.closest('[data-page]'));
+    if(picked.has(item.key))picked.delete(item.key);
+    else if(picked.size>=MAX){
+      // The card's own toggle already flipped; syncButtons flips it back.
+      showToast('You can compare up to 3 products.');
+    }else picked.set(item.key,item);
+    syncAll();
+  });
+  tray.addEventListener('click',e=>{
+    const remove=e.target.closest('[data-cmp-remove]');
+    if(remove){picked.delete(remove.dataset.cmpRemove);syncAll();return;}
+    if(e.target.closest('.cmp-clear')){picked.clear();syncAll();return;}
+    if(e.target.closest('.cmp-open'))openCompare(e.target.closest('.cmp-open'));
+  });
+
+  const chips=list=>list.length
+    ?list.map(x=>'<span class="cmp-chip">'+esc(x)+'</span>').join(''):'—';
+  function renderCompare(){
+    const items=[...picked.values()];
+    const cheapest=Math.min(...items.map(i=>i.price||Infinity));
+    const topRating=Math.max(...items.map(i=>i.rating||0));
+    const row=(label,cells)=>'<div class="cmp-cell cmp-label">'+label+'</div>'
+      +cells.map(c=>'<div class="cmp-cell">'+c+'</div>').join('');
+    const stockCell=it=>!it.inStock
+      ?'<span class="cmp-stock-out">Out of stock</span>'
+      :it.lowStock
+        ?'<span class="cmp-stock-low">Only '+it.stock+' left</span>'
+          +'<div class="qv-stock-bar" aria-hidden="true"><b style="width:'
+          +Math.min(90,it.stock*12)+'%"></b></div>'
+        :'<span class="cmp-stock-in">In stock</span>';
+    modal.querySelector('[data-cmp-body]').innerHTML=
+      '<div class="cmp-grid" style="grid-template-columns:minmax(76px,.55fr) repeat('
+      +items.length+',1fr)">'
+      +'<div class="cmp-cell cmp-label cmp-head"></div>'
+      +items.map(it=>'<div class="cmp-cell cmp-head">'
+        +'<button type="button" class="cmp-remove" data-cmp-remove="'+esc(it.key)
+        +'" aria-label="Remove from compare">×</button>'
+        +'<img src="'+esc(it.img)+'" alt="">'
+        +'<b>'+esc(it.title)+'</b>'
+        +'<span class="cmp-price">'+euro(it.price)+'</span>'
+        +(it.oldText?'<span class="cmp-old">'+esc(it.oldText)+'</span>':'')
+        +'</div>').join('')
+      +row('Price',items.map(it=>'<span class="cmp-price-cell">'+euro(it.price)+'</span>'
+        +(it.price===cheapest&&items.length>1?'<span class="cmp-best">Lowest price</span>':'')))
+      +row('Rating',items.map(it=>(it.rating?'★ '+it.rating.toFixed(1):'—')
+        +(it.rating&&it.rating===topRating&&items.some(o=>o!==it&&o.rating<it.rating)
+          ?'<span class="cmp-best">Top rated</span>':'')))
+      +row('Brand',items.map(it=>esc(it.brand)||'—'))
+      +row('Category',items.map(it=>(it.category
+        ?'<span>'+esc(it.category)+'</span>'
+          +(it.sub?' · <span>'+esc(it.sub)+'</span>':''):'—')))
+      +row('Storage',items.map(it=>chips(it.storages)))
+      +row('Display Size',items.map(it=>chips(it.displays.map(d=>d+'″'))))
+      +row('Colors',items.map(it=>chips(it.colors)))
+      +row('Availability',items.map(stockCell))
+      +row('Features',items.map(it=>chips(it.tags.slice(0,6))))
+      +'<div class="cmp-cell cmp-label"></div>'
+      +items.map(it=>'<div class="cmp-cell">'
+        +(it.inStock
+          ?'<button type="button" class="cmp-buy" data-cmp-buy="'+esc(it.key)+'">Add to Cart</button>'
+          :'<button type="button" class="cmp-buy notify" data-cmp-notify="'+esc(it.key)
+            +'">Notify me when available</button>')
+        +'</div>').join('')
+      +'</div>';
+  }
+  function openCompare(trigger){
+    if(picked.size<2)return;
+    lastTrigger=trigger||document.activeElement;
+    renderCompare();
+    modal.classList.add('open');
+    document.body.classList.add('modal-open');
+    modal.querySelector('[data-cmp-close]')?.focus({preventScroll:true});
+  }
+  function closeCompare(){
+    if(!modal.classList.contains('open'))return;
+    modal.classList.remove('open');
+    if(!document.querySelector('#notifyView.open,#quickView.open'))
+      document.body.classList.remove('modal-open');
+    if(lastTrigger&&document.contains(lastTrigger))
+      lastTrigger.focus({preventScroll:true});
+  }
+  modal.addEventListener('click',e=>{
+    if(e.target===modal||e.target.closest('[data-cmp-close]')){closeCompare();return;}
+    const remove=e.target.closest('[data-cmp-remove]');
+    if(remove){
+      picked.delete(remove.dataset.cmpRemove);syncAll();
+      if(picked.size<2)closeCompare();else renderCompare();
+      return;
+    }
+    const buy=e.target.closest('[data-cmp-buy]');
+    if(buy){
+      const it=picked.get(buy.dataset.cmpBuy);if(!it)return;
+      closeCompare();
+      if(it.source.classList.contains('product-card'))
+        window.PrimeCart?.addFromCard(it.source);
+      else it.source.querySelector('[data-add-cart]')?.click();
+      return;
+    }
+    const notify=e.target.closest('[data-cmp-notify]');
+    if(notify){
+      const it=picked.get(notify.dataset.cmpNotify);if(!it)return;
+      // The notify dialog sits above this one; compare stays open under it.
+      it.source.querySelector('[data-notify]')?.click();
+    }
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&modal.classList.contains('open')
+       &&!document.querySelector('#notifyView.open'))closeCompare();
+  });
+  syncAll();
 })();
 </script>
 </body>
