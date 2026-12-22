@@ -6,8 +6,10 @@
 <meta name="theme-color" content="#1447c8" data-theme-color>
 <script>(function(){try{if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.setAttribute("data-theme","dark")}catch(e){}})();</script>
 <title>Home-1 | Prime Electronics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&display=swap">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap');
 :root{--font-head:"Montserrat","Alexandria",Arial,sans-serif;--font-body:"Inter","IBM Plex Sans Arabic",Arial,sans-serif}
 html[dir="rtl"]{--font-head:"Alexandria","Montserrat",Arial,sans-serif;--font-body:"IBM Plex Sans Arabic","Inter",Arial,sans-serif}
 button,input,select,textarea{font-family:inherit}
@@ -2885,6 +2887,20 @@ html[data-theme="dark"] .ac-tag.green{background:#123d28;color:#71f4cf}
 html[data-theme="dark"] .ac-icon-btn{background:#182035;border-color:#2d3b53;color:#99a5bb}
 html[data-theme="dark"] .ac-card-head .ac-head-link{color:#6f90ec}
 @media(max-width:767.98px){html[data-theme="dark"] .account-side nav a{background:#182035;border-color:#2d3b53}html[data-theme="dark"] .account-side nav a.active{border-color:#2e4a78;background:#11243b}}
+/* Typography: Alexandria/Montserrat headings (heavy), IBM Plex Sans Arabic/Inter body */
+body{font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,h5,h6,.logo{font-family:var(--font-head)!important}
+h1,h2{font-weight:800!important}
+h3,h4,h5,h6{font-weight:700!important}
+.logo{font-weight:900!important}
+.main-nav,.nav-toggle,.cat-btn,.btn,.tabs button,.pd-tabs button,.chips a,.drawer-links a,.account-side nav a{font-family:var(--font-head);font-weight:700}
+.price,.price strong,.pd-price,.pd-rel-price,.m-prod-price,.cmp-price,.cart-line-total{font-family:var(--font-body);font-variant-numeric:tabular-nums}
+button,input,select,textarea{font-family:inherit}
+html[dir="rtl"] body{font-family:"IBM Plex Sans Arabic","Inter",Arial,sans-serif;line-height:1.65}
+html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] h4,html[dir="rtl"] h5,html[dir="rtl"] h6{font-family:"Alexandria","IBM Plex Sans Arabic",Arial,sans-serif!important;letter-spacing:0;line-height:1.35}
+html[dir="rtl"] .main-nav,html[dir="rtl"] .nav-toggle,html[dir="rtl"] .cat-btn,html[dir="rtl"] .btn,html[dir="rtl"] .tabs button,html[dir="rtl"] .pd-tabs button,html[dir="rtl"] .chips a,html[dir="rtl"] .eyebrow{font-family:"Alexandria","IBM Plex Sans Arabic",Arial,sans-serif;letter-spacing:0}
+html[dir="rtl"] .logo{font-family:"Montserrat","Alexandria",Arial,sans-serif!important}
+.hero-promos h2,.promo-banners h2{font-size:20px;max-width:54%;overflow-wrap:break-word}
 </style>
 </head>
 <body>
