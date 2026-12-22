@@ -2862,6 +2862,108 @@ body.m-lock .m-to-top{opacity:0;visibility:hidden;pointer-events:none}
 .qv-media-col .qv-full-product:hover{text-decoration:underline;text-underline-offset:3px}
 .qv-media-col .qv-full-product:hover svg{transform:none}
 [dir="rtl"] .qv-media-col .qv-full-product svg{transform:none}
+
+/* Multi-variant / multi-product selection (Alibaba-style quantities).
+   One dialog lists every variant of the opened product with its own
+   quantity stepper, and the product picker at the top lets the shopper
+   keep adding other products without losing the quantities already set.
+   The footer stays pinned: selected total, WhatsApp inquiry, add all
+   to cart, and buy now. */
+.multi-open-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;border:1.5px dashed #93c5fd;background:#eff6ff;color:#1d4ed8;border-radius:999px;padding:.65rem 1.2rem;font-family:"Poppins",Arial,sans-serif;font-size:14px;font-weight:600;cursor:pointer}
+.multi-open-btn:hover{background:#dbeafe;border-color:#1d4ed8}
+.multi-open-btn:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.multi-open-btn svg{width:18px;height:18px;flex:0 0 auto}
+.qv-multi-open{width:100%;margin-top:.8rem}
+.pd-multi-open{margin:.2rem 0 1rem}
+.shop-toolbar .multi-open-btn{flex:0 0 auto}
+.m-multi-open{width:100%;margin-top:.65rem}
+[dir="rtl"] .multi-open-btn{font-family:"Alexandria","IBM Plex Sans Arabic",Arial,sans-serif}
+.multi-modal{z-index:460;padding:1rem}
+.multi-card{position:relative;display:flex;flex-direction:column;width:min(940px,100%);max-height:calc(100dvh - 2rem);background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(15,23,42,.28);overflow:hidden}
+.multi-head{padding:1.15rem 1.4rem .9rem;border-bottom:1px solid #e5e7eb;padding-inline-end:3.6rem}
+.multi-head h2{font-size:21px;font-weight:600;margin:0}
+.multi-head p{margin:.3rem 0 0;color:#6b7280}
+.multi-card>.close{position:absolute;top:.8rem;inset-inline-end:.8rem;float:none;z-index:3}
+.multi-picker{padding:.9rem 1.4rem;border-bottom:1px solid #eef2f7;background:#f8fafc}
+.multi-picker-head{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.multi-picker-head b{font-family:"Poppins",Arial,sans-serif;font-size:14px;font-weight:600}
+[dir="rtl"] .multi-picker-head b{font-family:"Alexandria","IBM Plex Sans Arabic",Arial,sans-serif}
+.multi-search{flex:1 1 220px;max-width:340px;margin-inline-start:auto;min-height:44px;border:1px solid #d1d5db;border-radius:999px;padding:.55rem 1rem;background:#fff;color:#111827}
+.multi-search:focus{outline:3px solid #bfdbfe;border-color:#1d4ed8}
+.multi-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.75rem;max-height:118px;overflow-y:auto;overscroll-behavior:contain;padding:.15rem}
+.multi-chip{position:relative;display:inline-flex;align-items:center;gap:.45rem;min-height:42px;border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:999px;padding:.35rem .8rem .35rem .4rem;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+[dir="rtl"] .multi-chip{padding:.35rem .4rem .35rem .8rem}
+.multi-chip img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#f3f4f6;flex:0 0 auto}
+.multi-chip small{color:#6b7280;font-weight:500}
+.multi-chip.active{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.multi-chip.active small{color:#bfdbfe}
+.multi-chip .multi-chip-count{display:grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#15803d;color:#fff;font-size:12px;font-weight:700}
+.multi-chip:focus-visible,.multi-step:focus-visible,.multi-clear:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.multi-body{overflow-y:auto;overscroll-behavior:contain;padding:1rem 1.4rem 1.2rem}
+.multi-current{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:.4rem}
+.multi-current h3{font-size:18px;font-weight:600;margin:0}
+.multi-current .multi-bundle-note{margin-inline-start:auto;color:#15803d;font-size:13px;font-weight:600}
+.multi-group{margin:1rem 0 .5rem;color:#4b5563;font-family:"Poppins",Arial,sans-serif;font-size:13px;font-weight:600;letter-spacing:.02em}
+[dir="rtl"] .multi-group{font-family:"Alexandria","IBM Plex Sans Arabic",Arial,sans-serif;letter-spacing:0}
+.multi-rows{display:grid;gap:.55rem}
+.multi-row{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:.9rem;align-items:center;border:1px solid #e5e7eb;border-radius:14px;padding:.65rem .8rem;background:#fff}
+.multi-row.is-selected{border-color:#1d4ed8;background:#eff6ff}
+.multi-row.is-out{opacity:.62;background:#f9fafb}
+.multi-row>img{width:58px;height:58px;border-radius:10px;object-fit:cover;background:#f3f4f6}
+.multi-row-main{min-width:0}
+.multi-row-main b{display:block;font-family:"Poppins",Arial,sans-serif;font-size:14.5px;font-weight:600;line-height:1.35;overflow-wrap:break-word}
+[dir="rtl"] .multi-row-main b{font-family:"Alexandria","IBM Plex Sans Arabic",Arial,sans-serif}
+.multi-row-meta{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.25rem;color:#6b7280;font-size:13px}
+.multi-row-meta .price strong{color:#1d4ed8}
+.multi-stock{display:inline-flex;align-items:center;gap:.35rem;font-weight:600;color:#15803d}
+.multi-stock i{width:8px;height:8px;border-radius:50%;background:#16a34a;flex:0 0 auto}
+.multi-stock.low{color:#b45309}.multi-stock.low i{background:#f59e0b}
+.multi-stock.out{color:#b91c1c}.multi-stock.out i{background:#dc2626}
+.multi-row-controls{display:flex;align-items:center;gap:.9rem}
+.multi-stepper{display:flex;align-items:center;border:1px solid #d1d5db;border-radius:999px;overflow:hidden;background:#fff}
+.multi-step{width:42px;height:44px;border:0;background:#f3f4f6;color:#111827;font-size:19px;cursor:pointer}
+.multi-step:disabled{opacity:.38;cursor:not-allowed}
+.multi-qty{width:52px;height:44px;border:0;text-align:center;font:inherit;font-weight:700;color:#111827;background:#fff}
+.multi-qty:focus{outline:2px solid #93c5fd;outline-offset:-2px}
+.multi-qty:disabled{color:#9ca3af;background:#f9fafb}
+.multi-line-total{min-width:96px;text-align:end;font-weight:700;color:#1d4ed8;white-space:nowrap}
+.multi-line-total small{display:block;color:#15803d;font-size:12px;font-weight:600}
+.multi-empty{border:1px dashed #d1d5db;border-radius:14px;padding:1.4rem;text-align:center;color:#6b7280}
+.multi-foot{border-top:1px solid #e5e7eb;background:#fff;padding:.95rem 1.4rem calc(.95rem + var(--safe-bottom,0px));display:flex;align-items:center;gap:1rem;flex-wrap:wrap;box-shadow:0 -10px 28px rgba(15,23,42,.07)}
+.multi-summary{min-width:170px;margin-inline-end:auto}
+.multi-summary small{display:block;color:#6b7280;font-weight:600}
+.multi-summary b{font-size:20px;color:#111827}
+.multi-summary .multi-save{display:block;color:#15803d;font-size:13px;font-weight:700}
+.multi-clear{border:0;background:none;color:#b91c1c;font:inherit;font-weight:600;cursor:pointer;min-height:44px;padding:.4rem .5rem}
+.multi-clear:disabled{opacity:.4;cursor:not-allowed}
+.multi-foot .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;font-weight:600}
+.multi-foot .btn svg{width:19px;height:19px;flex:0 0 auto}
+.multi-foot .btn:disabled,.multi-foot .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+.multi-whatsapp{background:#15803d;color:#fff}
+.multi-whatsapp:hover{background:#166534}
+@media(max-width:767.98px){
+.multi-modal{padding:8px;place-items:end center}
+.multi-card{max-height:calc(100dvh - 16px);border-radius:18px}
+.multi-head{padding:1rem 1rem .8rem;padding-inline-end:3.4rem}
+.multi-head h2{font-size:19px}
+.multi-picker{padding:.8rem 1rem}
+.multi-search{max-width:none;margin-inline-start:0}
+.multi-chips{max-height:104px}
+.multi-body{padding:.9rem 1rem 1.1rem}
+.multi-current .multi-bundle-note{margin-inline-start:0;width:100%}
+.multi-row{grid-template-columns:50px minmax(0,1fr);gap:.7rem;padding:.65rem}
+.multi-row>img{width:50px;height:50px}
+.multi-row-controls{grid-column:1/-1;justify-content:space-between;border-top:1px solid #eef2f7;padding-top:.6rem}
+.multi-line-total{min-width:0}
+.multi-foot{padding:.8rem 1rem calc(.8rem + var(--safe-bottom,0px));gap:.6rem}
+.multi-summary{flex:1 1 150px}
+.multi-clear{margin-inline-start:auto}
+.multi-foot .btn{flex:1 1 calc(50% - .3rem);padding-inline:.7rem}
+.multi-foot .multi-whatsapp{flex-basis:100%}
+.pd-multi-open{width:100%}
+.shop-toolbar .multi-open-btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){.multi-open-btn,.multi-chip{transition:none}}
 </style>
 </head>
 <body>
@@ -3915,6 +4017,7 @@ showPage(pageFromHash(), false);
     const qty=Math.max(1,Math.min(99,Number(item.qty)||1));
     const key=[item.title,item.price,item.variant||''].join('|');
     const existing=cart.get(key);
+    const before=existing?existing.qty:0;
     if(existing)existing.qty=Math.min(cartLineMax(existing),existing.qty+qty);
     else{
       const line={...item,key,qty,variant:item.variant||''};
@@ -3929,6 +4032,18 @@ showPage(pageFromHash(), false);
     }
     renderCart();
     if(open)openCart();
+    // How many actually landed, after the stock cap -- the multi-variant
+    // dialog uses it to report a selection the cart could only partly take.
+    return (cart.get(key)?.qty||0)-before;
+  }
+  // Several lines at once (the multi-variant dialog): each line still
+  // passes the same stock cap, but the drawer opens only once, at the end.
+  function addItems(items,open=true){
+    let added=0;
+    (items||[]).forEach(item=>{added+=addItem(item,false);});
+    renderCart();
+    if(open&&added>0)openCart();
+    return added;
   }
   function addFromCard(card,opts={}){
     if(!card||card.classList.contains('is-out-of-stock'))return false;
@@ -4014,7 +4129,8 @@ showPage(pageFromHash(), false);
     if(item){item.qty=Math.max(1,Math.min(cartLineMax(item),Number(input.value)||1));renderCart();}
   });
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();document.querySelectorAll('.filters.open').forEach(f=>f.classList.remove('open'));}});
-  window.PrimeCart={addFromCard,addItem,open:openCart,close:closeCart};
+  window.PrimeCart={addFromCard,addItem,addItems,open:openCart,close:closeCart,
+    lines:()=>[...cart.values()].map(l=>({...l}))};
   renderCart();
 
   // ---------- Shop / category / subcategory ----------
@@ -5996,6 +6112,40 @@ window.addEventListener('scroll',()=>{
         .replace('in this browser','في المتصفح ده').replace(' and ',' و')+
       ' أول ما سعر '+m[2]+' ينزل لـ '+m[3]+' أو أقل.']
   );
+  Object.assign(AR,{
+    "Select multiple variants":"اختر أكثر من نسخة",
+    "Select multiple products":"اختر أكثر من منتج",
+    "Select variants & products":"اختيار النسخ والمنتجات",
+    "Choose a quantity for each variant. You can add other products too.":
+      "حدد الكمية لكل نسخة، وتقدر تضيف منتجات تانية كمان.",
+    "Add another product":"ضيف منتج تاني",
+    "Search products":"ابحث عن منتج",
+    "Variants":"النسخ","Clear all":"امسح الكل",
+    "Send inquiry on WhatsApp":"أرسل استفسار واتساب",
+    "Add all to cart":"أضف الكل إلى السلة",
+    "Selected total":"إجمالي المختار",
+    "No items selected yet":"لسه ما اخترتش حاجة",
+    "Close variant selection":"اقفل اختيار النسخ",
+    "Quantity":"الكمية",
+    "3+ of the same variant save 10% · 5+ save 15%":
+      "3 أو أكتر من نفس النسخة خصم 10% · 5 أو أكتر خصم 15%",
+    "Smart Touch Switch":"مفتاح لمس ذكي"
+  });
+  PATTERNS.push(
+    [/^(\d+) items? · (\d+) variants?$/,
+      m=>m[1]+' '+plural(+m[1],'قطعة','قطع','قطعة')+' · '
+        +m[2]+' '+plural(+m[2],'نسخة','نسخ','نسخة')],
+    [/^(Wi-Fi|Zigbee|Matter|Z-Wave) · (White|Black)$/,
+      m=>({'Wi-Fi':'واي فاي','Zigbee':'زيجبي','Matter':'Matter','Z-Wave':'Z-Wave'})[m[1]]
+        +' · '+(m[2]==='White'?'أبيض':'أسود')],
+    [/^(Decrease quantity|Increase quantity|Quantity): (\d) Gang · (Wi-Fi|Zigbee|Matter|Z-Wave) · (White|Black)$/,
+      m=>({'Decrease quantity':'تقليل كمية','Increase quantity':'زيادة كمية','Quantity':'الكمية'})[m[1]]
+        +': '+m[2]+' خط · '+({'Wi-Fi':'واي فاي','Zigbee':'زيجبي','Matter':'Matter','Z-Wave':'Z-Wave'})[m[3]]
+        +' · '+(m[4]==='White'?'أبيض':'أسود')],
+    [/^Decrease quantity: (.+)$/,m=>'تقليل كمية: '+tr(m[1])],
+    [/^Increase quantity: (.+)$/,m=>'زيادة كمية: '+tr(m[1])],
+    [/^Quantity: (.+)$/,m=>'الكمية: '+tr(m[1])]
+  );
   // Prices are written in English as EGP; in Arabic the same price reads
   // with ج.م after the number, wherever the price sits in the sentence
   // ("EGP 26.00", "26.00 EGP", "Now EGP 26.00", "Save 7.80 EGP").
@@ -6153,6 +6303,7 @@ window.addEventListener('scroll',()=>{
     // The overlapping-cards mark from the reference screenshot, the same
     // drawing the desktop card's Similar Products icon already uses.
     similar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',
     price:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6.5 6 6 4-4 8 8"/><path d="M21 10.5v6h-6"/></svg>',
     bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>',
     bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 18 10h-6.5Z"/></svg>',
@@ -6624,6 +6775,7 @@ window.addEventListener('scroll',()=>{
       +'</div></div>'
       +'<button type="button" class="m-action m-blue" data-m-act="cart" data-m-buy></button>'
       +'<button type="button" class="m-action" data-m-act="quick">'+I.eye+'<span>Quick View</span></button>'
+      +'<button type="button" class="m-action" data-m-act="multi">'+I.layers+'<span>Select multiple variants</span></button>'
       +'<button type="button" class="m-action" data-m-act="compare">'+I.compare+'<span>Compare</span></button>'
       +'<button type="button" class="m-action" data-m-act="wishlist">'+I.heart+'<span>Add to wishlist</span></button>'
       +'<button type="button" class="m-action" data-m-act="price">'+I.price+'<span>'
@@ -6685,6 +6837,11 @@ window.addEventListener('scroll',()=>{
       compare:'[data-compare]',wishlist:'[data-wishlist]',price:'[data-price-alert]'};
     $$('[data-m-act]',box).forEach(b=>b.addEventListener('click',()=>{
       if(b.dataset.mAct==='similar'){openSimilar(card);return;}
+      if(b.dataset.mAct==='multi'){
+        closeSheets();
+        window.PrimeMultiSelect?.open(card,b);
+        return;
+      }
       closeSheets();
       // The card's own controls do the work, so cart, Quick View, compare
       // and wishlist behave exactly as they do on desktop.
@@ -8349,6 +8506,31 @@ window.addEventListener('scroll',()=>{
     sheetCard=sheetCfg?card:null;
     if(sheetCard)setTimeout(injectSheet,0);
   },true);
+
+  /* The multi-variant dialog reads every variant from this same table,
+     so its quantities, prices and stock caps can never drift from the
+     card, Quick View and product page. */
+  window.PrimeVariantCatalog=window.PrimeVariantCatalog||{};
+  PRODUCTS.forEach(cfg=>{
+    const variants=[];
+    ['Wi-Fi','Zigbee','Matter','Z-Wave'].forEach(conn=>{
+      ['White','Black'].forEach(color=>{
+        [1,2,3,4].forEach(gang=>{
+          const st={gang,conn,color};
+          variants.push({
+            id:cfg.title+'|'+key(st),title:cfg.title,
+            variant:labelOf(st),group:conn+' · '+color,
+            price:priceOf(st),stock:stockOf(cfg,st),
+            image:cfg.img[key(st)][0],
+            stockKey:cfg.title+'|'+key(st),bundle:true,
+            sku:cfg.sku+gang+'G-'+conn.toUpperCase().replace('-','')
+              +'-'+color.toUpperCase()
+          });
+        });
+      });
+    });
+    window.PrimeVariantCatalog[cfg.title]={title:cfg.title,variants};
+  });
 })();
 </script>
 
@@ -8478,7 +8660,532 @@ window.addEventListener('scroll',()=>{
     if(acc)window.PrimeCart?.addItem({title:acc.dataset.title,
       price:Number(acc.dataset.price),image:acc.dataset.image,qty:1});
   },true);
+  /* Same registry the switches publish, for the multi-variant dialog. */
+  window.PrimeVariantCatalog=window.PrimeVariantCatalog||{};
+  window.PrimeVariantCatalog['Yasmina Voice Assistant']={
+    title:'Yasmina Voice Assistant',
+    variants:[
+      {id:'Yasmina Voice Assistant|Black',title:'Yasmina Voice Assistant',
+       variant:'Black',group:'Color',price:199,stock:STOCK.Black,
+       image:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VlZjRmYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q5ZTZmNSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJib2R5IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMmEyZjM4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTAxMzE4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iNjYwIiBjeT0iMTIwIiByPSIxNTAiIGZpbGw9IiMxZDRlZDgiIG9wYWNpdHk9IjAuMDgiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI2OTAiIHI9IjEyMCIgZmlsbD0iIzBmOWQ2MyIgb3BhY2l0eT0iMC4wOCIvPjxlbGxpcHNlIGN4PSI0MDAiIGN5PSI2NDAiIHJ4PSIxODUiIHJ5PSIzNCIgZmlsbD0iIzBmMTcyYSIgb3BhY2l0eT0iMC4xNCIvPjxwYXRoIGQ9Ik0yNTUgMzAwYzAtNzAgNjUtMTE1IDE0NS0xMTVzMTQ1IDQ1IDE0NSAxMTV2MjUwYzAgNjItNjUgOTUtMTQ1IDk1cy0xNDUtMzMtMTQ1LTk1WiIgZmlsbD0idXJsKCNib2R5KSIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjMiLz48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMzAwIiByeD0iMTQ1IiByeT0iNDIiIGZpbGw9IiMxMDEzMTgiIG9wYWNpdHk9IjAuNTUiLz48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMjkyIiByeD0iMTA4IiByeT0iMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJmN2JmZiIgc3Ryb2tlLXdpZHRoPSI5IiBvcGFjaXR5PSIwLjkiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSI1ODUiIHI9IjkiIGZpbGw9IiMyZjdiZmYiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSI1ODUiIHI9IjE5IiBmaWxsPSIjMmY3YmZmIiBvcGFjaXR5PSIwLjIiLz48L3N2Zz4=',
+       stockKey:'Yasmina Voice Assistant|Black',sku:'YASMINA-BLACK'},
+      {id:'Yasmina Voice Assistant|White',title:'Yasmina Voice Assistant',
+       variant:'White',group:'Color',price:199,stock:STOCK.White,
+       image:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VlZjRmYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q5ZTZmNSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJib2R5IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZThlZGYzIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iNjYwIiBjeT0iMTIwIiByPSIxNTAiIGZpbGw9IiMxZDRlZDgiIG9wYWNpdHk9IjAuMDgiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI2OTAiIHI9IjEyMCIgZmlsbD0iIzBmOWQ2MyIgb3BhY2l0eT0iMC4wOCIvPjxlbGxpcHNlIGN4PSI0MDAiIGN5PSI2NDAiIHJ4PSIxODUiIHJ5PSIzNCIgZmlsbD0iIzBmMTcyYSIgb3BhY2l0eT0iMC4xNCIvPjxwYXRoIGQ9Ik0yNTUgMzAwYzAtNzAgNjUtMTE1IDE0NS0xMTVzMTQ1IDQ1IDE0NSAxMTV2MjUwYzAgNjItNjUgOTUtMTQ1IDk1cy0xNDUtMzMtMTQ1LTk1WiIgZmlsbD0idXJsKCNib2R5KSIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjMiLz48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMzAwIiByeD0iMTQ1IiByeT0iNDIiIGZpbGw9IiNlOGVkZjMiIG9wYWNpdHk9IjAuNTUiLz48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMjkyIiByeD0iMTA4IiByeT0iMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJmN2JmZiIgc3Ryb2tlLXdpZHRoPSI5IiBvcGFjaXR5PSIwLjkiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiM2NDc0OGIiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSI1ODUiIHI9IjkiIGZpbGw9IiMyZjdiZmYiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSI1ODUiIHI9IjE5IiBmaWxsPSIjMmY3YmZmIiBvcGFjaXR5PSIwLjIiLz48L3N2Zz4=',
+       stockKey:'Yasmina Voice Assistant|White',sku:'YASMINA-WHITE'},
+      {id:'Yasmina Voice Assistant|Gray',title:'Yasmina Voice Assistant',
+       variant:'Gray',group:'Color',price:199,stock:STOCK.Gray,
+       image:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VlZjRmYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q5ZTZmNSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJib2R5IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOWFhNWI1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmI3Njg2Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iNjYwIiBjeT0iMTIwIiByPSIxNTAiIGZpbGw9IiMxZDRlZDgiIG9wYWNpdHk9IjAuMDgiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI2OTAiIHI9IjEyMCIgZmlsbD0iIzBmOWQ2MyIgb3BhY2l0eT0iMC4wOCIvPjxlbGxpcHNlIGN4PSI0MDAiIGN5PSI2NDAiIHJ4PSIxODUiIHJ5PSIzNCIgZmlsbD0iIzBmMTcyYSIgb3BhY2l0eT0iMC4xNCIvPjxwYXRoIGQ9Ik0yNTUgMzAwYzAtNzAgNjUtMTE1IDE0NS0xMTVzMTQ1IDQ1IDE0NSAxMTV2MjUwYzAgNjItNjUgOTUtMTQ1IDk1cy0xNDUtMzMtMTQ1LTk1WiIgZmlsbD0idXJsKCNib2R5KSIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjMiLz48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMzAwIiByeD0iMTQ1IiByeT0iNDIiIGZpbGw9IiM2Yjc2ODYiIG9wYWNpdHk9IjAuNTUiLz48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMjkyIiByeD0iMTA4IiByeT0iMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJmN2JmZiIgc3Ryb2tlLXdpZHRoPSI5IiBvcGFjaXR5PSIwLjkiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSI1ODUiIHI9IjkiIGZpbGw9IiMyZjdiZmYiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSI1ODUiIHI9IjE5IiBmaWxsPSIjMmY3YmZmIiBvcGFjaXR5PSIwLjIiLz48L3N2Zz4=',
+       stockKey:'Yasmina Voice Assistant|Gray',sku:'YASMINA-GRAY'},
+      {id:'Yasmina Voice Assistant|Blue',title:'Yasmina Voice Assistant',
+       variant:'Blue',group:'Color',price:199,stock:STOCK.Blue,
+       image:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2VlZjRmYiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Q5ZTZmNSIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJib2R5IiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2I2ZmM0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMWU0MzkwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjYmcpIi8+PGNpcmNsZSBjeD0iNjYwIiBjeT0iMTIwIiByPSIxNTAiIGZpbGw9IiMxZDRlZDgiIG9wYWNpdHk9IjAuMDgiLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI2OTAiIHI9IjEyMCIgZmlsbD0iIzBmOWQ2MyIgb3BhY2l0eT0iMC4wOCIvPjxlbGxpcHNlIGN4PSI0MDAiIGN5PSI2NDAiIHJ4PSIxODUiIHJ5PSIzNCIgZmlsbD0iIzBmMTcyYSIgb3BhY2l0eT0iMC4xNCIvPjxwYXRoIGQ9Ik0yNTUgMzAwYzAtNzAgNjUtMTE1IDE0NS0xMTVzMTQ1IDQ1IDE0NSAxMTV2MjUwYzAgNjItNjUgOTUtMTQ1IDk1cy0xNDUtMzMtMTQ1LTk1WiIgZmlsbD0idXJsKCNib2R5KSIgc3Ryb2tlPSIjY2JkNWUxIiBzdHJva2Utd2lkdGg9IjMiLz48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMzAwIiByeD0iMTQ1IiByeT0iNDIiIGZpbGw9IiMxZTQzOTAiIG9wYWNpdHk9IjAuNTUiLz48ZWxsaXBzZSBjeD0iNDAwIiBjeT0iMjkyIiByeD0iMTA4IiByeT0iMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzJmN2JmZiIgc3Ryb2tlLXdpZHRoPSI5IiBvcGFjaXR5PSIwLjkiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSIzMzAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSIzNjgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI0MDYiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI0NDQiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI0ODIiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI1MjAiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzMzgiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSIzNzYiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MTQiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0NTIiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0OTAiIGN5PSI1NTgiIHI9IjUiIGZpbGw9IiNmOGZhZmMiIG9wYWNpdHk9IjAuMTYiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSI1ODUiIHI9IjkiIGZpbGw9IiMyZjdiZmYiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSI1ODUiIHI9IjE5IiBmaWxsPSIjMmY3YmZmIiBvcGFjaXR5PSIwLjIiLz48L3N2Zz4=',
+       stockKey:'Yasmina Voice Assistant|Blue',sku:'YASMINA-BLUE'}
+    ]
+  };
   setColor('Black',false);
+})();
+</script>
+<script>
+/* ---- Select multiple variants / products, Alibaba-style ----
+   Every variant of the opened product gets its own quantity stepper,
+   capped by that variant's stock (and by what is already in the cart).
+   The picker at the top switches product without losing quantities, so
+   one selection can span several products. The pinned footer totals
+   everything selected and offers the three ways out the shopper asked
+   for: a WhatsApp inquiry with the selection written into the message,
+   add all to cart, or buy now straight to the cart page. Switch
+   variants keep their bundle saving (3+ of one variant 10%, 5+ 15%),
+   charged in the cart exactly as the total here shows. */
+(function(){
+  /* Store WhatsApp number, digits only with country code (for example
+     2010xxxxxxxx). The preview has no confirmed store number yet, so
+     while this is empty the inquiry button opens WhatsApp's share
+     screen with the message ready and the shopper picks the chat. */
+  const WHATSAPP_NUMBER='';
+  const esc=t=>String(t??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
+  const money=n=>'EGP '+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const parsePrice=t=>parseFloat(String(t||'').replace(/[^0-9.]/g,''))||0;
+  const LAYERS='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>';
+  const CART='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>';
+  const BOLT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 18 10h-6.5Z"/></svg>';
+  const WHATSAPP='<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.8a9.2 9.2 0 0 0-7.9 13.9L2.8 21.2l4.6-1.2A9.2 9.2 0 1 0 12 2.8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path transform="translate(5.4 5.4) scale(.55)" fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>';
+
+  const modal=document.createElement('div');
+  modal.className='modal multi-modal';
+  modal.id='multiSelect';
+  modal.setAttribute('role','dialog');
+  modal.setAttribute('aria-modal','true');
+  modal.setAttribute('aria-labelledby','multiSelectTitle');
+  modal.innerHTML=
+    '<div class="multi-card">'
+    +'<button type="button" class="close" data-multi-close aria-label="Close variant selection">×</button>'
+    +'<div class="multi-head"><h2 id="multiSelectTitle">Select variants &amp; products</h2>'
+    +'<p>Choose a quantity for each variant. You can add other products too.</p></div>'
+    +'<div class="multi-picker"><div class="multi-picker-head"><b>Add another product</b>'
+    +'<input type="search" class="multi-search" data-multi-search placeholder="Search products" aria-label="Search products"></div>'
+    +'<div class="multi-chips" data-multi-chips role="group" aria-label="Add another product"></div></div>'
+    +'<div class="multi-body" data-multi-body></div>'
+    +'<div class="multi-foot"><div class="multi-summary" aria-live="polite">'
+    +'<small data-multi-summary-label>No items selected yet</small>'
+    +'<b data-multi-total>'+money(0)+'</b>'
+    +'<span class="multi-save" data-multi-save hidden></span></div>'
+    +'<button type="button" class="multi-clear" data-multi-clear disabled>Clear all</button>'
+    +'<a class="btn multi-whatsapp" data-multi-whatsapp href="#" target="_blank" rel="noopener" aria-disabled="true">'
+    +WHATSAPP+'<span>Send inquiry on WhatsApp</span></a>'
+    +'<button type="button" class="btn outline" data-multi-add disabled>'+CART+'<span>Add all to cart</span></button>'
+    +'<button type="button" class="btn" data-multi-buy disabled>'+BOLT+'<span>Buy Now</span></button>'
+    +'</div></div>';
+  document.body.appendChild(modal);
+  const bodyEl=modal.querySelector('[data-multi-body]');
+  const chipsEl=modal.querySelector('[data-multi-chips]');
+  const searchEl=modal.querySelector('[data-multi-search]');
+  const summaryLabel=modal.querySelector('[data-multi-summary-label]');
+  const totalEl=modal.querySelector('[data-multi-total]');
+  const saveEl=modal.querySelector('[data-multi-save]');
+  const clearBtn=modal.querySelector('[data-multi-clear]');
+  const whatsappBtn=modal.querySelector('[data-multi-whatsapp]');
+  const addBtn=modal.querySelector('[data-multi-add]');
+  const buyBtn=modal.querySelector('[data-multi-buy]');
+
+  let products=[],productById=new Map(),variantById=new Map();
+  let activeProductId=null,lastTrigger=null,lastQuickCard=null;
+  const selections=new Map(); // variant id -> quantity
+
+  function productFromCard(card){
+    const title=card._p?.title||card.querySelector('h3')?.textContent.trim()||'Product';
+    const registered=window.PrimeVariantCatalog?.[title];
+    if(registered&&(card.hasAttribute('data-switch-card')
+      ||card.hasAttribute('data-switch-us-card')
+      ||card.hasAttribute('data-yasmina-card'))){
+      const variants=registered.variants.map(v=>({...v}));
+      return {id:title,title,image:variants[0]?.image||'',
+        price:Math.min(...variants.map(v=>v.price)),variants};
+    }
+    const price=card._p?.price??parsePrice(card.querySelector('.price strong')?.textContent);
+    const stock=Number.isFinite(card._p?.stock)?card._p.stock:99;
+    const stockKey=card._p?.stockKey||title+'|'+price;
+    const outColors=card._p?.outColors||[];
+    const swatches=[...card.querySelectorAll('.swatch')];
+    const variants=swatches.length?swatches.map(b=>{
+      const color=b.dataset.colorName||'';
+      return {id:stockKey+'|'+color,title,variant:color,group:'Color',
+        price,stock:outColors.includes(color)||b.dataset.colorOut?0:stock,
+        image:b.dataset.image||card.querySelector('.img-primary')?.getAttribute('src')||'',
+        stockKey};
+    }):[{id:stockKey,title,variant:'',group:'',price,stock,
+      image:card.querySelector('.img-primary')?.getAttribute('src')||'',stockKey}];
+    return {id:stockKey,title,
+      image:card.querySelector('.img-primary')?.getAttribute('src')||variants[0]?.image||'',
+      price,variants};
+  }
+  function productFromPage(page){
+    const title=page.querySelector('.product-info h1,h1')?.textContent.trim()||'Product';
+    const registered=window.PrimeVariantCatalog?.[title];
+    if(registered){
+      const variants=registered.variants.map(v=>({...v}));
+      return {id:title,title,image:variants[0]?.image||'',
+        price:Math.min(...variants.map(v=>v.price)),variants};
+    }
+    const tier=page.querySelector('.pd-tier');
+    const price=tier?Number(tier.dataset.tierPrice)
+      :parsePrice(page.querySelector('[data-pd-price]')?.textContent);
+    const stockKey=title+'|detail';
+    const colors=[...page.querySelectorAll('[data-pd-color]')];
+    const storages=[...page.querySelectorAll('button')]
+      .filter(b=>!b.hasAttribute('data-tier-qty')
+        &&/\b(GB|TB)\b/.test(b.textContent)&&b.textContent.trim().length<24)
+      .map(b=>b.textContent.trim());
+    const uniqueStorages=[...new Set(storages)];
+    const variants=[];
+    (uniqueStorages.length?uniqueStorages:['']).forEach(storage=>{
+      colors.forEach(b=>{
+        const color=b.dataset.pdColor||'';
+        const label=[storage,color].filter(Boolean).join(' • ');
+        variants.push({id:stockKey+'|'+label,title,variant:label,
+          group:storage||'Color',price,stock:b.dataset.colorOut?0:99,
+          image:b.dataset.image||page.querySelector('.main-image')?.getAttribute('src')||'',
+          stockKey});
+      });
+    });
+    if(!variants.length)variants.push({id:stockKey,title,variant:'',group:'',
+      price,stock:99,image:page.querySelector('.main-image')?.getAttribute('src')||'',stockKey});
+    return {id:stockKey,title,image:variants[0]?.image||'',price,variants};
+  }
+  function buildCatalog(){
+    products=[];productById=new Map();variantById=new Map();
+    const add=p=>{
+      if(!p||productById.has(p.id))return productById.get(p?.id);
+      products.push(p);productById.set(p.id,p);
+      p.variants.forEach(v=>variantById.set(v.id,v));
+      return p;
+    };
+    document.querySelectorAll('[data-page="shop"] .product-card')
+      .forEach(card=>add(productFromCard(card)));
+    ['product','product-iphone'].forEach(name=>{
+      const page=document.querySelector('[data-page="'+name+'"]');
+      if(page)add(productFromPage(page));
+    });
+    return add;
+  }
+
+  const qtyOf=id=>selections.get(id)||0;
+  const cartQtyFor=stockKey=>(window.PrimeCart?.lines()||[])
+    .filter(l=>l.stockKey===stockKey).reduce((t,l)=>t+l.qty,0);
+  /* Room left for one variant: its stock, minus what the cart already
+     holds under the same stock key, minus quantities picked here for
+     sibling variants that share that stock (a generic product's
+     colours). Sold-out variants have no room at all. */
+  function maxFor(v){
+    if(!v||v.stock<=0)return 0;
+    const siblings=[...selections.entries()]
+      .filter(([id])=>id!==v.id&&variantById.get(id)?.stockKey===v.stockKey)
+      .reduce((t,[,q])=>t+q,0);
+    return Math.max(0,Math.min(99,v.stock-cartQtyFor(v.stockKey)-siblings));
+  }
+  const discountRate=(v,qty)=>v.bundle?(qty>=5?.15:qty>=3?.10:0):0;
+  const unitPrice=(v,qty)=>v.price*(1-discountRate(v,qty));
+  function selectedLines(){
+    const lines=[];
+    products.forEach(p=>p.variants.forEach(v=>{
+      const qty=qtyOf(v.id);
+      if(qty>0)lines.push({product:p,variant:v,qty,
+        unit:unitPrice(v,qty),total:unitPrice(v,qty)*qty,
+        saving:v.price*qty-unitPrice(v,qty)*qty});
+    }));
+    return lines;
+  }
+
+  function renderChips(){
+    const q=(searchEl.value||'').trim().toLowerCase();
+    const shown=products.filter(p=>!q||p.title.toLowerCase().includes(q)
+      ||(AR_TITLE[p.title]||'').includes(q));
+    chipsEl.innerHTML=shown.length?shown.map(p=>{
+      const count=p.variants.reduce((t,v)=>t+qtyOf(v.id),0);
+      return '<button type="button" class="multi-chip'+(p.id===activeProductId?' active':'')
+        +'" data-multi-product="'+esc(p.id)+'" aria-pressed="'+String(p.id===activeProductId)+'">'
+        +(p.image?'<img src="'+esc(p.image)+'" alt="" loading="lazy" decoding="async">':'')
+        +'<span>'+esc(p.title)+' <small>'+money(p.price)+'</small></span>'
+        +(count?'<span class="multi-chip-count" data-multi-chip-count>'+count+'</span>':'')
+        +'</button>';
+    }).join(''):'<span class="multi-empty">No items selected yet</span>';
+  }
+  function stockLabel(v,qty){
+    const available=maxFor(v);
+    if(v.stock<=0||available<=0)return {cls:'out',text:'Out of stock'};
+    if(available<5)return {cls:'low',text:'Only '+available+' left'};
+    return {cls:'',text:'In stock'};
+  }
+  function rowHTML(v){
+    const qty=qtyOf(v.id),max=maxFor(v),out=v.stock<=0||(max<=0&&qty<=0);
+    const stock=stockLabel(v,qty),unit=unitPrice(v,qty);
+    const label=v.variant||v.title;
+    return '<article class="multi-row'+(qty?' is-selected':'')+(out?' is-out':'')
+      +'" data-multi-row="'+esc(v.id)+'">'
+      +(v.image?'<img src="'+esc(v.image)+'" alt="" loading="lazy" decoding="async">':'<span></span>')
+      +'<div class="multi-row-main"><b>'+esc(label)+'</b>'
+      +'<div class="multi-row-meta"><span class="price"><strong data-multi-unit>'+money(unit)+'</strong>'
+      +(unit<v.price?'<del>'+money(v.price)+'</del>':'')+'</span>'
+      +'<span class="multi-stock '+stock.cls+'" data-multi-stock><i></i><span>'+stock.text+'</span></span>'
+      +'</div></div>'
+      +'<div class="multi-row-controls"><div class="multi-stepper">'
+      +'<button type="button" class="multi-step" data-multi-step="-1" aria-label="Decrease quantity: '+esc(label)+'"'
+      +(qty<=0?' disabled':'')+'>−</button>'
+      +'<input class="multi-qty" data-multi-qty inputmode="numeric" value="'+qty+'" min="0" max="'+max
+      +'" aria-label="Quantity: '+esc(label)+'"'+(out?' disabled':'')+'>'
+      +'<button type="button" class="multi-step" data-multi-step="1" aria-label="Increase quantity: '+esc(label)+'"'
+      +(qty>=max?' disabled':'')+'>+</button></div>'
+      +'<span class="multi-line-total" data-multi-line-total>'+money(unit*qty)
+      +(qty&&unit<v.price?'<small>Save '+money(v.price*qty-unit*qty)+'</small>':'')
+      +'</span></div></article>';
+  }
+  function renderRows(){
+    const p=productById.get(activeProductId);
+    if(!p){bodyEl.innerHTML='';return;}
+    let html='<div class="multi-current"><h3>'+esc(p.title)+'</h3>'
+      +(p.variants.some(v=>v.bundle)
+        ?'<span class="multi-bundle-note">3+ of the same variant save 10% · 5+ save 15%</span>':'')
+      +'</div>';
+    let group=null;
+    p.variants.forEach(v=>{
+      if(v.group&&v.group!==group){
+        if(group!==null)html+='</div>';
+        group=v.group;
+        html+='<p class="multi-group">'+esc(group)+'</p><div class="multi-rows">';
+      }else if(group===null){
+        group='';
+        html+='<div class="multi-rows">';
+      }
+      html+=rowHTML(v);
+    });
+    html+='</div>';
+    bodyEl.innerHTML=html;
+  }
+  function updateRow(v){
+    const row=bodyEl.querySelector('[data-multi-row="'+CSS.escape(v.id)+'"]');
+    if(!row)return;
+    const qty=qtyOf(v.id),max=maxFor(v),out=v.stock<=0||(max<=0&&qty<=0);
+    const unit=unitPrice(v,qty),stock=stockLabel(v,qty);
+    row.classList.toggle('is-selected',qty>0);
+    row.classList.toggle('is-out',out);
+    const input=row.querySelector('[data-multi-qty]');
+    if(input){input.value=qty;input.max=max;input.disabled=out;}
+    const minus=row.querySelector('[data-multi-step="-1"]');
+    const plus=row.querySelector('[data-multi-step="1"]');
+    if(minus)minus.disabled=qty<=0;
+    if(plus)plus.disabled=qty>=max;
+    const unitEl=row.querySelector('[data-multi-unit]');
+    if(unitEl){
+      unitEl.textContent=money(unit);
+      let del=unitEl.parentElement.querySelector('del');
+      if(unit<v.price){
+        if(!del){del=document.createElement('del');unitEl.after(del);}
+        del.textContent=money(v.price);
+      }else if(del)del.remove();
+    }
+    const stockEl=row.querySelector('[data-multi-stock]');
+    if(stockEl){
+      stockEl.className='multi-stock '+stock.cls;
+      const span=stockEl.querySelector('span');
+      if(span)span.textContent=stock.text;
+    }
+    const lineEl=row.querySelector('[data-multi-line-total]');
+    if(lineEl)lineEl.innerHTML=money(unit*qty)
+      +(qty&&unit<v.price?'<small>Save '+money(v.price*qty-unit*qty)+'</small>':'');
+  }
+  function updateActiveRows(){
+    const p=productById.get(activeProductId);
+    p?.variants.forEach(updateRow);
+  }
+
+  const AR_TITLE={
+    'Smart Touch Switch':'مفتاح لمس ذكي',
+    'Smart Touch Switch (US Standard)':'مفتاح لمس ذكي (US Standard)',
+    'Yasmina Voice Assistant':'المساعد الصوتي ياسمينا'
+  };
+  const AR_COLOR={White:'أبيض',Black:'أسود',Gray:'رمادي',Blue:'أزرق',
+    Silver:'فضي',Gold:'ذهبي',Red:'أحمر',Green:'أخضر',Orange:'برتقالي',
+    Purple:'بنفسجي',Navy:'كحلي',Pink:'وردي',Yellow:'أصفر'};
+  function variantAr(label){
+    const m=String(label||'').match(/^(\d) Gang · (Wi-Fi|Zigbee|Matter|Z-Wave) · (White|Black)$/);
+    if(m)return m[1]+' خط · '+({'Wi-Fi':'واي فاي','Zigbee':'زيجبي','Matter':'Matter','Z-Wave':'Z-Wave'})[m[2]]
+      +' · '+AR_COLOR[m[3]];
+    return String(label||'').split(' • ')
+      .map(part=>AR_COLOR[part]||part).join(' • ');
+  }
+  function inquiryMessage(lines,total){
+    const ar=document.documentElement.lang==='ar';
+    const fmt=n=>Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    if(ar){
+      return 'مرحبًا، عاوز أستفسر عن المنتجات دي:\n'
+        +lines.map(l=>'• '+(AR_TITLE[l.variant.title]||l.variant.title)
+          +(l.variant.variant?' — '+variantAr(l.variant.variant):'')
+          +' × '+l.qty+' — '+fmt(l.total)+' ج.م').join('\n')
+        +'\nالإجمالي: '+fmt(total)+' ج.م'
+        +'\nمن فضلكم أكدوا التوفر والتوصيل.';
+    }
+    return "Hello, I'd like to inquire about these products:\n"
+      +lines.map(l=>'• '+l.variant.title
+        +(l.variant.variant?' — '+l.variant.variant:'')
+        +' × '+l.qty+' — '+money(l.total)).join('\n')
+      +'\nTotal: '+money(total)
+      +'\nPlease confirm availability and delivery.';
+  }
+  function updateSummary(){
+    const lines=selectedLines();
+    const items=lines.reduce((t,l)=>t+l.qty,0);
+    const total=lines.reduce((t,l)=>t+l.total,0);
+    const saving=lines.reduce((t,l)=>t+l.saving,0);
+    summaryLabel.textContent=items
+      ?items+(items===1?' item':' items')+' · '+lines.length
+        +(lines.length===1?' variant':' variants')
+      :'No items selected yet';
+    totalEl.textContent=money(total);
+    saveEl.hidden=saving<=0;
+    if(saving>0)saveEl.textContent='Save '+money(saving);
+    clearBtn.disabled=!items;
+    addBtn.disabled=!items;
+    buyBtn.disabled=!items;
+    whatsappBtn.setAttribute('aria-disabled',String(!items));
+    whatsappBtn.href=items
+      ?(WHATSAPP_NUMBER
+        ?'https://wa.me/'+WHATSAPP_NUMBER+'?text='
+        :'https://api.whatsapp.com/send?text=')
+        +encodeURIComponent(inquiryMessage(lines,total))
+      :'#';
+    renderChips();
+  }
+  function setQty(v,qty){
+    const next=Math.max(0,Math.min(maxFor(v),Math.floor(Number(qty)||0)));
+    if(next>0)selections.set(v.id,next);else selections.delete(v.id);
+    updateActiveRows();
+    updateSummary();
+  }
+
+  function open(source,trigger,opts={}){
+    const add=buildCatalog();
+    /* A selection kept from last time may no longer fit if the cart
+       has since taken some of that stock. */
+    [...selections.entries()].forEach(([id,qty])=>{
+      const v=variantById.get(id);
+      const next=v?Math.min(qty,maxFor(v)):0;
+      if(next>0)selections.set(id,next);else selections.delete(id);
+    });
+    let product=null,preselect=null;
+    if(source?.classList?.contains('product-card')){
+      product=add(productFromCard(source));
+      const label=source.dataset.variantLabel
+        ||source.dataset.selectedColor
+        ||source.querySelector('.swatch.active')?.dataset.colorName||'';
+      preselect=product?.variants.find(v=>v.variant===label)
+        ||product?.variants.find(v=>v.variant===source.dataset.selectedColor);
+    }else if(source?.hasAttribute?.('data-page')){
+      product=add(productFromPage(source));
+      let label=source.dataset.variantLabel||'';
+      if(!label){
+        const storage=[...source.querySelectorAll('button')]
+          .find(b=>b.classList.contains('active')&&/\b(GB|TB)\b/.test(b.textContent))
+          ?.textContent.trim()||'';
+        const color=source.querySelector('[data-pd-color-name]')?.textContent.trim()||'';
+        label=[storage,color].filter(Boolean).join(' • ');
+      }
+      preselect=product?.variants.find(v=>v.variant===label);
+    }else if(typeof source==='string'){
+      product=productById.get(source)||null;
+    }
+    if(!product)product=products.find(p=>p.variants.some(v=>v.stock>0))||products[0];
+    if(!product)return;
+    activeProductId=product.id;
+    lastTrigger=trigger||document.activeElement;
+    searchEl.value='';
+    if(preselect&&preselect.stock>0){
+      const wanted=Math.max(1,Number(opts.qty)||1);
+      const next=Math.min(maxFor(preselect),Math.max(qtyOf(preselect.id),wanted));
+      if(next>0)selections.set(preselect.id,next);
+    }
+    renderRows();
+    updateSummary();
+    modal.classList.add('open');
+    document.body.classList.add('modal-open');
+    modal.querySelector('[data-multi-close]')?.focus({preventScroll:true});
+  }
+  function close(returnFocus=true){
+    if(!modal.classList.contains('open'))return;
+    modal.classList.remove('open');
+    if(!document.querySelector('#quickView.open,#notifyView.open'))
+      document.body.classList.remove('modal-open');
+    if(returnFocus&&lastTrigger&&document.contains(lastTrigger)
+      &&lastTrigger.offsetParent!==null)
+      lastTrigger.focus({preventScroll:true});
+  }
+  function addSelected(mode){
+    const lines=selectedLines();
+    if(!lines.length)return;
+    const items=lines.map(l=>({
+      title:l.variant.title,price:l.unit,image:l.variant.image,
+      variant:l.variant.variant,stockKey:l.variant.stockKey,
+      stock:l.variant.stock,qty:l.qty
+    }));
+    selections.clear();
+    close(false);
+    window.PrimeCart?.addItems(items,mode==='cart');
+    if(mode==='buy')location.hash='#/cart';
+  }
+
+  modal.querySelector('[data-multi-close]').addEventListener('click',()=>close());
+  modal.addEventListener('click',e=>{if(e.target===modal)close();});
+  document.addEventListener('keydown',e=>{
+    if(!modal.classList.contains('open'))return;
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();}
+    if(e.key==='Tab'){
+      const focusable=[...modal.querySelectorAll(
+        'button:not(:disabled),input:not(:disabled),a[href]')]
+        .filter(el=>el.offsetParent!==null);
+      if(!focusable.length)return;
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  },true);
+  window.addEventListener('hashchange',()=>close(false));
+  searchEl.addEventListener('input',renderChips);
+  chipsEl.addEventListener('click',e=>{
+    const chip=e.target.closest('[data-multi-product]');
+    if(!chip)return;
+    activeProductId=chip.dataset.multiProduct;
+    renderRows();
+    renderChips();
+    bodyEl.scrollTop=0;
+  });
+  bodyEl.addEventListener('click',e=>{
+    const step=e.target.closest('[data-multi-step]');
+    if(!step||step.disabled)return;
+    const row=step.closest('[data-multi-row]');
+    const v=variantById.get(row?.dataset.multiRow);
+    if(v)setQty(v,qtyOf(v.id)+Number(step.dataset.multiStep));
+  });
+  bodyEl.addEventListener('change',e=>{
+    const input=e.target.closest('[data-multi-qty]');
+    if(!input)return;
+    const v=variantById.get(input.closest('[data-multi-row]')?.dataset.multiRow);
+    if(v)setQty(v,input.value);
+  });
+  clearBtn.addEventListener('click',()=>{
+    selections.clear();
+    updateActiveRows();
+    updateSummary();
+  });
+  whatsappBtn.addEventListener('click',e=>{
+    if(whatsappBtn.getAttribute('aria-disabled')==='true')e.preventDefault();
+  });
+  addBtn.addEventListener('click',()=>addSelected('cart'));
+  buyBtn.addEventListener('click',()=>addSelected('buy'));
+  new MutationObserver(()=>{if(modal.classList.contains('open'))updateSummary();})
+    .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+
+  /* Entry points: Quick View, every product page, and the shop
+     toolbars. The phone product menu gets its own action row. */
+  const openButton=(label,cls)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.className='multi-open-btn '+cls;
+    b.innerHTML=LAYERS+'<span>'+label+'</span>';
+    return b;
+  };
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest?.('[data-quick-view]');
+    if(btn)lastQuickCard=btn.closest('.product-card');
+  },true);
+  const qvActions=document.querySelector('#quickView .qv-actions');
+  if(qvActions){
+    const b=openButton('Select multiple variants','qv-multi-open');
+    qvActions.after(b);
+    b.addEventListener('click',()=>{
+      const qty=document.querySelector('#quickView .qv-actions .qty input')?.value;
+      open(lastQuickCard,b,{qty});
+    });
+  }
+  document.querySelectorAll('.pd-page .pd-buy').forEach(buyRow=>{
+    const page=buyRow.closest('[data-page]');
+    const b=openButton('Select multiple variants','pd-multi-open');
+    buyRow.after(b);
+    b.addEventListener('click',()=>{
+      open(page,b,{qty:buyRow.querySelector('.qty input')?.value});
+    });
+  });
+  document.querySelectorAll('.shop-toolbar').forEach(toolbar=>{
+    const b=openButton('Select multiple products','');
+    toolbar.appendChild(b);
+    b.addEventListener('click',()=>open(null,b));
+  });
+  /* Phones hide the desktop toolbar behind their own shop head, so the
+     same entry point is repeated there, full width under the tools. */
+  document.querySelectorAll('.m-shop-head').forEach(head=>{
+    const b=openButton('Select multiple products','m-multi-open');
+    head.appendChild(b);
+    b.addEventListener('click',()=>open(null,b));
+  });
+  window.PrimeMultiSelect={open,close};
 })();
 </script>
 </body>
