@@ -3344,29 +3344,69 @@ html[data-theme="dark"] .cmp-clear{background:#22314d;color:#e9eff8}
 html[data-theme="dark"] .cmp-clear:hover{background:#2d3b53;color:#fff}
 @media(max-width:1099.98px){.cmp-tray-hint{display:none}}
 @media(max-width:767.98px){
- /* Above the phone bottom nav: products in one row, actions under them. */
+ /* Above the phone bottom nav. Each product gets its own equal column
+    with the picture on top, the name over two lines and the full
+    price under it, so four products stay readable instead of being
+    squeezed into one truncated line. Actions sit under the products. */
  .cmp-tray{bottom:calc(71px + var(--safe-bottom))}
- .cmp-tray-in{width:calc(100% - 24px);flex-direction:column;min-height:0;
-  padding:.5rem 0;gap:.5rem}
- .cmp-tray-items{min-height:54px}
- .cmp-item{max-width:none;gap:.45rem;padding:.35rem .55rem}
- .cmp-item:first-child{padding-inline-start:.1rem}
- .cmp-item img{width:34px;height:34px}
- .cmp-item-name{font-size:12px;padding-inline-end:16px}
- .cmp-item-price{font-size:11.5px}
+ .cmp-tray-in{width:calc(100% - 20px);flex-direction:column;min-height:0;
+  padding:.55rem 0;gap:.55rem}
+ .cmp-tray-items{display:grid;grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);min-height:0}
+ .cmp-item{flex-direction:column;align-items:center;text-align:center;
+  justify-self:center;width:100%;max-width:210px;gap:.3rem;
+  padding:.1rem .3rem .05rem}
+ .cmp-item:first-child{padding-inline-start:.3rem}
+ .cmp-item img{width:40px;height:40px;border-radius:8px}
+ .cmp-item-text{width:100%}
+ .cmp-item-name{display:-webkit-box;-webkit-box-orient:vertical;
+  -webkit-line-clamp:2;white-space:normal;overflow:hidden;
+  height:29.9px;font-size:11.5px;line-height:1.3;padding-inline-end:0}
+ .cmp-item-prices{justify-content:center}
+ .cmp-item-price{font-size:11px;line-height:1.25;letter-spacing:-.2px}
  .cmp-item-old{display:none}
- .cmp-item>button{position:absolute;top:2px;inset-inline-end:2px;
-  width:22px;height:22px;font-size:14px}
- .cmp-tray-actions{margin-inline-start:0;padding-inline-start:0}
- .cmp-open{flex:1 1 auto;justify-content:center}
+ .cmp-item>button{position:absolute;top:-2px;inset-inline-end:0;
+  width:24px;height:24px;font-size:14px;background:#f3f4f6;
+  border:1px solid #e5e7eb}
+ html[data-theme="dark"] .cmp-item>button{background:#22314d;
+  border-color:#2d3b53}
+ .cmp-tray-actions{margin-inline-start:0;padding-inline-start:0;gap:.55rem}
+ .cmp-open{flex:1 1 auto;justify-content:center;min-height:44px}
+ .cmp-clear{flex:0 0 auto;min-height:44px;padding:.55rem .9rem}
  /* The tray docks above the footer, so only the bottom nav (and the
-    shop bar on the shop page) still need room reserved under it. */
+    shop bar on the shop page) still need room reserved under it.
+    Tray height is fixed by the two-line name: ~163px. */
  body.cmp-tray-open{padding-bottom:calc(83px + var(--safe-bottom))}
  body.m-on-shop.cmp-tray-open{padding-bottom:calc(139px + var(--safe-bottom))}
- body.cmp-tray-open .sticky-product{bottom:calc(199px + var(--safe-bottom))}
- body.cmp-tray-open .m-shopbar{bottom:calc(191px + var(--safe-bottom))}
- body.cmp-tray-open .m-to-top{bottom:calc(205px + var(--safe-bottom))}
- body.m-on-shop.cmp-tray-open .m-to-top{bottom:calc(261px + var(--safe-bottom))}
+ body.cmp-tray-open .sticky-product{bottom:calc(242px + var(--safe-bottom))}
+ body.cmp-tray-open .m-shopbar{bottom:calc(234px + var(--safe-bottom))}
+ body.cmp-tray-open .m-to-top{bottom:calc(248px + var(--safe-bottom))}
+ body.m-on-shop.cmp-tray-open .m-to-top{bottom:calc(304px + var(--safe-bottom))}
+ /* Compare table: the row label becomes a full-width strip above
+    its cells, so the products share the whole phone width and up
+    to four of them fit without squeezed or broken words. */
+ .cmp-modal{padding:8px}
+ .cmp-card{padding:.9rem .55rem calc(.9rem + var(--safe-bottom))}
+ .cmp-grid[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .cmp-grid[data-count="3"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .cmp-grid[data-count="4"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ .cmp-cell{padding:.45rem .35rem;font-size:11.5px;line-height:1.35}
+ .cmp-cell.cmp-label{grid-column:1/-1;font-size:11px;
+  padding:.35rem .5rem;text-align:start}
+ .cmp-cell.cmp-label:empty{display:none}
+ .cmp-head{padding:.6rem .25rem .5rem}
+ .cmp-head img{width:44px;height:44px;border-radius:8px}
+ .cmp-head b{font-size:11.5px;line-height:1.3;margin-top:.35rem}
+ .cmp-head .cmp-price{font-size:11.5px;letter-spacing:-.2px}
+ .cmp-head .cmp-old{font-size:10.5px}
+ .cmp-remove{top:.3rem;inset-inline-end:.3rem;width:24px;height:24px;
+  font-size:13px}
+ .cmp-price-cell{font-size:11.5px;letter-spacing:-.2px}
+ .cmp-chip{font-size:10.5px;padding:.1rem .4rem;margin:.1rem .1rem .1rem 0}
+ .cmp-best{display:block;width:fit-content;margin:.25rem auto 0;
+  font-size:10px;padding:.1rem .4rem}
+ .cmp-buy{min-height:44px;font-size:11.5px;padding:.45rem .2rem;
+  line-height:1.25}
 }
 @media(prefers-reduced-motion:reduce){
  .card-tip,.wish-toast,.cmp-tray{transition-duration:.15s}
@@ -9168,7 +9208,8 @@ window.addEventListener('scroll',()=>{
           +Math.min(90,it.stock*12)+'%"></b></div>'
         :'<span class="cmp-stock-in">In stock</span>';
     modal.querySelector('[data-cmp-body]').innerHTML=
-      '<div class="cmp-grid" style="grid-template-columns:minmax(76px,.55fr) repeat('
+      '<div class="cmp-grid" data-count="'+items.length
+      +'" style="grid-template-columns:minmax(76px,.55fr) repeat('
       +items.length+',1fr)">'
       +'<div class="cmp-cell cmp-label cmp-head"></div>'
       +items.map(it=>'<div class="cmp-cell cmp-head">'
