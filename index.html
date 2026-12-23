@@ -3900,6 +3900,155 @@ html[data-theme="dark"] #quickView .qv-actions [data-qv-buy]:hover{
 html[data-theme="dark"] .cart-remove{color:#f87171}
 html[data-theme="dark"] .cart-remove:hover{background:rgba(220,38,38,.16);
   color:#fca5a5}
+
+/* Three product views: compact, standard and large, shown with the
+   density icons (4 x 4, 3 x 3 and 2 x 2). The multi-select entry
+   leaves the Sort toolbar and becomes its own card above the filters;
+   on phones it sits beside the view switch under Filters / Sort. */
+.view-toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;
+  border:1px solid #d9dee7;border-radius:11px;background:#f8fafc}
+.view-toggle button{display:grid;place-items:center;width:38px;height:38px;
+  padding:0;border:0;border-radius:8px;background:transparent;color:#7a8494;
+  cursor:pointer;transition:background .18s ease,color .18s ease}
+.view-toggle button:first-child{color:#374151}
+.view-toggle button:hover{background:#eaf1ff;color:#1d4ed8}
+.view-toggle button.active{background:#1d4ed8;color:#fff;
+  box-shadow:0 4px 12px rgba(29,78,216,.28)}
+.view-toggle button:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}
+.view-toggle svg{width:20px;height:20px;display:block}
+.shop-toolbar .view-toggle{flex:0 0 auto}
+.m-shop-actions{display:flex;align-items:stretch;gap:10px;margin-top:10px}
+.m-view-toggle{flex:0 0 auto;margin:0;order:2}
+.m-view-toggle button{width:42px;height:42px}
+.m-shop-actions .m-multi-open{flex:1 1 auto;width:auto;min-width:0;margin:0;order:1;
+  border-radius:12px;padding:.55rem .75rem;line-height:1.2}
+.shop-layout .grid.grid-3[data-view="compact"]{
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.shop-layout .grid.grid-3[data-view="standard"]{
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.shop-layout .grid.grid-3[data-view="large"]{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.shop-layout .grid[data-view="compact"] .product-body{padding:12px}
+.shop-layout .grid[data-view="compact"] .product-card h3{
+  font-size:14.5px;line-height:1.35}
+.shop-layout .grid[data-view="compact"] .product-body .meta{
+  font-size:11.5px;min-height:16px}
+.shop-layout .grid[data-view="compact"] .price strong{font-size:15px}
+.shop-layout .grid[data-view="compact"] .price del{font-size:12px}
+.shop-layout .grid[data-view="compact"] .tag,
+.shop-layout .grid[data-view="compact"] .discount{
+  top:10px;font-size:11px;padding:4px 8px}
+.shop-layout .grid[data-view="compact"] .tag{inset-inline-start:10px}
+.shop-layout .grid[data-view="compact"] .discount{inset-inline-end:10px}
+.shop-layout .grid[data-view="large"] .product-body{padding:18px}
+.shop-layout .grid[data-view="large"] .product-card h3{
+  font-size:18px;line-height:1.35}
+.shop-layout .grid[data-view="large"] .product-body .meta{font-size:13px}
+.shop-layout .grid[data-view="large"] .price strong{font-size:18px}
+.shop-layout .grid[data-view="large"] .price del{font-size:13.5px}
+@media(max-width:1199.98px){
+ .shop-layout .grid[data-view="compact"] .product-body{padding:10px}
+ .shop-layout .grid[data-view="compact"] .product-card h3{font-size:13px}
+ .shop-layout .grid[data-view="compact"] .product-body .meta{font-size:10.5px}
+ .shop-layout .grid[data-view="compact"] .price strong{font-size:14px}
+ .shop-layout .grid[data-view="compact"] .price del{font-size:11px}
+ .shop-layout .grid[data-view="compact"] .swatches{gap:4px}
+ .shop-layout .grid[data-view="compact"] .swatch{width:20px;height:20px}
+ .shop-layout .grid[data-view="compact"] .tag,
+ .shop-layout .grid[data-view="compact"] .discount{
+   top:8px;font-size:9.5px;padding:3px 6px}
+ .shop-layout .grid[data-view="compact"] .tag{inset-inline-start:8px}
+ .shop-layout .grid[data-view="compact"] .discount{inset-inline-end:8px}
+ .shop-layout .grid[data-view="compact"] .product-media .actions{
+   top:8px;inset-inline-end:8px;height:calc(100cqw - 16px)}
+ .shop-layout .grid[data-view="compact"] .product-media .actions button{
+   width:24px;height:24px}
+}
+@media(max-width:991.98px){
+ .shop-layout .grid.grid-3[data-view="compact"]{
+   grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .shop-layout .grid.grid-3[data-view="standard"]{
+   grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .shop-layout .grid.grid-3[data-view="large"]{
+   grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media(max-width:767.98px){
+ .shop-layout .grid.grid-3[data-view="compact"]{
+   grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .shop-layout .grid.grid-3[data-view="standard"]{
+   grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .shop-layout .grid.grid-3[data-view="large"]{
+   grid-template-columns:minmax(0,1fr);gap:16px}
+ .shop-layout .grid[data-view="compact"] .product-body{padding:8px}
+ .shop-layout .grid[data-view="compact"] .product-body .meta{
+   justify-content:flex-end;min-height:0;font-size:10px}
+ .shop-layout .grid[data-view="compact"] .product-body .meta>span:first-child{
+   display:none}
+ .shop-layout .grid[data-view="compact"] .product-card h3{
+   font-size:12.5px;line-height:1.3;min-height:calc(2em*1.3);margin:4px 0 6px}
+ .shop-layout .grid[data-view="compact"] .price{min-height:0}
+ .shop-layout .grid[data-view="compact"] .price strong{font-size:13px}
+ .shop-layout .grid[data-view="compact"] .price del{font-size:11px}
+ .shop-layout .grid[data-view="compact"] .price-row{margin-top:4px}
+ .shop-layout .grid[data-view="compact"] .swatches{
+   justify-content:flex-start;gap:3px;margin-top:6px}
+ .shop-layout .grid[data-view="compact"] .swatch{width:18px;height:18px}
+ .shop-layout .grid[data-view="compact"] .sw-stock{
+   font-size:11px;margin-top:6px}
+ .shop-layout .grid[data-view="compact"] .product-media .actions{display:none}
+ .shop-layout .grid[data-view="compact"] .add-to-cart-bar{
+   height:38px;margin:6px 6px 2px;font-size:12px}
+ .shop-layout .grid[data-view="compact"] .notify-bar.color-notify{
+   inset-inline-start:6px;inset-inline-end:48px;bottom:28px;height:34px;
+   margin:0;font-size:11px}
+ .shop-layout .grid[data-view="compact"] .m-card-menu{
+   top:calc(100cqw - 40px);inset-inline-end:0;width:44px;height:44px}
+ .shop-layout .grid[data-view="compact"] .m-card-menu-face{
+   width:30px;height:30px}
+ .shop-layout .grid[data-view="compact"] .m-card-menu svg{
+   width:17px;height:17px}
+ .shop-layout .grid[data-view="compact"] .tag{inset-inline-start:6px}
+ .shop-layout .grid[data-view="compact"] .discount{
+   top:34px;inset-inline-end:6px}
+ .shop-layout .grid[data-view="large"] .product-body{padding:16px}
+ .shop-layout .grid[data-view="large"] .product-card h3{font-size:17px}
+ .shop-layout .grid[data-view="large"] .product-media .actions button{
+   height:44px}
+ .shop-layout .grid[data-view="large"] .add-to-cart-bar{height:48px}
+ .filters .multi-sidebar-open{display:none}
+}
+@media(max-width:359.98px){
+ .m-view-toggle button{width:40px;height:40px}
+ .m-shop-actions{gap:8px}
+}
+.filters .multi-sidebar-open{display:flex;align-items:center;justify-content:flex-start;
+  gap:12px;width:100%;min-height:74px;margin:0 0 16px;padding:14px;
+  border:1.5px dashed #93c5fd;border-radius:12px;text-align:start;
+  background:linear-gradient(135deg,#eff6ff,#f8fbff);color:#1d4ed8}
+.filters .multi-sidebar-open:hover{background:#dbeafe;border-color:#1d4ed8}
+.multi-sidebar-icon{display:grid;place-items:center;flex:0 0 auto;
+  width:42px;height:42px;border-radius:50%;background:#1d4ed8;color:#fff}
+.multi-sidebar-icon svg{width:20px;height:20px}
+.multi-sidebar-copy{display:grid;gap:2px;flex:1 1 auto;min-width:0}
+.multi-sidebar-copy strong{font-size:14.5px;line-height:1.3;color:#173a7a}
+.multi-sidebar-copy small{font-size:12.5px;line-height:1.4;color:#5b6b82}
+.multi-sidebar-chev{flex:0 0 auto;font-size:26px;line-height:1;color:#1d4ed8}
+[dir="rtl"] .multi-sidebar-chev{transform:scaleX(-1)}
+html[data-theme="dark"] .view-toggle{border-color:#2d3b53;background:#141f33}
+html[data-theme="dark"] .view-toggle button{color:#99a5bb}
+html[data-theme="dark"] .view-toggle button:first-child{color:#dbe5f5}
+html[data-theme="dark"] .view-toggle button:hover{background:#1d2c55;color:#93c5fd}
+html[data-theme="dark"] .view-toggle button.active{background:#1d4ed8;color:#fff}
+html[data-theme="dark"] .filters .multi-sidebar-open{
+  border-color:#226ec3;background:linear-gradient(135deg,#11243b,#141f33);
+  color:#6f90ec}
+html[data-theme="dark"] .filters .multi-sidebar-open:hover{background:#132640}
+html[data-theme="dark"] .multi-sidebar-copy strong{color:#dbe5f5}
+html[data-theme="dark"] .multi-sidebar-copy small{color:#99a5bb}
+html[data-theme="dark"] .multi-sidebar-chev{color:#6f90ec}
+@media(prefers-reduced-motion:reduce){
+ .view-toggle button{transition:none}
+}
 </style>
 </head>
 <body>
@@ -5751,23 +5900,60 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
       }
     });
     st.sort?.addEventListener('change',()=>applyFilters(st));
-    // Grid / list toggle
-    const toggle=[...el.querySelectorAll('.shop-toolbar button')].filter(b=>!b.hasAttribute('data-open-filters'));
-    if(toggle.length>=2){
-      const [gridBtn,listBtn]=toggle;
-      gridBtn.parentElement.classList.add('view-toggle');
-      [[gridBtn,'Grid view',false],[listBtn,'List view',true]].forEach(([btn,label,isList])=>{
-        btn.type='button';btn.setAttribute('aria-label',label);btn.title=label;
-        btn.setAttribute('aria-pressed',String(!isList));
-        btn.classList.toggle('active',!isList);
-        btn.addEventListener('click',()=>{
-          grid.classList.toggle('list-view',isList);
-          gridBtn.classList.toggle('active',!isList);listBtn.classList.toggle('active',isList);
-          gridBtn.setAttribute('aria-pressed',String(!isList));
-          listBtn.setAttribute('aria-pressed',String(isList));
+    // Three product views, matching the density icons: compact,
+    // standard and large. One choice drives every shop page and both
+    // the desktop toolbar and phone controls, so they never disagree.
+    if(!window.PrimeShopView){
+      const views=[['compact','Compact view',4,true],
+        ['standard','Standard view',3,true],['large','Large view',2,false]];
+      const icon=(cols,filled)=>{
+        const cell=cols===4?3.2:cols===3?4.6:7.2;
+        const gap=cols===4?1.6:cols===3?1.7:2.4;
+        const start=(24-(cols*cell+(cols-1)*gap))/2;
+        let rects='';
+        for(let y=0;y<cols;y++)for(let x=0;x<cols;x++)
+          rects+='<rect x="'+(start+x*(cell+gap)).toFixed(1)
+            +'" y="'+(start+y*(cell+gap)).toFixed(1)
+            +'" width="'+cell+'" height="'+cell+'" rx="'
+            +(filled?0.7:1.2)+'"/>';
+        return '<svg viewBox="0 0 24 24" '
+          +(filled?'fill="currentColor"'
+            :'fill="none" stroke="currentColor" stroke-width="1.7"')
+          +' aria-hidden="true">'+rects+'</svg>';
+      };
+      let current='standard';
+      const apply=view=>{
+        if(!views.some(v=>v[0]===view))return;
+        current=view;
+        document.querySelectorAll('.shop-layout .grid.grid-3').forEach(g=>{
+          g.dataset.view=view;
+          g.classList.remove('list-view');
         });
-      });
+        document.querySelectorAll('[data-view-option]').forEach(btn=>{
+          const active=btn.dataset.viewOption===view;
+          btn.classList.toggle('active',active);
+          btn.setAttribute('aria-pressed',String(active));
+        });
+      };
+      const mount=container=>{
+        if(!container)return;
+        container.classList.add('view-toggle');
+        container.setAttribute('role','group');
+        container.setAttribute('aria-label','Product view');
+        container.innerHTML=views.map(([view,label,cols,filled])=>
+          '<button type="button" data-view-option="'+view
+          +'" aria-label="'+label+'" title="'+label+'" aria-pressed="'
+          +String(view===current)+'">'+icon(cols,filled)+'</button>').join('');
+        container.querySelectorAll('[data-view-option]').forEach(btn=>
+          btn.addEventListener('click',()=>apply(btn.dataset.viewOption)));
+        apply(current);
+      };
+      window.PrimeShopView={mount,apply,get:()=>current};
     }
+    const toggleContainer=[...el.querySelectorAll('.shop-toolbar button')]
+      .find(b=>!b.hasAttribute('data-open-filters'))?.parentElement;
+    window.PrimeShopView.mount(toggleContainer);
+    grid.dataset.view=window.PrimeShopView.get();
     st.loadMore?.querySelector('button')?.addEventListener('click',()=>{
       st.shown+=PAGE_SIZE;applyFilters(st);
     });
@@ -7137,7 +7323,7 @@ window.addEventListener('scroll',()=>{
 // stay in Latin; prices keep their numbers and swap EGP for ج.م. The
 // choice lives for this session only.
 (function(){
-  const AR={"Dark mode":"الوضع الليلي","On":"مفعّل","Off":"مغلق","Free Delivery 24 x 7 Support 30 Days Return": "توصيل مجاني   دعم 24×7   إرجاع خلال 30 يوم", "Categories": "التصنيفات", "Categories ▾": "التصنيفات ▾", "Home": "الرئيسية", "Home ▾": "الرئيسية ▾", "Home-1": "الرئيسية 1", "Home-2": "الرئيسية 2", "Shop": "المتجر", "Popular": "الأكثر شعبية", "Trending": "الأكثر رواجًا", "Trending ▾": "الأكثر رواجًا ▾", "Brands": "العلامات التجارية", "Collection": "المجموعات", "Contact us": "اتصل بنا", "Contact Us": "اتصل بنا", "HOT": "ساخن", "BEST": "الأفضل", "My Cart": "سلة التسوق", "My Wishlist": "قائمة المفضلة", "View Wishlist": "عرض المفضلة", "Welcome": "مرحبًا", "Log in": "تسجيل الدخول", "Login": "تسجيل الدخول", "Log In": "تسجيل الدخول", "Sign up": "إنشاء حساب", "Sign Up": "إنشاء حساب", "Logout": "تسجيل الخروج", "Cart": "السلة", "Wishlist": "المفضلة", "Search...": "ابحث...", "Search": "بحث", "My account": "حسابي", "My cart": "سلة التسوق", "My wishlist": "قائمة المفضلة", "ACCOUNT": "الحساب", "SHOPPING": "التسوق", "My Account": "حسابي", "👤 My Account": "👤 حسابي", "🛒 My Cart": "🛒 سلة التسوق", "♡ My Wishlist": "♡ قائمة المفضلة", "▣ Orders": "▣ الطلبات", "⌖ Addresses": "⌖ العناوين", "▤ Invoices": "▤ الفواتير", "▭ Payment Methods": "▭ طرق الدفع", "🛡 Connection & Security": "🛡 الاتصال والأمان", "Mobile": "التنقّل", "Computers & Accessories": "الكمبيوتر وملحقاته", "Smartphones & Tablets": "الهواتف والأجهزة اللوحية", "TV, Video & Audio": "التلفزيون والصوت والفيديو", "TV, Video": "التلفزيون والفيديو", "Camera": "الكاميرات", "Headphones": "سماعات الرأس", "Wearable Electronics": "الإلكترونيات القابلة للارتداء", "Others": "أخرى", "COMPUTERS & ACCESSORIES": "الكمبيوتر وملحقاته", "SMARTPHONES & TABLETS": "الهواتف والأجهزة اللوحية", "TV, VIDEO & AUDIO": "التلفزيون والصوت والفيديو", "CAMERA": "الكاميرات", "HEADPHONES": "سماعات الرأس", "WEARABLE ELECTRONICS": "الإلكترونيات القابلة للارتداء", "Computers": "الكمبيوتر", "Laptops": "اللابتوبات", "Gaming Laptops": "لابتوبات الألعاب", "Desktop PCs": "أجهزة سطح المكتب", "Accessories": "الملحقات", "Printers": "الطابعات", "Smartphones": "الهواتف الذكية", "Tablets": "الأجهزة اللوحية", "Cases & Covers": "الجرابات والأغطية", "Screen Guards": "واقيات الشاشة", "Smart TV": "التلفزيون الذكي", "Sound Systems": "أنظمة الصوت", "Home Theaters": "المسارح المنزلية", "Photo Cameras": "كاميرات التصوير", "Video Cameras": "كاميرات الفيديو", "DSLR Cameras": "كاميرات DSLR", "Earbuds": "سماعات الأذن", "Over-Ear Headphones": "سماعات فوق الأذن", "Bluetooth Headsets": "سماعات البلوتوث", "Smart Watches": "الساعات الذكية", "Fitness Trackers": "أجهزة تتبع اللياقة", "Watches": "الساعات", "Gaming": "الألعاب", "All": "الكل", "All Products": "كل المنتجات", "All products": "كل المنتجات", "All Brands": "كل العلامات التجارية", "Search brands...": "ابحث عن علامة تجارية...", "Search brands": "ابحث عن علامة تجارية", "ALL": "الكل", "No brands found.": "لا توجد علامات تجارية.", "Filter brands by letter": "تصفية العلامات التجارية بالحرف", "Top Categories": "أهم التصنيفات", "Popular Categories": "التصنيفات الشائعة", "View All": "عرض الكل", "Category": "التصنيف", "Subcategory": "التصنيف الفرعي", "Living Room": "غرفة المعيشة", "Bedroom": "غرفة النوم", "Dining": "غرفة الطعام", "Armchairs": "الكراسي الوثيرة", "Bar Stools": "كراسي البار", "Beds & Frames": "الأسرّة والهياكل", "Benches": "المقاعد", "Bookcases": "المكتبات", "Bookshelves": "أرفف الكتب", "Buffets": "البوفيهات", "Cabinets": "الخزائن", "Chest of Drawers": "أدراج التخزين", "China Cabinets": "خزائن العرض", "Coffee Tables": "طاولات القهوة", "Conference Tables": "طاولات الاجتماعات", "Console Tables": "طاولات الكونسول", "Desk Lamps": "مصابيح المكتب", "Desks": "المكاتب", "Dining Chairs": "كراسي الطعام", "Dining Tables": "طاولات الطعام", "Dressers": "التسريحات", "Filing Cabinets": "خزائن الملفات", "Mattresses": "المراتب", "Mirrors": "المرايا", "Nightstands": "الكومودينو", "Office Chairs": "كراسي المكتب", "Ottomans": "البوفات", "Serving Carts": "عربات التقديم", "Side Tables": "الطاولات الجانبية", "Sideboards": "الخزائن الجانبية", "Sofas & Sectionals": "الكنب والركنات", "Standing Desks": "المكاتب الواقفة", "Storage Units": "وحدات التخزين", "TV Stands": "حوامل التلفزيون", "Wardrobes": "الدواليب", "NEW ARRIVAL": "وصل حديثًا", "TRENDING": "الأكثر رواجًا", "FEATURED": "مميز", "LIMITED OFFER": "عرض محدود", "GET IT NOW": "احصل عليه الآن", "UP TO 30% OFF": "خصم حتى 30%", "PRIME ELECTRONICS": "برايم للإلكترونيات", "Next generation electronics for work and play": "جيل جديد من الإلكترونيات للعمل واللعب", "Laptops, smartphones, audio and smart devices with fast delivery.": "لابتوبات وهواتف وصوتيات وأجهزة ذكية، مع توصيل سريع.", "Shop Now": "تسوّق الآن", "Camera and performance.": "كاميرا وأداء.", "Light. Powerful. Ready.": "خفيف. قوي. جاهز.", "Flash Sale": "تخفيضات خاطفة", "Upgrade your everyday tech": "طوّر أجهزتك اليومية", "Shop computers, phones, TVs, cameras and wearables.": "تسوّق الكمبيوتر والهواتف والتلفزيونات والكاميرات والأجهزة القابلة للارتداء.", "Customer Reviews": "آراء العملاء", "Customer Name": "اسم العميل", "Verified Buyer": "مشترٍ موثّق", "Fast delivery, original product and excellent support.": "توصيل سريع ومنتج أصلي ودعم ممتاز.", "Free Shipping": "شحن مجاني", "On qualifying orders": "على الطلبات المؤهلة", "Money Back": "استرداد المال", "Easy returns": "إرجاع سهل", "Online Support": "دعم عبر الإنترنت", "24 x 7 support": "دعم على مدار الساعة", "Secure Payment": "دفع آمن", "Protected checkout": "إتمام شراء محمي", "New Arrival": "وصل حديثًا", "New Arrivals": "وصل حديثًا", "Newly Arrived": "وصل للتو", "Exclusive": "حصري", "New": "جديد", "Sale": "تخفيض", "Filters": "عوامل التصفية", "RESET": "إعادة تعيين", "Brand": "العلامة التجارية", "Storage": "مساحة التخزين", "Display Size": "حجم الشاشة", "Color": "اللون", "Availability": "التوفر", "Rating": "التقييم", "Tags": "الوسوم", "In stock": "متوفر", "Out of stock": "غير متوفر", "OUT OF STOCK": "غير متوفر", "Sort By": "ترتيب حسب", "Featured": "المميز", "Price: Low to High": "السعر: من الأقل للأعلى", "Price: High to Low": "السعر: من الأعلى للأقل", "Newest": "الأحدث", "Load More": "عرض المزيد", "No products match these filters": "لا توجد منتجات تطابق هذه التصفية", "Try removing a filter, or clear them all to see the full list again.": "جرّب إزالة عامل تصفية، أو امسحها كلها لرؤية القائمة كاملة من جديد.", "Clear filters": "مسح التصفية", "Clear subcategory": "مسح التصنيف الفرعي", "Close filters": "إغلاق التصفية", "Grid view": "عرض شبكي", "List view": "عرض قائمة", "Silver": "فضي", "Black": "أسود", "Blue": "أزرق", "White": "أبيض", "Silver, Blue, Black": "فضي، أزرق، أسود", "Black, White": "أسود، أبيض", "Color options": "خيارات اللون", "Quick view": "عرض سريع", "Compare": "مقارنة", "Add to wishlist": "أضف إلى المفضلة", "Add to Wishlist": "أضف إلى المفضلة", "Similar products": "منتجات مشابهة", "Similar Products": "منتجات مشابهة", "Accessory Products": "منتجات ملحقة", "Featured Products": "منتجات مميزة", "Add to Cart": "أضف إلى السلة", "Add to cart": "أضف إلى السلة", "Buy Now": "اشترِ الآن", "Notify me": "نبّهني", "Notify me when available": "نبّهني عند التوفر", "Alert Set": "تم ضبط التنبيه", "View full product": "عرض المنتج كاملًا", "Quick View Product": "عرض سريع للمنتج", "Color:": "اللون:", "Quantity": "الكمية", "Decrease quantity": "تقليل الكمية", "Increase quantity": "زيادة الكمية", "Close quick view": "إغلاق العرض السريع", "Your Cart": "سلة التسوق", "Your cart is empty!": "سلة التسوق فارغة!", "Your wishlist is empty!": "قائمة المفضلة فارغة!", "Continue Shopping": "متابعة التسوق", "View Cart": "عرض السلة", "Clear cart": "إفراغ السلة", "Remove": "إزالة", "Subtotal": "المجموع الفرعي", "Total": "الإجمالي", "Items": "المنتجات", "Shipping": "الشحن", "Calculated at checkout": "يُحسب عند إتمام الشراء", "Order Summary": "ملخص الطلب", "Shipping and taxes are calculated at checkout.": "يُحسب الشحن والضرائب عند إتمام الشراء.", "Order › Address › Payment": "الطلب ‹ العنوان ‹ الدفع", "Close cart": "إغلاق السلة", "Shopping cart": "سلة التسوق", "Home /": "الرئيسية /", "Name": "الاسم", "Email": "البريد الإلكتروني", "Phone": "الهاتف", "Subject": "الموضوع", "Message": "الرسالة", "Send": "إرسال", "Password": "كلمة المرور", "Confirm Password": "تأكيد كلمة المرور", "Reset Password": "إعادة تعيين كلمة المرور", "Back to Log in": "العودة لتسجيل الدخول", "Don’t have an account?": "ليس لديك حساب؟", "Already have an account?": "لديك حساب بالفعل؟", "Powered by Odoo": "يعمل بواسطة Odoo", "Visit Us": "زرنا", "Store address, phone, email and opening hours.": "عنوان المتجر والهاتف والبريد وساعات العمل.", "Happy Customers": "عميل سعيد", "Products": "منتج", "Satisfaction": "نسبة الرضا", "Support": "الدعم", "Frequently Asked Questions": "الأسئلة الشائعة", "Answer text for this frequently asked question.": "نص الإجابة عن هذا السؤال الشائع.", "Map placeholder": "مكان الخريطة", "Shop by your favorite brand.": "تسوّق حسب علامتك التجارية المفضلة.", "Choose how we should tell you when this product is back in stock. Pick one, or as many as you like.": "اختر الطريقة التي نخبرك بها عند عودة هذا المنتج إلى المخزون. اختر واحدة، أو أكثر كما تحب.", "We will message this number": "سنراسل هذا الرقم", "We will email this address": "سنراسل هذا العنوان", "Browser notifications": "إشعارات المتصفح", "Alert me in this browser": "نبّهني في هذا المتصفح", "You are on the list": "أنت على القائمة", "Remove notification": "إلغاء التنبيه", "Email address": "عنوان البريد الإلكتروني", "WhatsApp number": "رقم واتساب", "Close notification dialog": "إغلاق نافذة التنبيه", "Please enter a valid WhatsApp number.": "من فضلك أدخل رقم واتساب صحيحًا.", "Please enter a valid email address.": "من فضلك أدخل بريدًا إلكترونيًا صحيحًا.", "Choose at least one way to be notified: WhatsApp, email, or browser notifications.": "اختر وسيلة واحدة على الأقل للتنبيه: واتساب أو البريد أو إشعارات المتصفح.", "Subscribe to our weekly newsletter": "اشترك في نشرتنا الأسبوعية", "Get offers and new arrivals in your inbox.": "تصلك العروض والمنتجات الجديدة في بريدك.", "Your email address": "عنوان بريدك الإلكتروني", "Subscribe": "اشترك", "Electronics, computers, phones and accessories.": "إلكترونيات وكمبيوتر وهواتف وملحقات.", "Account Info": "معلومات الحساب", "Useful Links": "روابط مفيدة", "Disclaimer": "إخلاء مسؤولية", "Demo design reference with virtual placeholder images. Replace content, prices and images before production.": "مرجع تصميم تجريبي بصور افتراضية مؤقتة. استبدل المحتوى والأسعار والصور قبل الإطلاق.", "Copyright © MyCompany": "حقوق النشر © شركتي", "6.9-inch QHD+ display with Privacy Display, 200MP wide camera, built-in S Pen, Armor Aluminum frame, 5G and USB-C.": "شاشة QHD+ مقاس 6.9 بوصة مع وضع الخصوصية، وكاميرا واسعة 200 ميجابكسل، وقلم S Pen مدمج، وإطار Armor Aluminum، و5G وUSB-C.", "Apple's first foldable iPhone: titanium design, A20 Pro chip, Center Stage camera, 5G, MagSafe and USB-C.": "أول آيفون قابل للطي من Apple: تصميم من التيتانيوم، وشريحة A20 Pro، وكاميرا Center Stage، و5G وMagSafe وUSB-C.", "BUY MORE, SAVE MORE": "اشترِ أكثر، ووفّر أكثر", "Select a tier to set the quantity": "اختر شريحة لتحديد الكمية", "/ Units": "/ للقطعة", "1–2 Units at": "1–2 قطعة بسعر", "3–4 Units at": "3–4 قطع بسعر", "5–9 Units at": "5–9 قطع بسعر", "10+ Units at": "10 قطع فأكثر بسعر", "Color -": "اللون -", "In your wishlist": "في قائمة المفضلة", "Added to compare": "أُضيف للمقارنة", "Genuine Samsung product, covered by the standard 1-year brand warranty.": "منتج Samsung أصلي، مشمول بضمان العلامة القياسي لمدة سنة.", "Genuine Apple product, covered by the standard 1-year brand warranty.": "منتج Apple أصلي، مشمول بضمان العلامة القياسي لمدة سنة.", "Use code \"": "استخدم الكود «", "\" for discount 15% on your first order.": "» للحصول على خصم 15% على أول طلب.", "Extra": "خصم إضافي", "5% off": "5%", "on credit cards.": "عند الدفع بالبطاقات الائتمانية.", "Details": "التفاصيل", "Get prime plus": "احصل على عضوية Prime Plus", "membership": "العضوية", "for extra discount.": "لخصم إضافي.", "The extra 5% is applied at checkout when you pay by credit card, on top of the price shown here.": "تُطبَّق نسبة 5% الإضافية عند إتمام الشراء بالبطاقة الائتمانية، فوق السعر المعروض هنا.", "Members get an extra discount on every order, early access to drops like this one, and free express delivery.": "يحصل الأعضاء على خصم إضافي على كل طلب، ووصول مبكر للإصدارات مثل هذه، وتوصيل سريع مجاني.", "Estimate delivery times:": "أوقات التوصيل التقديرية:", "12-26 days": "12-26 يوم", "(International)": "(دولي)", "3-6 days": "3-6 أيام", "(Domestic).": "(محلي).", "Guaranteed": "إتمام شراء", "Safe Checkout": "آمن ومضمون", "SKU": "رمز المنتج", "USB-C, Stylus Support, OLED, 5G, Telephoto": "USB-C، دعم القلم، OLED، 5G، عدسة مقربة", "USB-C, 5G, Titanium, Foldable": "USB-C، 5G، تيتانيوم، قابل للطي", "Out of stock — leave your WhatsApp, email or browser notifications and we'll tell you the moment it's back.": "غير متوفر حاليًا — اترك واتساب أو بريدك أو فعّل إشعارات المتصفح، وسنخبرك لحظة عودته.", "Description": "الوصف", "Specifications": "المواصفات", "Reviews & Rating": "المراجعات والتقييم", "Shipping & Delivery": "الشحن والتوصيل", "Discover": "اكتشف", "We add new products every day. Explore our great range of products.": "نضيف منتجات جديدة كل يوم. استكشف تشكيلتنا الكبيرة من المنتجات.", "Best in Performance": "الأفضل في الأداء", "A 6.9-inch QHD+ screen that keeps your work private, a 200MP wide camera with telephoto reach, and the S Pen built into an Armor Aluminum frame — the Galaxy built for people who do everything on their phone.": "شاشة QHD+ مقاس 6.9 بوصة تحافظ على خصوصية عملك، وكاميرا واسعة 200 ميجابكسل بمدى مقرب، وقلم S Pen مدمج في إطار Armor Aluminum — هاتف Galaxy المصمم لمن ينجز كل شيء من هاتفه.", "A titanium foldable that opens into a full tablet-sized display and closes into a pocketable iPhone, with the A20 Pro chip, a Center Stage camera, MagSafe and USB-C.": "هاتف قابل للطي من التيتانيوم ينفتح ليصبح شاشة بحجم جهاز لوحي، ويُغلق ليعود آيفون في جيبك، مع شريحة A20 Pro وكاميرا Center Stage وMagSafe وUSB-C.", "Spatial sound that moves around you, from films to games.": "صوت محيطي يتحرك حولك، من الأفلام إلى الألعاب.", "Fast, stable wireless for streaming, calls and downloads.": "اتصال لاسلكي سريع ومستقر للبث والمكالمات والتنزيلات.", "Low-energy pairing for earbuds, watches and accessories.": "اقتران منخفض الطاقة للسماعات والساعات والملحقات.", "Ultra 4K Ready": "جاهز لـ 4K فائق", "Capture and play back sharp 4K video without breaking a sweat.": "صوّر وشغّل فيديو 4K حادًا من دون أي مجهود.", "Based on 2 reviews for the Samsung Galaxy S26 Ultra.": "بناءً على مراجعتين لهاتف Samsung Galaxy S26 Ultra.", "Based on 2 reviews for the Apple iPhone Duo.": "بناءً على مراجعتين لهاتف Apple iPhone Duo.", "Fast Service": "خدمة سريعة", "Within 48 hours": "خلال 48 ساعة", "In-stock orders leave the warehouse within 48 hours, packed and tracked from the moment they ship.": "تغادر الطلبات المتوفرة المخزن خلال 48 ساعة، معبأة ومتتبعة من لحظة شحنها.", "Domestic:": "محلي:", "International:": "دولي:", "Returns:": "الإرجاع:", "30 days, no questions asked": "30 يومًا، من دون أسئلة", "Support:": "الدعم:", "24 x 7, every day of the week": "على مدار الساعة، كل أيام الأسبوع", "Next: Apple iPhone Duo": "التالي: Apple iPhone Duo", "Next: Samsung Galaxy S26 Ultra": "التالي: Samsung Galaxy S26 Ultra", "Breadcrumb": "مسار التنقّل", "Product images": "صور المنتج", "Product information": "معلومات المنتج", "Previous image": "الصورة السابقة", "Next image": "الصورة التالية"};
+  const AR={"Dark mode":"الوضع الليلي","On":"مفعّل","Off":"مغلق","Free Delivery 24 x 7 Support 30 Days Return": "توصيل مجاني   دعم 24×7   إرجاع خلال 30 يوم", "Categories": "التصنيفات", "Categories ▾": "التصنيفات ▾", "Home": "الرئيسية", "Home ▾": "الرئيسية ▾", "Home-1": "الرئيسية 1", "Home-2": "الرئيسية 2", "Shop": "المتجر", "Popular": "الأكثر شعبية", "Trending": "الأكثر رواجًا", "Trending ▾": "الأكثر رواجًا ▾", "Brands": "العلامات التجارية", "Collection": "المجموعات", "Contact us": "اتصل بنا", "Contact Us": "اتصل بنا", "HOT": "ساخن", "BEST": "الأفضل", "My Cart": "سلة التسوق", "My Wishlist": "قائمة المفضلة", "View Wishlist": "عرض المفضلة", "Welcome": "مرحبًا", "Log in": "تسجيل الدخول", "Login": "تسجيل الدخول", "Log In": "تسجيل الدخول", "Sign up": "إنشاء حساب", "Sign Up": "إنشاء حساب", "Logout": "تسجيل الخروج", "Cart": "السلة", "Wishlist": "المفضلة", "Search...": "ابحث...", "Search": "بحث", "My account": "حسابي", "My cart": "سلة التسوق", "My wishlist": "قائمة المفضلة", "ACCOUNT": "الحساب", "SHOPPING": "التسوق", "My Account": "حسابي", "👤 My Account": "👤 حسابي", "🛒 My Cart": "🛒 سلة التسوق", "♡ My Wishlist": "♡ قائمة المفضلة", "▣ Orders": "▣ الطلبات", "⌖ Addresses": "⌖ العناوين", "▤ Invoices": "▤ الفواتير", "▭ Payment Methods": "▭ طرق الدفع", "🛡 Connection & Security": "🛡 الاتصال والأمان", "Mobile": "التنقّل", "Computers & Accessories": "الكمبيوتر وملحقاته", "Smartphones & Tablets": "الهواتف والأجهزة اللوحية", "TV, Video & Audio": "التلفزيون والصوت والفيديو", "TV, Video": "التلفزيون والفيديو", "Camera": "الكاميرات", "Headphones": "سماعات الرأس", "Wearable Electronics": "الإلكترونيات القابلة للارتداء", "Others": "أخرى", "COMPUTERS & ACCESSORIES": "الكمبيوتر وملحقاته", "SMARTPHONES & TABLETS": "الهواتف والأجهزة اللوحية", "TV, VIDEO & AUDIO": "التلفزيون والصوت والفيديو", "CAMERA": "الكاميرات", "HEADPHONES": "سماعات الرأس", "WEARABLE ELECTRONICS": "الإلكترونيات القابلة للارتداء", "Computers": "الكمبيوتر", "Laptops": "اللابتوبات", "Gaming Laptops": "لابتوبات الألعاب", "Desktop PCs": "أجهزة سطح المكتب", "Accessories": "الملحقات", "Printers": "الطابعات", "Smartphones": "الهواتف الذكية", "Tablets": "الأجهزة اللوحية", "Cases & Covers": "الجرابات والأغطية", "Screen Guards": "واقيات الشاشة", "Smart TV": "التلفزيون الذكي", "Sound Systems": "أنظمة الصوت", "Home Theaters": "المسارح المنزلية", "Photo Cameras": "كاميرات التصوير", "Video Cameras": "كاميرات الفيديو", "DSLR Cameras": "كاميرات DSLR", "Earbuds": "سماعات الأذن", "Over-Ear Headphones": "سماعات فوق الأذن", "Bluetooth Headsets": "سماعات البلوتوث", "Smart Watches": "الساعات الذكية", "Fitness Trackers": "أجهزة تتبع اللياقة", "Watches": "الساعات", "Gaming": "الألعاب", "All": "الكل", "All Products": "كل المنتجات", "All products": "كل المنتجات", "All Brands": "كل العلامات التجارية", "Search brands...": "ابحث عن علامة تجارية...", "Search brands": "ابحث عن علامة تجارية", "ALL": "الكل", "No brands found.": "لا توجد علامات تجارية.", "Filter brands by letter": "تصفية العلامات التجارية بالحرف", "Top Categories": "أهم التصنيفات", "Popular Categories": "التصنيفات الشائعة", "View All": "عرض الكل", "Category": "التصنيف", "Subcategory": "التصنيف الفرعي", "Living Room": "غرفة المعيشة", "Bedroom": "غرفة النوم", "Dining": "غرفة الطعام", "Armchairs": "الكراسي الوثيرة", "Bar Stools": "كراسي البار", "Beds & Frames": "الأسرّة والهياكل", "Benches": "المقاعد", "Bookcases": "المكتبات", "Bookshelves": "أرفف الكتب", "Buffets": "البوفيهات", "Cabinets": "الخزائن", "Chest of Drawers": "أدراج التخزين", "China Cabinets": "خزائن العرض", "Coffee Tables": "طاولات القهوة", "Conference Tables": "طاولات الاجتماعات", "Console Tables": "طاولات الكونسول", "Desk Lamps": "مصابيح المكتب", "Desks": "المكاتب", "Dining Chairs": "كراسي الطعام", "Dining Tables": "طاولات الطعام", "Dressers": "التسريحات", "Filing Cabinets": "خزائن الملفات", "Mattresses": "المراتب", "Mirrors": "المرايا", "Nightstands": "الكومودينو", "Office Chairs": "كراسي المكتب", "Ottomans": "البوفات", "Serving Carts": "عربات التقديم", "Side Tables": "الطاولات الجانبية", "Sideboards": "الخزائن الجانبية", "Sofas & Sectionals": "الكنب والركنات", "Standing Desks": "المكاتب الواقفة", "Storage Units": "وحدات التخزين", "TV Stands": "حوامل التلفزيون", "Wardrobes": "الدواليب", "NEW ARRIVAL": "وصل حديثًا", "TRENDING": "الأكثر رواجًا", "FEATURED": "مميز", "LIMITED OFFER": "عرض محدود", "GET IT NOW": "احصل عليه الآن", "UP TO 30% OFF": "خصم حتى 30%", "PRIME ELECTRONICS": "برايم للإلكترونيات", "Next generation electronics for work and play": "جيل جديد من الإلكترونيات للعمل واللعب", "Laptops, smartphones, audio and smart devices with fast delivery.": "لابتوبات وهواتف وصوتيات وأجهزة ذكية، مع توصيل سريع.", "Shop Now": "تسوّق الآن", "Camera and performance.": "كاميرا وأداء.", "Light. Powerful. Ready.": "خفيف. قوي. جاهز.", "Flash Sale": "تخفيضات خاطفة", "Upgrade your everyday tech": "طوّر أجهزتك اليومية", "Shop computers, phones, TVs, cameras and wearables.": "تسوّق الكمبيوتر والهواتف والتلفزيونات والكاميرات والأجهزة القابلة للارتداء.", "Customer Reviews": "آراء العملاء", "Customer Name": "اسم العميل", "Verified Buyer": "مشترٍ موثّق", "Fast delivery, original product and excellent support.": "توصيل سريع ومنتج أصلي ودعم ممتاز.", "Free Shipping": "شحن مجاني", "On qualifying orders": "على الطلبات المؤهلة", "Money Back": "استرداد المال", "Easy returns": "إرجاع سهل", "Online Support": "دعم عبر الإنترنت", "24 x 7 support": "دعم على مدار الساعة", "Secure Payment": "دفع آمن", "Protected checkout": "إتمام شراء محمي", "New Arrival": "وصل حديثًا", "New Arrivals": "وصل حديثًا", "Newly Arrived": "وصل للتو", "Exclusive": "حصري", "New": "جديد", "Sale": "تخفيض", "Filters": "عوامل التصفية", "RESET": "إعادة تعيين", "Brand": "العلامة التجارية", "Storage": "مساحة التخزين", "Display Size": "حجم الشاشة", "Color": "اللون", "Availability": "التوفر", "Rating": "التقييم", "Tags": "الوسوم", "In stock": "متوفر", "Out of stock": "غير متوفر", "OUT OF STOCK": "غير متوفر", "Sort By": "ترتيب حسب", "Featured": "المميز", "Price: Low to High": "السعر: من الأقل للأعلى", "Price: High to Low": "السعر: من الأعلى للأقل", "Newest": "الأحدث", "Load More": "عرض المزيد", "No products match these filters": "لا توجد منتجات تطابق هذه التصفية", "Try removing a filter, or clear them all to see the full list again.": "جرّب إزالة عامل تصفية، أو امسحها كلها لرؤية القائمة كاملة من جديد.", "Clear filters": "مسح التصفية", "Clear subcategory": "مسح التصنيف الفرعي", "Close filters": "إغلاق التصفية", "Grid view": "عرض شبكي", "List view": "عرض قائمة", "Product view": "طريقة عرض المنتجات", "Compact view": "عرض مضغوط", "Standard view": "عرض عادي", "Large view": "عرض كبير", "Choose variants & quantities together": "اختر النسخ والكميات مع بعض", "Silver": "فضي", "Black": "أسود", "Blue": "أزرق", "White": "أبيض", "Silver, Blue, Black": "فضي، أزرق، أسود", "Black, White": "أسود، أبيض", "Color options": "خيارات اللون", "Quick view": "عرض سريع", "Compare": "مقارنة", "Add to wishlist": "أضف إلى المفضلة", "Add to Wishlist": "أضف إلى المفضلة", "Similar products": "منتجات مشابهة", "Similar Products": "منتجات مشابهة", "Accessory Products": "منتجات ملحقة", "Featured Products": "منتجات مميزة", "Add to Cart": "أضف إلى السلة", "Add to cart": "أضف إلى السلة", "Buy Now": "اشترِ الآن", "Notify me": "نبّهني", "Notify me when available": "نبّهني عند التوفر", "Alert Set": "تم ضبط التنبيه", "View full product": "عرض المنتج كاملًا", "Quick View Product": "عرض سريع للمنتج", "Color:": "اللون:", "Quantity": "الكمية", "Decrease quantity": "تقليل الكمية", "Increase quantity": "زيادة الكمية", "Close quick view": "إغلاق العرض السريع", "Your Cart": "سلة التسوق", "Your cart is empty!": "سلة التسوق فارغة!", "Your wishlist is empty!": "قائمة المفضلة فارغة!", "Continue Shopping": "متابعة التسوق", "View Cart": "عرض السلة", "Clear cart": "إفراغ السلة", "Remove": "إزالة", "Subtotal": "المجموع الفرعي", "Total": "الإجمالي", "Items": "المنتجات", "Shipping": "الشحن", "Calculated at checkout": "يُحسب عند إتمام الشراء", "Order Summary": "ملخص الطلب", "Shipping and taxes are calculated at checkout.": "يُحسب الشحن والضرائب عند إتمام الشراء.", "Order › Address › Payment": "الطلب ‹ العنوان ‹ الدفع", "Close cart": "إغلاق السلة", "Shopping cart": "سلة التسوق", "Home /": "الرئيسية /", "Name": "الاسم", "Email": "البريد الإلكتروني", "Phone": "الهاتف", "Subject": "الموضوع", "Message": "الرسالة", "Send": "إرسال", "Password": "كلمة المرور", "Confirm Password": "تأكيد كلمة المرور", "Reset Password": "إعادة تعيين كلمة المرور", "Back to Log in": "العودة لتسجيل الدخول", "Don’t have an account?": "ليس لديك حساب؟", "Already have an account?": "لديك حساب بالفعل؟", "Powered by Odoo": "يعمل بواسطة Odoo", "Visit Us": "زرنا", "Store address, phone, email and opening hours.": "عنوان المتجر والهاتف والبريد وساعات العمل.", "Happy Customers": "عميل سعيد", "Products": "منتج", "Satisfaction": "نسبة الرضا", "Support": "الدعم", "Frequently Asked Questions": "الأسئلة الشائعة", "Answer text for this frequently asked question.": "نص الإجابة عن هذا السؤال الشائع.", "Map placeholder": "مكان الخريطة", "Shop by your favorite brand.": "تسوّق حسب علامتك التجارية المفضلة.", "Choose how we should tell you when this product is back in stock. Pick one, or as many as you like.": "اختر الطريقة التي نخبرك بها عند عودة هذا المنتج إلى المخزون. اختر واحدة، أو أكثر كما تحب.", "We will message this number": "سنراسل هذا الرقم", "We will email this address": "سنراسل هذا العنوان", "Browser notifications": "إشعارات المتصفح", "Alert me in this browser": "نبّهني في هذا المتصفح", "You are on the list": "أنت على القائمة", "Remove notification": "إلغاء التنبيه", "Email address": "عنوان البريد الإلكتروني", "WhatsApp number": "رقم واتساب", "Close notification dialog": "إغلاق نافذة التنبيه", "Please enter a valid WhatsApp number.": "من فضلك أدخل رقم واتساب صحيحًا.", "Please enter a valid email address.": "من فضلك أدخل بريدًا إلكترونيًا صحيحًا.", "Choose at least one way to be notified: WhatsApp, email, or browser notifications.": "اختر وسيلة واحدة على الأقل للتنبيه: واتساب أو البريد أو إشعارات المتصفح.", "Subscribe to our weekly newsletter": "اشترك في نشرتنا الأسبوعية", "Get offers and new arrivals in your inbox.": "تصلك العروض والمنتجات الجديدة في بريدك.", "Your email address": "عنوان بريدك الإلكتروني", "Subscribe": "اشترك", "Electronics, computers, phones and accessories.": "إلكترونيات وكمبيوتر وهواتف وملحقات.", "Account Info": "معلومات الحساب", "Useful Links": "روابط مفيدة", "Disclaimer": "إخلاء مسؤولية", "Demo design reference with virtual placeholder images. Replace content, prices and images before production.": "مرجع تصميم تجريبي بصور افتراضية مؤقتة. استبدل المحتوى والأسعار والصور قبل الإطلاق.", "Copyright © MyCompany": "حقوق النشر © شركتي", "6.9-inch QHD+ display with Privacy Display, 200MP wide camera, built-in S Pen, Armor Aluminum frame, 5G and USB-C.": "شاشة QHD+ مقاس 6.9 بوصة مع وضع الخصوصية، وكاميرا واسعة 200 ميجابكسل، وقلم S Pen مدمج، وإطار Armor Aluminum، و5G وUSB-C.", "Apple's first foldable iPhone: titanium design, A20 Pro chip, Center Stage camera, 5G, MagSafe and USB-C.": "أول آيفون قابل للطي من Apple: تصميم من التيتانيوم، وشريحة A20 Pro، وكاميرا Center Stage، و5G وMagSafe وUSB-C.", "BUY MORE, SAVE MORE": "اشترِ أكثر، ووفّر أكثر", "Select a tier to set the quantity": "اختر شريحة لتحديد الكمية", "/ Units": "/ للقطعة", "1–2 Units at": "1–2 قطعة بسعر", "3–4 Units at": "3–4 قطع بسعر", "5–9 Units at": "5–9 قطع بسعر", "10+ Units at": "10 قطع فأكثر بسعر", "Color -": "اللون -", "In your wishlist": "في قائمة المفضلة", "Added to compare": "أُضيف للمقارنة", "Genuine Samsung product, covered by the standard 1-year brand warranty.": "منتج Samsung أصلي، مشمول بضمان العلامة القياسي لمدة سنة.", "Genuine Apple product, covered by the standard 1-year brand warranty.": "منتج Apple أصلي، مشمول بضمان العلامة القياسي لمدة سنة.", "Use code \"": "استخدم الكود «", "\" for discount 15% on your first order.": "» للحصول على خصم 15% على أول طلب.", "Extra": "خصم إضافي", "5% off": "5%", "on credit cards.": "عند الدفع بالبطاقات الائتمانية.", "Details": "التفاصيل", "Get prime plus": "احصل على عضوية Prime Plus", "membership": "العضوية", "for extra discount.": "لخصم إضافي.", "The extra 5% is applied at checkout when you pay by credit card, on top of the price shown here.": "تُطبَّق نسبة 5% الإضافية عند إتمام الشراء بالبطاقة الائتمانية، فوق السعر المعروض هنا.", "Members get an extra discount on every order, early access to drops like this one, and free express delivery.": "يحصل الأعضاء على خصم إضافي على كل طلب، ووصول مبكر للإصدارات مثل هذه، وتوصيل سريع مجاني.", "Estimate delivery times:": "أوقات التوصيل التقديرية:", "12-26 days": "12-26 يوم", "(International)": "(دولي)", "3-6 days": "3-6 أيام", "(Domestic).": "(محلي).", "Guaranteed": "إتمام شراء", "Safe Checkout": "آمن ومضمون", "SKU": "رمز المنتج", "USB-C, Stylus Support, OLED, 5G, Telephoto": "USB-C، دعم القلم، OLED، 5G، عدسة مقربة", "USB-C, 5G, Titanium, Foldable": "USB-C، 5G، تيتانيوم، قابل للطي", "Out of stock — leave your WhatsApp, email or browser notifications and we'll tell you the moment it's back.": "غير متوفر حاليًا — اترك واتساب أو بريدك أو فعّل إشعارات المتصفح، وسنخبرك لحظة عودته.", "Description": "الوصف", "Specifications": "المواصفات", "Reviews & Rating": "المراجعات والتقييم", "Shipping & Delivery": "الشحن والتوصيل", "Discover": "اكتشف", "We add new products every day. Explore our great range of products.": "نضيف منتجات جديدة كل يوم. استكشف تشكيلتنا الكبيرة من المنتجات.", "Best in Performance": "الأفضل في الأداء", "A 6.9-inch QHD+ screen that keeps your work private, a 200MP wide camera with telephoto reach, and the S Pen built into an Armor Aluminum frame — the Galaxy built for people who do everything on their phone.": "شاشة QHD+ مقاس 6.9 بوصة تحافظ على خصوصية عملك، وكاميرا واسعة 200 ميجابكسل بمدى مقرب، وقلم S Pen مدمج في إطار Armor Aluminum — هاتف Galaxy المصمم لمن ينجز كل شيء من هاتفه.", "A titanium foldable that opens into a full tablet-sized display and closes into a pocketable iPhone, with the A20 Pro chip, a Center Stage camera, MagSafe and USB-C.": "هاتف قابل للطي من التيتانيوم ينفتح ليصبح شاشة بحجم جهاز لوحي، ويُغلق ليعود آيفون في جيبك، مع شريحة A20 Pro وكاميرا Center Stage وMagSafe وUSB-C.", "Spatial sound that moves around you, from films to games.": "صوت محيطي يتحرك حولك، من الأفلام إلى الألعاب.", "Fast, stable wireless for streaming, calls and downloads.": "اتصال لاسلكي سريع ومستقر للبث والمكالمات والتنزيلات.", "Low-energy pairing for earbuds, watches and accessories.": "اقتران منخفض الطاقة للسماعات والساعات والملحقات.", "Ultra 4K Ready": "جاهز لـ 4K فائق", "Capture and play back sharp 4K video without breaking a sweat.": "صوّر وشغّل فيديو 4K حادًا من دون أي مجهود.", "Based on 2 reviews for the Samsung Galaxy S26 Ultra.": "بناءً على مراجعتين لهاتف Samsung Galaxy S26 Ultra.", "Based on 2 reviews for the Apple iPhone Duo.": "بناءً على مراجعتين لهاتف Apple iPhone Duo.", "Fast Service": "خدمة سريعة", "Within 48 hours": "خلال 48 ساعة", "In-stock orders leave the warehouse within 48 hours, packed and tracked from the moment they ship.": "تغادر الطلبات المتوفرة المخزن خلال 48 ساعة، معبأة ومتتبعة من لحظة شحنها.", "Domestic:": "محلي:", "International:": "دولي:", "Returns:": "الإرجاع:", "30 days, no questions asked": "30 يومًا، من دون أسئلة", "Support:": "الدعم:", "24 x 7, every day of the week": "على مدار الساعة، كل أيام الأسبوع", "Next: Apple iPhone Duo": "التالي: Apple iPhone Duo", "Next: Samsung Galaxy S26 Ultra": "التالي: Samsung Galaxy S26 Ultra", "Breadcrumb": "مسار التنقّل", "Product images": "صور المنتج", "Product information": "معلومات المنتج", "Previous image": "الصورة السابقة", "Next image": "الصورة التالية"};
   const TITLES_AR={"home-1":"الرئيسية 1 | برايم للإلكترونيات","home-2":"الرئيسية 2 | برايم للإلكترونيات",
     "shop":"المتجر | برايم للإلكترونيات","category":"الكمبيوتر وملحقاته | برايم للإلكترونيات",
     "subcategory":"اللابتوبات | برايم للإلكترونيات","product":"Samsung Galaxy S26 Ultra | برايم للإلكترونيات",
@@ -8341,10 +8527,12 @@ window.addEventListener('scroll',()=>{
     head.innerHTML='<div class="m-shop-title"><h1 data-m-title>Shop</h1><span data-m-count></span></div>'
       +'<div class="m-shop-tools">'
       +'<button type="button" data-m-filters>'+I.funnel+'<span>Show Filters</span><span class="filters-badge"></span></button>'
-      +'<button type="button" data-m-sortby>'+I.sort+'<span>Sort By</span></button></div>';
+      +'<button type="button" data-m-sortby>'+I.sort+'<span>Sort By</span></button></div>'
+      +'<div class="m-shop-actions"><div class="m-view-toggle" data-m-view-toggle></div></div>';
     toolbar.before(head);
     $('[data-m-filters]',head).addEventListener('click',openFilters);
     $('[data-m-sortby]',head).addEventListener('click',openSort);
+    window.PrimeShopView?.mount($('[data-m-view-toggle]',head));
     // The desktop heading stays the source of truth for title and count;
     // the phone just lays them out the way the screenshot does, with the
     // reference's 55 on the unfiltered shop.
@@ -11282,8 +11470,8 @@ window.addEventListener('scroll',()=>{
   new MutationObserver(()=>{if(modal.classList.contains('open'))updateSummary();})
     .observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
-  /* Entry points: Quick View, every product page, and the shop
-     toolbars. The phone product menu gets its own action row. */
+  /* Entry points: Quick View, every product page, and a card above
+     the shop filters. The phone product menu gets its own action row. */
   const openButton=(label,cls)=>{
     const b=document.createElement('button');
     b.type='button';
@@ -11314,16 +11502,22 @@ window.addEventListener('scroll',()=>{
       open(page,b,{qty:buyRow.querySelector('.qty input')?.value});
     });
   });
-  document.querySelectorAll('.shop-toolbar').forEach(toolbar=>{
-    const b=openButton('Select multiple products','');
-    toolbar.appendChild(b);
+  document.querySelectorAll('.filters').forEach(filters=>{
+    const b=openButton('Select multiple products','multi-sidebar-open');
+    b.setAttribute('aria-label','Select multiple products');
+    b.innerHTML='<span class="multi-sidebar-icon" aria-hidden="true">'+LAYERS+'</span>'
+      +'<span class="multi-sidebar-copy"><strong>Select multiple products</strong>'
+      +'<small>Choose variants &amp; quantities together</small></span>'
+      +'<span class="multi-sidebar-chev" aria-hidden="true">›</span>';
+    const first=filters.querySelector('.filter-card');
+    if(first)first.before(b);else filters.appendChild(b);
     b.addEventListener('click',()=>open(null,b));
   });
-  /* Phones hide the desktop toolbar behind their own shop head, so the
-     same entry point is repeated there, full width under the tools. */
+  /* Phones hide the filters sidebar in a drawer, so the same entry
+     point sits beside the view switch, under Filters / Sort. */
   document.querySelectorAll('.m-shop-head').forEach(head=>{
     const b=openButton('Select multiple products','m-multi-open');
-    head.appendChild(b);
+    (head.querySelector('.m-shop-actions')||head).appendChild(b);
     b.addEventListener('click',()=>open(null,b));
   });
   window.PrimeMultiSelect={open,close};
