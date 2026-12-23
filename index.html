@@ -3486,6 +3486,420 @@ html[data-theme="dark"] .cmp-clear:hover{background:#2d3b53;color:#fff}
  .product-card,.product-media .add-to-cart-bar,
  .list-view .product-media .actions{transition-duration:.15s}
 }
+
+/* ---- Desktop search dropdown ----
+   The reference desktop search in three stages: the empty field alone,
+   the first character brings products (picture, name, description, blue
+   price) with the result count inside the blue button, and typing more
+   adds suggestions and brands in a column at the inline start with the
+   products beside them. "See all N results" and the keyboard hints sit
+   in the footer. Phone keeps its own full-screen search, so everything
+   here is desktop-width only. */
+@media(min-width:768px){
+ .main-header{position:relative;z-index:140}
+ .search{position:relative;overflow:visible}
+ .search input{border-start-start-radius:999px;border-end-start-radius:999px}
+ .search button{border-start-end-radius:999px;border-end-end-radius:999px;white-space:nowrap}
+ [dir="rtl"] .search button{border-radius:999px 0 0 999px}
+ .search .d-search-count{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+ .d-search-live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .d-search-drop{position:absolute;top:calc(100% + 10px);left:0;z-index:400;
+  display:flex;flex-direction:column;width:min(860px,calc(100vw - 24px));
+  max-height:calc(100vh - 150px);background:#fff;border:1px solid #e3e6ee;border-radius:10px;
+  box-shadow:0 18px 45px rgba(15,23,42,.18);overflow:hidden;text-align:start;
+  animation:d-search-in .16s ease-out}
+ .d-search-drop[hidden]{display:none}
+ @keyframes d-search-in{from{opacity:0;transform:translateY(-4px)}}
+ .d-search-main{display:grid;overflow:auto;overscroll-behavior:contain}
+ .d-search-main.has-side{grid-template-columns:280px minmax(0,1fr)}
+ .d-search-side{padding:16px 20px;border-inline-end:1px solid #eceef2}
+ .d-search-products{padding:16px 20px;min-width:0}
+ .d-search-drop h3{font-family:var(--font-head),"Alexandria",Arial,sans-serif;font-size:11.5px;
+  font-weight:700;letter-spacing:.07em;color:#6e7684;margin:0 0 8px}
+ [dir="rtl"] .d-search-drop h3{letter-spacing:0;font-size:12.5px}
+ .d-search-side h3:not(:first-child){margin-top:18px}
+ .d-suggest{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;
+  padding:7px 8px;margin-inline:-8px;border:0;border-radius:8px;background:none;font:inherit;
+  font-size:14.5px;color:#222936;cursor:pointer;text-align:start}
+ .d-suggest b{font-weight:700}
+ .d-suggest .d-sug-count{color:#7a828f;font-size:13px}
+ .d-brand-chips{display:flex;flex-wrap:wrap;gap:8px}
+ .d-brand-chips button{display:inline-flex;align-items:center;gap:8px;min-height:40px;
+  padding-block:5px;padding-inline:13px 14px;border:1px solid #dfe3ea;border-radius:999px;
+  background:#fff;font:inherit;font-size:14px;color:#151a24;cursor:pointer}
+ .d-brand-chips img{display:block;width:auto;height:auto;max-width:84px;max-height:20px;object-fit:contain}
+ .d-brand-chips b{font-weight:600}
+ .d-brand-chips span{color:#7a828f;font-size:13px}
+ .d-result{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;
+  width:100%;padding:7px 8px;margin-inline:-8px;border:0;border-radius:8px;background:none;
+  font:inherit;text-align:start;cursor:pointer}
+ .d-result img{width:44px;height:44px;object-fit:cover;border-radius:6px;background:#f4f5f7}
+ .d-result b{display:block;font-family:var(--font-head),Arial,sans-serif;font-size:14.5px;
+  font-weight:600;color:#151a24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .d-result small{display:block;color:#7a828f;font-size:12.5px;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ [dir="rtl"] .d-result small{direction:ltr;text-align:left}
+ .d-result strong{color:#1d4ed8;font-size:14px;font-weight:700;white-space:nowrap;padding-inline-start:6px}
+ [dir="rtl"] .d-result strong{direction:ltr;unicode-bidi:isolate}
+ .d-suggest.is-active,.d-result.is-active,.d-brand-chips button.is-active{background:#f2f6ff}
+ .d-brand-chips button.is-active{border-color:#bfdbfe}
+ .d-search-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:0 0 auto;
+  padding:12px 20px;border-top:1px solid #eceef2}
+ .d-search-all{border:0;border-radius:8px;background:#e9eefe;color:#1d4ed8;font:inherit;
+  font-size:14px;font-weight:600;padding:9px 16px;cursor:pointer;white-space:nowrap}
+ .d-search-all.is-active{background:#dbe5fd}
+ .d-search-hints{display:flex;gap:16px;color:#7a828f;font-size:12.5px;white-space:nowrap}
+ .d-search-hints span{display:inline-flex;align-items:center;gap:4px}
+ .d-search-hints kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;
+  border:1px solid #dfe3ea;border-bottom-width:2px;border-radius:5px;background:#f8f9fb;
+  font-family:inherit;font-size:11px;color:#3f4756}
+ .d-search-none{text-align:center;padding:22px 20px 8px}
+ .d-search-none>svg{width:min(200px,60%);height:auto}
+ .d-search-none p{margin:10px 0 0;font-size:15px;font-weight:600;color:#3f4756;line-height:1.55}
+ .d-search-none p b{color:#1d4ed8}
+ .d-search-none small{display:block;margin-top:5px;font-size:13.5px;font-weight:400;color:#7a828f}
+ html[data-theme="dark"] .d-search-drop{background:#182035;border-color:#2d3b53;
+  box-shadow:0 18px 45px rgba(0,0,0,.5)}
+ html[data-theme="dark"] .d-search-side{border-inline-end-color:#2d3b53}
+ html[data-theme="dark"] .d-search-drop h3{color:#97a3b9}
+ html[data-theme="dark"] .d-suggest{color:#e9eff8}
+ html[data-theme="dark"] .d-suggest .d-sug-count{color:#8f9db4}
+ html[data-theme="dark"] .d-brand-chips button{border-color:#2d3b53;background:#f2f5fa;color:#17233a}
+ html[data-theme="dark"] .d-brand-chips span{color:#66758c}
+ html[data-theme="dark"] .d-result img{background:#182135}
+ html[data-theme="dark"] .d-result b{color:#e9eff8}
+ html[data-theme="dark"] .d-result small{color:#8f9db4}
+ html[data-theme="dark"] .d-result strong{color:#6f90ec}
+ html[data-theme="dark"] .d-suggest.is-active,html[data-theme="dark"] .d-result.is-active{background:#11223b}
+ html[data-theme="dark"] .d-brand-chips button.is-active{background:#e3edfd;border-color:#5b9bff}
+ html[data-theme="dark"] .d-search-foot{border-top-color:#2d3b53}
+ html[data-theme="dark"] .d-search-all{background:#121c3d;color:#6f90ec}
+ html[data-theme="dark"] .d-search-all.is-active{background:#132040}
+ html[data-theme="dark"] .d-search-hints{color:#8f9db4}
+ html[data-theme="dark"] .d-search-hints kbd{border-color:#2d3b53;background:#0f1930;color:#b5bece}
+ html[data-theme="dark"] .d-search-none p{color:#b5bece}
+ html[data-theme="dark"] .d-search-none p b{color:#6f90ec}
+ html[data-theme="dark"] .d-search-none small{color:#8f9db4}
+ /* The dropdown lives inside the search form, whose own button rule
+    (blue, pill-ended, centred grid) would otherwise paint every result
+    row blue; these restore each row's own shape. */
+ .search:focus-within{border-color:#1d4ed8;box-shadow:0 0 0 3px rgba(29,78,216,.15)}
+ .search input:focus{outline:none}
+ .search input::-webkit-search-cancel-button{display:none}
+ .search .d-suggest{display:flex;background:none;padding:7px 8px;border-radius:8px;
+  color:#222936;font-weight:400;place-items:normal}
+ .search .d-result{display:grid;background:none;padding:7px 8px;border-radius:8px;
+  color:inherit;font-weight:400;place-items:normal}
+ .search .d-brand-chips button{display:inline-flex;background:#fff;padding-block:5px;
+  padding-inline:13px 14px;border-radius:999px;color:#151a24;font-weight:400;place-items:normal}
+ .search .d-search-all{display:inline-block;background:#e9eefe;padding:9px 16px;
+  border-radius:8px;color:#1d4ed8;font-weight:600;place-items:normal}
+ .search .d-suggest.is-active,.search .d-result.is-active,
+ .search .d-brand-chips button.is-active{background:#f2f6ff}
+ .search .d-search-all.is-active{background:#dbe5fd}
+ html[data-theme="dark"] .search .d-suggest{color:#e9eff8}
+ html[data-theme="dark"] .search .d-brand-chips button{background:#f2f5fa;color:#17233a}
+ html[data-theme="dark"] .search .d-search-all{background:#121c3d;color:#6f90ec}
+ html[data-theme="dark"] .search .d-suggest.is-active,
+ html[data-theme="dark"] .search .d-result.is-active{background:#11223b}
+ html[data-theme="dark"] .search .d-brand-chips button.is-active{background:#e3edfd}
+ html[data-theme="dark"] .search .d-search-all.is-active{background:#132040}
+}
+@media(min-width:768px) and (max-width:991.98px){
+ .d-search-main.has-side{grid-template-columns:240px minmax(0,1fr)}
+ .d-search-hints{display:none}
+}
+@media(prefers-reduced-motion:reduce){.d-search-drop{animation:none}}
+
+/* ---- Quick View: balanced configurator layout ----
+   The picture column stretches to the full height of the dialog, the
+   colour choices sit in one tidy panel, Standard and Gangs share a
+   row with Connectivity full-width beneath them, and stock plus the
+   buy/notify actions close the column as a clear footer. The same
+   rules cover desktop, phone, Arabic (logical properties throughout)
+   and dark mode. */
+#quickView{padding:18px;background:rgba(15,23,42,.58);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#quickView [hidden]{display:none!important}
+#quickView .modal-card{width:min(980px,100%);max-height:calc(100dvh - 36px);
+  align-items:stretch;gap:26px;padding:22px;border:1px solid #e2e8f0;
+  border-radius:22px;box-shadow:0 28px 70px rgba(15,23,42,.32)}
+#quickView .modal-card .close{top:14px;right:auto;left:auto;inset-inline-end:14px;
+  width:40px;height:40px;border:1px solid #e2e8f0;background:#fff;
+  color:#334155;box-shadow:0 4px 14px rgba(15,23,42,.12)}
+#quickView .modal-card .close:hover{background:#f1f5f9;color:#0f172a}
+#quickView .modal-card .close:focus-visible,
+#quickView .qv-full-product:focus-visible,
+#quickView .qv-actions .btn:focus-visible,
+#quickView .qv-multi-open:focus-visible,
+#quickView .pills button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+#quickView .qv-media-col{display:flex;flex-direction:column;min-width:0;min-height:0}
+#quickView .qv-media{position:relative;flex:1 1 auto;min-height:340px;
+  overflow:hidden;border:1px solid #e2e8f0;border-radius:16px;
+  background:linear-gradient(160deg,#eef5ff 0%,#f8fafc 58%,#eefaf4 100%)}
+#quickView .qv-media .qv-image{position:absolute;inset:0;width:100%;height:100%;
+  max-height:none;aspect-ratio:auto;object-fit:contain}
+#quickView[data-sw-product] .qv-media .qv-image{object-fit:contain;transform:scale(1.28)}
+#quickView .qv-badge{top:12px;left:auto;right:auto;inset-inline-start:12px;
+  padding:.34rem .62rem;border-radius:999px;font-size:11.5px;font-weight:700}
+#quickView .qv-media-col .qv-full-product{align-self:stretch;justify-content:center;
+  min-height:46px;margin:10px 0 0;padding:.55rem 1rem;border:1px solid #dbeafe;
+  border-radius:12px;background:#f8fbff;color:#1d4ed8;font-size:14.5px;
+  text-decoration:none}
+#quickView .qv-media-col .qv-full-product:hover{background:#eff6ff;
+  text-decoration:none}
+#quickView .qv-details{min-width:0;min-height:0}
+#quickView .qv-category{margin:2px 0 0;color:#64748b;font-size:12px;
+  font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+[dir="rtl"] #quickView .qv-category{letter-spacing:0;text-transform:none;
+  font-size:13px}
+#quickView .qv-details h2{margin:5px 0 6px;padding-inline-end:46px;
+  font-size:30px;line-height:1.16;letter-spacing:-.01em}
+[dir="rtl"] #quickView .qv-details h2{letter-spacing:0;line-height:1.3}
+#quickView .qv-rating{margin:0;color:#334155;font-size:14px;font-weight:700}
+#quickView .price.big{display:flex;align-items:baseline;flex-wrap:wrap;
+  gap:6px 10px;margin:10px 0 0;padding-bottom:14px;
+  border-bottom:1px solid #eef2f7;line-height:1.15}
+#quickView .price.big>strong{flex:none;color:#1d4ed8;font-size:28px;font-weight:800}
+#quickView .price.big del{display:inline;color:#94a3b8;font-size:15px;font-weight:600}
+[dir="rtl"] #quickView .price.big{justify-content:flex-end}
+#quickView .qv-variant{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;column-gap:14px;margin:14px 0 0;padding:13px 14px;
+  border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc}
+#quickView .qv-color-label{grid-column:1;grid-row:1;margin:0;color:#334155;font-size:13.5px}
+#quickView .qv-color-label b{color:#0f172a}
+#quickView .qv-variant-note{grid-column:2;grid-row:1;margin:0;color:#64748b;font-size:12.5px;
+  font-weight:600;text-align:end}
+#quickView .qv-swatches{grid-column:1/-1;grid-row:2;display:flex;flex-wrap:wrap;
+  gap:9px;margin:11px 0 0}
+#quickView .qv-swatches:has(.sw-color-tile){margin-inline:0}
+#quickView .qv-swatches .swatch{width:38px;height:38px;border-color:#d7dee8;
+  border-radius:50%}
+#quickView .qv-swatches .sw-color-tile{border-radius:10px}
+#quickView .qv-swatches .sw-color-tile[data-sw-shape="square"]{
+  width:54px;height:auto;aspect-ratio:1}
+#quickView .qv-swatches .sw-color-tile[data-sw-shape="tall"]{
+  width:42px;height:auto;aspect-ratio:3/5}
+#quickView .qv-label{margin:15px 0 8px;color:#475569;font-size:13px;
+  font-weight:700}
+#quickView .pills{gap:8px}
+#quickView .pills button{min-height:44px;padding:.55rem 1rem;
+  border-color:#d7dee8;border-radius:12px;background:#fff;color:#334155;
+  font-weight:600}
+#quickView .pills button.active{border-color:#1d4ed8;background:#1d4ed8;
+  color:#fff}
+#quickView .qv-sw-controls{display:grid;grid-template-columns:1fr 1fr;
+  column-gap:18px;row-gap:8px;margin-top:12px;padding:13px 14px;
+  border:1px solid #e2e8f0;border-radius:14px;background:#fff}
+#quickView .qv-sw-controls .sw-group-label{margin:0;color:#475569;
+  font-size:12.5px;font-weight:700;line-height:1.35}
+#quickView .qv-sw-controls .sw-row{gap:8px;align-items:end}
+#quickView .qv-sw-controls .sw-row:has(>.sw-img-pill){
+  grid-template-columns:repeat(4,auto);justify-content:start}
+#quickView .qv-sw-controls .sw-img-pill[data-sw-shape="square"]{
+  width:54px;height:auto;aspect-ratio:1;padding:0;border-radius:10px}
+#quickView .qv-sw-controls .sw-img-pill[data-sw-shape="tall"]{
+  width:42px;height:auto;aspect-ratio:3/5;padding:0;border-radius:10px}
+#quickView .qv-sw-controls .sw-logo-pill{min-height:46px;height:46px;
+  padding:5px 10px;border-radius:11px}
+#quickView .qv-sw-controls .sw-logo-pill img{max-height:27px}
+#quickView .qv-sw-controls .sw-rf-row{grid-column:1/-1;
+  grid-template-columns:104px minmax(0,1fr);align-items:center}
+#quickView .qv-sw-controls .sw-rf-badge{height:46px;border-radius:11px}
+#quickView .qv-sw-controls .sw-rf-text{grid-column:auto}
+#quickView .qv-sw-controls .sw-note{grid-column:1/-1;margin:2px 0 0;
+  color:#475569;font-size:12.5px;line-height:1.45}
+/* With a Standard choice: Standard | Gangs, then Connectivity across. */
+#quickView .qv-sw-controls:has(.sw-plate-row)>:nth-child(1){grid-column:1;grid-row:1}
+#quickView .qv-sw-controls:has(.sw-plate-row)>:nth-child(2){grid-column:1;grid-row:2}
+#quickView .qv-sw-controls:has(.sw-plate-row)>:nth-child(3){grid-column:2;grid-row:1}
+#quickView .qv-sw-controls:has(.sw-plate-row)>:nth-child(4){grid-column:2;grid-row:2}
+#quickView .qv-sw-controls:has(.sw-plate-row)>:nth-child(5){
+  grid-column:1/-1;grid-row:3;margin-top:4px}
+#quickView .qv-sw-controls:has(.sw-plate-row)>:nth-child(6){
+  grid-column:1/-1;grid-row:4;grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+/* Without one: Gangs | Connectivity, RF and the note across. */
+#quickView .qv-sw-controls:not(:has(.sw-plate-row))>:nth-child(1){grid-column:1;grid-row:1}
+#quickView .qv-sw-controls:not(:has(.sw-plate-row))>:nth-child(2){grid-column:1;grid-row:2}
+#quickView .qv-sw-controls:not(:has(.sw-plate-row))>:nth-child(3){grid-column:2;grid-row:1}
+#quickView .qv-sw-controls:not(:has(.sw-plate-row))>:nth-child(4){
+  grid-column:2;grid-row:2;align-self:center;
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+#quickView .qv-stock{display:flex;align-items:center;gap:8px;margin:14px 0 0;
+  padding:10px 12px;border:1px solid #bbf7d0;border-radius:12px;
+  background:#f0fdf4;color:#15803d;font-size:14px;font-weight:700;line-height:1.35}
+#quickView .qv-stock::before{content:"";width:8px;height:8px;flex:0 0 auto;
+  border-radius:50%;background:currentColor}
+#quickView .qv-stock.low{border-color:#fde68a;background:#fffbeb;color:#b45309}
+#quickView .qv-stock.out{border-color:#fecaca;background:#fef2f2;color:#dc2626}
+#quickView .qv-stock-bar{max-width:none;margin:8px 2px 0}
+#quickView .qv-actions{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);
+  gap:10px;align-items:stretch;margin-top:14px;padding-top:14px;
+  border-top:1px solid #e8edf3}
+#quickView .qv-actions .qty{border-color:#d7dee8;border-radius:12px;background:#fff}
+#quickView .qv-actions .qty button{width:42px;min-height:52px;background:#f8fafc;
+  color:#1d4ed8;font-size:18px}
+#quickView .qv-actions .qty input{width:42px;font-weight:700}
+#quickView .qv-actions .btn{min-height:52px;padding:.65rem 1rem;border-radius:12px;
+  font-size:15px;font-weight:700;line-height:1.25}
+#quickView .qv-actions [data-qv-buy]{border-color:#cbd5e1;background:#fff;
+  color:#0f172a}
+#quickView .qv-actions [data-qv-buy]:hover{border-color:#93c5fd;background:#f8fbff}
+#quickView .qv-actions .qv-notify{grid-column:1/-1;min-height:54px}
+#quickView .qv-actions .qv-multi-open{grid-column:1/-1;width:100%;
+  min-height:48px;margin:0;border-radius:12px}
+@media(min-width:768px){
+ #quickView .modal-card{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  overflow:hidden}
+ #quickView .qv-details{overflow-y:auto;overscroll-behavior:contain;
+  padding-inline-end:4px;scrollbar-width:thin}
+ #quickView .qv-actions{position:sticky;bottom:0;z-index:2;background:#fff;
+  padding-bottom:2px}
+}
+@media(min-width:768px) and (max-width:991.98px){
+ #quickView .modal-card{gap:20px;padding:18px}
+ #quickView .qv-details h2{font-size:26px}
+ #quickView .qv-sw-controls{column-gap:14px;padding:12px}
+ #quickView .qv-sw-controls .sw-img-pill[data-sw-shape="square"],
+ #quickView .qv-swatches .sw-color-tile[data-sw-shape="square"]{width:46px}
+ #quickView .qv-sw-controls .sw-img-pill[data-sw-shape="tall"],
+ #quickView .qv-swatches .sw-color-tile[data-sw-shape="tall"]{width:36px}
+ #quickView .qv-actions{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}
+ #quickView .qv-actions .qty button{width:36px}
+ #quickView .qv-actions .qty input{width:36px}
+ #quickView .qv-actions .btn{padding-inline:.6rem;font-size:14px}
+}
+@media(min-width:768px) and (max-height:780px){
+ #quickView{padding:12px}
+ #quickView .modal-card{max-height:calc(100dvh - 24px);padding:18px;gap:22px}
+ #quickView .qv-media{min-height:300px}
+ #quickView .qv-details h2{font-size:26px}
+ #quickView .price.big{padding-bottom:11px}
+ #quickView .price.big strong{font-size:25px}
+ #quickView .qv-variant,#quickView .qv-sw-controls{padding:11px 12px}
+ #quickView .qv-sw-controls .sw-img-pill[data-sw-shape="square"],
+ #quickView .qv-swatches .sw-color-tile[data-sw-shape="square"]{width:48px}
+ #quickView .qv-sw-controls .sw-img-pill[data-sw-shape="tall"],
+ #quickView .qv-swatches .sw-color-tile[data-sw-shape="tall"]{width:38px}
+ #quickView .qv-stock{margin-top:11px;padding-block:8px}
+ #quickView .qv-actions{margin-top:11px;padding-top:11px}
+}
+@media(max-width:767.98px){
+ #quickView{padding:8px;place-items:end center}
+ #quickView .modal-card{grid-template-columns:minmax(0,1fr);gap:14px;
+  width:100%;max-height:calc(100dvh - 16px);overflow-y:auto;
+  overscroll-behavior:contain;padding:14px 14px calc(14px + var(--safe-bottom));
+  border-radius:20px}
+ #quickView .modal-card .close{top:10px;inset-inline-end:10px}
+ #quickView .qv-media{flex:none;height:min(34dvh,260px);min-height:210px}
+ #quickView .qv-media .qv-image{height:100%;max-height:none;aspect-ratio:auto}
+ #quickView .qv-media-col .qv-full-product{min-height:44px;margin-top:8px}
+ #quickView .qv-details{overflow:visible;padding-inline-end:0}
+ #quickView .qv-details h2{font-size:24px}
+ #quickView .price.big{padding-bottom:12px}
+ #quickView .price.big strong{font-size:24px}
+ #quickView .qv-variant{margin-top:12px;padding:12px}
+ #quickView .qv-swatches .sw-color-tile[data-sw-shape="square"]{width:48px}
+ #quickView .qv-swatches .sw-color-tile[data-sw-shape="tall"]{width:38px}
+ /* On the phone each label sits beside its choices, so Standard,
+    Gangs and Connectivity read as three clean rows. */
+ #quickView .qv-sw-controls{grid-template-columns:82px minmax(0,1fr);
+  column-gap:10px;row-gap:10px;margin-top:10px;padding:12px}
+ #quickView .qv-sw-controls:has(.sw-plate-row)>:nth-child(n):not(.sw-rf-row):not(.sw-note),
+ #quickView .qv-sw-controls:not(:has(.sw-plate-row))>:nth-child(n):not(.sw-rf-row):not(.sw-note){
+  grid-column:auto;grid-row:auto;margin-top:0}
+ #quickView .qv-sw-controls .sw-group-label{align-self:center}
+ #quickView .qv-sw-controls .sw-row:has(>.sw-img-pill){
+  grid-template-columns:repeat(4,auto)}
+ #quickView .qv-sw-controls .sw-img-pill[data-sw-shape="square"]{width:46px}
+ #quickView .qv-sw-controls .sw-img-pill[data-sw-shape="tall"]{width:36px}
+ #quickView .qv-sw-controls .sw-conn{
+  grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+ #quickView .qv-sw-controls .sw-logo-pill{min-height:44px;height:44px;
+  padding-inline:6px}
+ #quickView .qv-sw-controls .sw-rf-row{grid-column:1/-1;
+  grid-template-columns:96px minmax(0,1fr)}
+ #quickView .qv-sw-controls .sw-note{grid-column:1/-1}
+ #quickView .qv-stock{margin-top:12px}
+ #quickView .qv-actions{position:sticky;bottom:calc(-14px - var(--safe-bottom));
+  z-index:2;margin-top:12px;padding:12px 0 calc(2px + var(--safe-bottom));
+  background:#fff}
+ #quickView .qv-actions .qty button{width:38px}
+ #quickView .qv-actions .qty input{width:38px}
+ #quickView .qv-actions .btn{padding-inline:.55rem;font-size:14px}
+}
+@media(max-width:380px){
+ #quickView .qv-sw-controls{grid-template-columns:72px minmax(0,1fr);padding:11px}
+ #quickView .qv-sw-controls .sw-img-pill[data-sw-shape="square"]{width:40px}
+ #quickView .qv-sw-controls .sw-img-pill[data-sw-shape="tall"]{width:32px}
+ #quickView .qv-variant{grid-template-columns:minmax(0,1fr)}
+ #quickView .qv-variant-note{grid-column:1;grid-row:2;text-align:start;margin-top:3px}
+ #quickView .qv-swatches{grid-row:3}
+ #quickView .qv-actions{grid-template-columns:auto minmax(0,1fr)}
+ #quickView .qv-actions [data-qv-buy]{grid-column:1/-1}
+}
+html[data-theme="dark"] #quickView{background:rgba(3,7,18,.66)}
+html[data-theme="dark"] #quickView .modal-card{border-color:#2d3b53;
+  background:#182035;box-shadow:0 28px 70px rgba(0,0,0,.55)}
+html[data-theme="dark"] #quickView .modal-card .close{border-color:#33415e;
+  background:#182035;color:#dbe5f5}
+html[data-theme="dark"] #quickView .modal-card .close:hover{background:#22304d;
+  color:#fff}
+html[data-theme="dark"] #quickView .qv-media{border-color:#2d3b53;
+  background:linear-gradient(160deg,#132640 0%,#182135 58%,#10251c 100%)}
+html[data-theme="dark"] #quickView .qv-media-col .qv-full-product{
+  border-color:#214b83;background:#11243b;color:#93c5fd}
+html[data-theme="dark"] #quickView .qv-media-col .qv-full-product:hover{
+  background:#132c4a}
+html[data-theme="dark"] #quickView .qv-category{color:#99a5bb}
+html[data-theme="dark"] #quickView .qv-rating{color:#dbe5f5}
+html[data-theme="dark"] #quickView .price.big{border-bottom-color:#2d3b53}
+html[data-theme="dark"] #quickView .price.big strong{color:#6f90ec}
+html[data-theme="dark"] #quickView .price.big del{color:#798aa6}
+html[data-theme="dark"] #quickView .qv-variant{border-color:#2d3b53;
+  background:#141f33}
+html[data-theme="dark"] #quickView .qv-color-label{color:#bac2d1}
+html[data-theme="dark"] #quickView .qv-color-label b{color:#e9eff8}
+html[data-theme="dark"] #quickView .qv-variant-note{color:#99a5bb}
+html[data-theme="dark"] #quickView .qv-label,
+html[data-theme="dark"] #quickView .qv-sw-controls .sw-group-label{color:#bac2d1}
+html[data-theme="dark"] #quickView .pills button{border-color:#33415e;
+  background:#182035;color:#dbe5f5}
+html[data-theme="dark"] #quickView .pills button.active{border-color:#547be8;
+  background:#1d4ed8;color:#fff}
+html[data-theme="dark"] #quickView .qv-sw-controls{border-color:#2d3b53;
+  background:#141f33}
+html[data-theme="dark"] #quickView .qv-sw-controls .sw-note{color:#bac2d1}
+html[data-theme="dark"] #quickView .qv-stock{border-color:#1e5c38;
+  background:#0c2b1a;color:#4ade80}
+html[data-theme="dark"] #quickView .qv-stock.low{border-color:#7c5410;
+  background:#2b1d05;color:#f4aa71}
+html[data-theme="dark"] #quickView .qv-stock.out{border-color:#7f1d1d;
+  background:#2b0f14;color:#f87171}
+html[data-theme="dark"] #quickView .qv-actions{border-top-color:#2d3b53;
+  background:#182035}
+html[data-theme="dark"] #quickView .qv-actions .qty{border-color:#33415e;
+  background:#182035}
+html[data-theme="dark"] #quickView .qv-actions .qty button{background:#141f33;
+  color:#93c5fd}
+html[data-theme="dark"] #quickView .qv-actions [data-qv-buy]{
+  border-color:#33415e;background:#182035;color:#e9eff8}
+html[data-theme="dark"] #quickView .qv-actions [data-qv-buy]:hover{
+  border-color:#547be8;background:#11243b}
+@media(prefers-reduced-motion:reduce){
+ #quickView .qv-media-col .qv-full-product svg{transition:none}
+}
+
+/* Cart lines: a red trash icon instead of the word Remove. */
+.cart-remove{display:grid;place-items:center;width:44px;height:44px;
+  min-height:44px;padding:0;border-radius:10px;background:transparent;
+  color:#dc2626}
+.cart-remove svg{width:21px;height:21px;display:block}
+.cart-remove:hover{background:#fef2f2;color:#b91c1c}
+.cart-remove:focus-visible{outline:3px solid #fca5a5;outline-offset:2px}
+html[data-theme="dark"] .cart-remove{color:#f87171}
+html[data-theme="dark"] .cart-remove:hover{background:rgba(220,38,38,.16);
+  color:#fca5a5}
 </style>
 </head>
 <body>
@@ -4949,7 +5363,7 @@ showPage(pageFromHash(), false);
       +'<button type="button" data-cart-step="-1" aria-label="Decrease quantity of '+esc(l.title)+'">−</button>'
       +'<input value="'+l.qty+'" min="1" max="'+cartLineMax(l)+'" data-cart-qty inputmode="numeric" aria-label="Quantity of '+esc(l.title)+'">'
       +'<button type="button" data-cart-step="1" aria-label="Increase quantity of '+esc(l.title)+'">+</button></div>'
-      +'<button type="button" class="cart-remove" data-cart-remove>Remove</button>'
+      +'<button type="button" class="cart-remove" data-cart-remove title="Remove" aria-label="Remove '+esc(l.title)+' from cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="m6.5 7 1 13h9l1-13"/><path d="M10 11v5M14 11v5"/></svg></button>'
       +'<span class="cart-line-total">'+money(l.price*l.qty)+'</span></div></div></article>';
   }
   function renderCart(){
@@ -5286,7 +5700,7 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
       heading:el.querySelector('.shop-toolbar h1'),sort:el.querySelector('.shop-toolbar select'),
       loadMore:el.querySelector('.load-more'),shown:PAGE_SIZE,
       strip:el.querySelector('.cat-strip'),stripKey:undefined,
-      context:{category:null,sub:null}};
+      context:{category:null,sub:null},search:null};
     shopPages[name]=st;
     buildFilters(st);
     // The strip's main categories and their pictures, as authored, so
@@ -5383,6 +5797,7 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
   }
   function matches(st,card){
     const p=card._p;if(!p)return true;
+    if(st.search&&!st.search.cards.has(card))return false;
     if(st.context.sub&&p.sub!==st.context.sub)return false;
     if(st.context.category&&p.category!==st.context.category)return false;
     const has=(group,ok)=>{const v=selected(st,group);return !v.length||ok(v);};
@@ -5407,7 +5822,11 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
       'Price - High to Low':(a,b)=>b._p.price-a._p.price||a._p.idx-b._p.idx,
       'Name (A-Z)':(a,b)=>a._p.title.localeCompare(b._p.title)||a._p.idx-b._p.idx,
       'Newest Arrivals':(a,b)=>(b._p.isNew-a._p.isNew)||a._p.idx-b._p.idx
-    }[mode]||((a,b)=>a._p.idx-b._p.idx);
+    }[mode]||(st.search
+      ?(a,b)=>(st.search.order.get(a)??Number.MAX_SAFE_INTEGER)
+        -(st.search.order.get(b)??Number.MAX_SAFE_INTEGER)
+        ||a._p.idx-b._p.idx
+      :(a,b)=>a._p.idx-b._p.idx);
     [...st.cards].sort(by).forEach(c=>st.grid.appendChild(c));
     return [...st.grid.querySelectorAll('.product-card')];
   }
@@ -5415,6 +5834,8 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
   // without reopening anything. Clear Filters leads the row.
   function activeChoices(st){
     const out=[];
+    if(st.search)out.push({label:'\u201c'+st.search.query+'\u201d',
+      clear:()=>{st.search=null;}});
     if(st.context.sub)out.push({label:st.context.sub,clear:()=>setCategory(st,st.context.category,null)});
     else if(st.context.category&&st.name==='shop')out.push({label:st.context.category,clear:()=>setCategory(st,null,null)});
     ['Brand','Storage','Display Size','Color','Availability','Rating','Tags'].forEach(group=>{
@@ -5442,7 +5863,7 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
     ordered.forEach(c=>c.hidden=true);
     matched.slice(0,st.shown).forEach(c=>c.hidden=false);
     const total=matched.length,visible=Math.min(st.shown,total);
-    const title=st.context.sub||st.context.category||'All Products';
+    const title=st.search?'Search results':st.context.sub||st.context.category||'All Products';
     if(st.heading){
       st.heading.textContent=title+' - '+total+(total===1?' item':' items');
       // The phone head reads these instead of parsing the heading back:
@@ -5530,6 +5951,7 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
     row.innerHTML=subs.map(s2=>'<a href="#/subcategory" data-subcategory="'+esc(s2)+'">'+esc(s2)+'</a>').join('');
   }
   function setContext(st,category,sub){
+    st.search=null;
     st.filters.querySelectorAll('input[type=checkbox]').forEach(b=>{b.checked=false;});
     st.filters.querySelectorAll('[data-filter-search]').forEach(i=>{
       i.value='';
@@ -5567,6 +5989,23 @@ const FILTER_BRANDS=['Apple','Canon','HP','Microsoft','Nothing','Samsung','Sony'
       setContext(shopPages.category,target.cat,null);
     }
   });
+  // "See all N results" lands here with the very cards the search
+  // counted, in the order it ranked them -- never a brand/category
+  // approximation, which would add or drop products whenever the
+  // matches span several brands or categories. Every counted card is
+  // shown at once (no Load more hiding part of the N), and the set
+  // stays a removable chip so Clear Filters returns to All Products.
+  window.PrimeShopSearch={
+    show(query,cards){
+      const st=shopPages.shop;if(!st||!cards.length)return false;
+      setContext(st,null,null);
+      st.search={query,cards:new Set(cards),
+        order:new Map(cards.map((c,i)=>[c,i]))};
+      st.shown=Math.max(PAGE_SIZE,cards.length);
+      applyFilters(st);
+      return true;
+    }
+  };
   if(shopPages.shop)applyFilters(shopPages.shop);
   if(shopPages.category)setContext(shopPages.category,'Computers & Accessories',null);
   if(shopPages.subcategory)setContext(shopPages.subcategory,'Computers & Accessories','Laptops');
@@ -6716,6 +7155,8 @@ window.addEventListener('scroll',()=>{
     [/^(.+) - (\d+) items?$/,m=>tr(m[1])+' - '+m[2]+' '+plural(+m[2],'منتج','منتجات','منتج')],
     [/^Showing (\d+) of (\d+) results$/,m=>'عرض '+m[1]+' من '+m[2]+' نتيجة'],
     [/^Show (\d+) results?$/,m=>'عرض '+m[1]+' نتيجة'],
+    [/^See all (\d+) results?$/,m=>'عرض كل '+m[1]+' نتيجة'],
+    [/^(\d+) result\(s\)$/,m=>m[1]+' نتيجة'],
     [/^(\d+) Products$/,m=>m[1]+' '+plural(+m[1],'منتج','منتجات','منتج')],
     [/^(\d+) items?$/,m=>m[1]+' '+plural(+m[1],'منتج','منتجات','منتج')],
     [/^\((\d+) items?\)$/,m=>'('+m[1]+' '+plural(+m[1],'منتج','منتجات','منتج')+')'],
@@ -6741,6 +7182,7 @@ window.addEventListener('scroll',()=>{
     [/^Show image (\d+): (.+)$/,m=>'عرض الصورة '+m[1]+': '+m[2]],
     [/^Notify me when available: (.+)$/,m=>'نبّهني عند التوفر: '+m[1]],
     [/^Notification set for (.+)$/,m=>'تم ضبط التنبيه لـ '+m[1]],
+    [/^Remove (.+) from cart$/,m=>'إزالة '+m[1]+' من السلة'],
     [/^Decrease quantity of (.+)$/,m=>'تقليل كمية '+m[1]],
     [/^Increase quantity of (.+)$/,m=>'زيادة كمية '+m[1]],
     [/^Quantity of (.+)$/,m=>'كمية '+m[1]],
@@ -6847,7 +7289,8 @@ window.addEventListener('scroll',()=>{
     "BRANDS":"العلامات التجارية","PRODUCTS":"المنتجات","SUGGESTIONS":"اقتراحات",
     "Search products...":"ابحث عن منتجات...","Search products":"البحث عن منتجات",
     "No results found for":"مفيش نتائج لـ","Please try another search.":"جرّب تبحث بكلمة تانية.",
-    "See all products":"عرض كل المنتجات",
+    "See all products":"عرض كل المنتجات","Search results":"نتائج البحث",
+    "to navigate":"للتنقل","to select":"للاختيار","to close":"للإغلاق",
     "Lowest price":"الأقل سعرًا","Highest price":"الأعلى سعرًا","Name A-Z":"الاسم أ-ي",
     "Back to top":"العودة إلى الأعلى",
     "1 Product":"منتج واحد"});
@@ -8265,7 +8708,7 @@ window.addEventListener('scroll',()=>{
     $('[data-m-sim-x]',box).addEventListener('click',closeSheets);
     $$('[data-m-sim-open]',box).forEach(b=>b.addEventListener('click',()=>{
       const c=hits[+b.dataset.mSimOpen];closeSheets();
-      $('h3 a',c)?.click()||(location.hash='#/product');
+      {const l=$('h3 a',c);if(l)l.click();else location.hash='#/product';}
     }));
     $$('[data-m-sim-buy]',box).forEach(b=>b.addEventListener('click',()=>{
       const c=hits[+b.dataset.mSimBuy];closeSheets();
@@ -8459,7 +8902,7 @@ window.addEventListener('scroll',()=>{
     }));
     $$('[data-m-hit]',results).forEach(b=>b.addEventListener('click',()=>{
       const c=lastMatches[+b.dataset.mHit];closeSearch();
-      $('h3 a',c.card)?.click()||(location.hash='#/product');
+      {const l=$('h3 a',c.card);if(l)l.click();else location.hash='#/product';}
     }));
   }
   // 'input' covers typing, backspacing to empty, cutting and pasting.
@@ -8490,6 +8933,213 @@ window.addEventListener('scroll',()=>{
   }
   searchBtn.addEventListener('click',openSearch);
   nav?.querySelector('[data-m-nav-search]')?.addEventListener('click',openSearch);
+
+  /* ---------- desktop search dropdown ----------
+     The same catalogue and brand logos as the phone search above, in the
+     reference desktop shape: an empty field shows nothing; the first
+     character lists products (picture, name, description, blue price)
+     and puts the result count inside the blue button; typing more adds
+     suggestions and brands in a column at the inline start, products
+     beside them. The footer carries "See all N results" and the
+     keyboard hints — arrows move, Enter selects, Esc closes. */
+  const dForm=$('.main-header .search');
+  if(dForm){
+    const dInput=$('input',dForm), dBtn=$('button',dForm);
+    const dIcon=dBtn.innerHTML;
+    const drop=document.createElement('div');
+    drop.className='d-search-drop';drop.id='dSearchDrop';drop.hidden=true;
+    drop.setAttribute('role','listbox');drop.setAttribute('aria-label','Search results');
+    const live=document.createElement('span');
+    live.className='d-search-live';live.setAttribute('aria-live','polite');
+    dForm.append(drop,live);
+    dInput.setAttribute('role','combobox');
+    dInput.setAttribute('aria-expanded','false');
+    dInput.setAttribute('aria-controls','dSearchDrop');
+    dInput.setAttribute('aria-autocomplete','list');
+    dInput.setAttribute('autocomplete','off');
+    let dMatches=[],dBrands=[],dSuggestions=[],dItems=[],dActive=-1,dOpen=false,dCount=-1;
+    const DESKTOP=window.matchMedia('(min-width:768px)');
+    function dClose(){
+      dOpen=false;dActive=-1;drop.hidden=true;
+      dInput.setAttribute('aria-expanded','false');
+      dInput.removeAttribute('aria-activedescendant');
+      if(dCount!==-1){dCount=-1;dBtn.innerHTML=dIcon;live.textContent='';}
+    }
+    function dClear(){dInput.value='';dMatches=[];dClose();}
+    // Wider than the field, centred on it, but never past the viewport.
+    function dPlace(){
+      const r=dForm.getBoundingClientRect();
+      const w=Math.min(860,window.innerWidth-24);
+      drop.style.width=w+'px';
+      const left=Math.min(Math.max(12,r.left+r.width/2-w/2),
+        Math.max(12,window.innerWidth-12-w));
+      drop.style.left=(left-r.left)+'px';
+    }
+    // Names and brands that start with the query lead, then word starts,
+    // then plain substring hits — "sa" opens on Samsung, not on whatever
+    // merely contains the letters.
+    function dRank(c,q){
+      const name=c.name.toLowerCase(),brand=c.brand.toLowerCase();
+      if(name.startsWith(q))return 0;
+      if(brand.startsWith(q))return 1;
+      if(name.split(/[^a-z0-9]+/).some(w=>w.startsWith(q)))return 2;
+      if((c.sub+' '+c.cat).toLowerCase().startsWith(q))return 3;
+      if(name.includes(q))return 4;
+      return 5;
+    }
+    function dFoot(allLabel){
+      return '<div class="d-search-foot">'
+        +'<button type="button" class="d-search-all" role="option" aria-selected="false" data-d-item data-d-kind="all">'
+        +esc(allLabel)+'</button>'
+        +'<div class="d-search-hints" aria-hidden="true">'
+        +'<span><kbd>↑</kbd><kbd>↓</kbd> to navigate</span>'
+        +'<span><kbd>↵</kbd> to select</span>'
+        +'<span><kbd>esc</kbd> to close</span></div></div>';
+    }
+    function dRender(){
+      const raw=dInput.value.trim(),q=raw.toLowerCase();
+      if(!q||!DESKTOP.matches){dMatches=[];dClose();return;}
+      dMatches=catalog
+        .filter(c=>(c.name+' '+c.brand+' '+c.sub+' '+c.cat).toLowerCase().includes(q))
+        .sort((a,b)=>dRank(a,q)-dRank(b,q)||a.name.localeCompare(b.name));
+      const brandCounts=new Map();
+      dMatches.forEach(c=>{if(c.brand)brandCounts.set(c.brand,(brandCounts.get(c.brand)||0)+1);});
+      dBrands=[...brandCounts.entries()].map(([brand,n])=>({brand,n}))
+        .sort((a,b)=>b.n-a.n||a.brand.localeCompare(b.brand));
+      const groups=new Map();
+      dMatches.forEach(c=>{
+        if(!c.brand)return;
+        const k=c.brand+' '+(c.sub||c.cat);
+        const g=groups.get(k)||{brand:c.brand,rest:c.sub||c.cat,n:0,hit:c};
+        g.n++;groups.set(k,g);
+      });
+      dSuggestions=[...groups.values()]
+        .sort((a,b)=>b.n-a.n||a.brand.localeCompare(b.brand)||a.rest.localeCompare(b.rest))
+        .slice(0,5);
+      // One character is products alone; more typing earns the side column.
+      const side=q.length>=2&&(dSuggestions.length||dBrands.length);
+      if(!dMatches.length){
+        drop.innerHTML='<div class="d-search-main"><div class="d-search-none">'+NO_RESULTS_ART
+          +'<p>No results found for <b dir="auto">‘'+esc(raw)+'’</b>.'
+          +'<small>Please try another search.</small></p></div></div>'
+          +dFoot('See all products');
+      }else{
+        drop.innerHTML='<div class="d-search-main'+(side?' has-side':'')+'">'
+          +(side?'<div class="d-search-side" role="group" aria-label="SUGGESTIONS">'
+            +(dSuggestions.length?'<h3>SUGGESTIONS</h3>'
+              +dSuggestions.map((g,i)=>'<button type="button" class="d-suggest" role="option" aria-selected="false" data-d-item data-d-kind="sug" data-d-i="'+i+'">'
+                +'<span><b>'+esc(g.brand)+'</b> '+esc(g.rest)+'</span>'
+                +'<span class="d-sug-count">'+g.n+'</span></button>').join(''):'')
+            +(dBrands.length?'<h3>BRANDS</h3><div class="d-brand-chips">'
+              +dBrands.map((b,i)=>'<button type="button" role="option" aria-selected="false" data-d-item data-d-kind="brand" data-d-i="'+i+'" aria-label="'+esc(b.brand)+'">'
+                +(SEARCH_BRAND_LOGOS[b.brand]
+                  ?'<img src="'+SEARCH_BRAND_LOGOS[b.brand]+'" alt="">'
+                  :'<b>'+esc(b.brand)+'</b>')
+                +'<span>'+b.n+'</span></button>').join('')+'</div>':'')
+            +'</div>':'')
+          +'<div class="d-search-products" role="group" aria-label="PRODUCTS"><h3>PRODUCTS</h3>'
+          +dMatches.slice(0,6).map((c,i)=>'<button type="button" class="d-result" role="option" aria-selected="false" data-d-item data-d-kind="hit" data-d-i="'+i+'">'
+            +'<img src="'+esc(c.img)+'" alt=""><span><b>'+esc(c.name)+'</b>'
+            +(c.desc?'<small>'+esc(c.desc)+'</small>':'')
+            +'</span><strong>'+esc(c.price)+'</strong></button>').join('')
+          +'</div></div>'
+          +dFoot('See all '+dMatches.length+(dMatches.length===1?' result':' results'));
+      }
+      dItems=$$('[data-d-item]',drop);
+      dItems.forEach((el,i)=>{el.id='d-search-opt-'+i;});
+      dActive=-1;
+      dInput.removeAttribute('aria-activedescendant');
+      if(dCount!==dMatches.length){
+        dCount=dMatches.length;
+        dBtn.innerHTML='<span class="d-search-count">'+dCount+' result(s)</span>';
+        live.textContent=dCount+' result(s)';
+      }
+      drop.hidden=false;dOpen=true;
+      dInput.setAttribute('aria-expanded','true');
+      dPlace();
+    }
+    function dSetActive(i){
+      dActive=i;
+      dItems.forEach((el,j)=>{
+        el.classList.toggle('is-active',j===i);
+        el.setAttribute('aria-selected',String(j===i));
+      });
+      if(i>=0){
+        dInput.setAttribute('aria-activedescendant',dItems[i].id);
+        dItems[i].scrollIntoView({block:'nearest'});
+      }else dInput.removeAttribute('aria-activedescendant');
+    }
+    function dGoShop(apply){
+      dClear();
+      if(location.hash!=='#/shop')location.hash='#/shop';
+      setTimeout(()=>{apply&&apply();window.scrollTo(0,0);},60);
+    }
+    function dSeeAll(){
+      if(!dMatches.length){dGoShop(()=>filterShop(null,null));return;}
+      // Capture before dGoShop clears the field and the match list:
+      // the shop must show exactly these counted products, even when
+      // they span several brands and categories.
+      const query=dInput.value.trim();
+      const cards=dMatches.map(c=>c.card);
+      dGoShop(()=>{if(!window.PrimeShopSearch?.show(query,cards))
+        filterShop(null,null);});
+    }
+    function dActivate(el){
+      if(!el)return;
+      const kind=el.dataset.dKind,i=+el.dataset.dI;
+      if(kind==='hit'){
+        const c=dMatches[i];dClear();
+        {const l=$('h3 a',c.card);if(l)l.click();else location.hash='#/product';}
+      }else if(kind==='brand'){
+        const brand=dBrands[i].brand;
+        dGoShop(()=>filterShop(brand,null));
+      }else if(kind==='sug'){
+        const g=dSuggestions[i];
+        dGoShop(()=>filterShop(g.brand,g.hit.cat||null));
+      }else dSeeAll();
+    }
+    ['input','search','compositionend'].forEach(e=>dInput.addEventListener(e,dRender));
+    dInput.addEventListener('focus',()=>{if(dInput.value.trim()&&!dOpen)dRender();});
+    dInput.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&dOpen){
+        e.preventDefault();e.stopPropagation();dClose();
+      }else if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        if(!dInput.value.trim())return;
+        e.preventDefault();
+        if(!dOpen){dRender();if(!dOpen)return;}
+        const step=e.key==='ArrowDown'?1:-1;
+        dSetActive((dActive+step+dItems.length)%dItems.length);
+      }else if(e.key==='Enter'&&dInput.value.trim()){
+        e.preventDefault();
+        if(dOpen&&dActive>=0)dActivate(dItems[dActive]);
+        else{if(!dOpen)dRender();dSeeAll();}
+      }else if(e.key==='Tab'&&dOpen)dClose();
+    });
+    drop.addEventListener('click',e=>dActivate(e.target.closest('[data-d-item]')));
+    drop.addEventListener('mouseover',e=>{
+      const el=e.target.closest('[data-d-item]');
+      if(el)dSetActive(dItems.indexOf(el));
+    });
+    // The count button and Enter both land on the full results; capture
+    // keeps the older plain "go to shop" submit handler out of the way.
+    document.addEventListener('submit',e=>{
+      if(e.target!==dForm)return;
+      e.preventDefault();e.stopPropagation();
+      if(dInput.value.trim()){if(!dOpen)dRender();dSeeAll();}
+      else{dClose();location.hash='#/shop';}
+    },true);
+    document.addEventListener('pointerdown',e=>{
+      if(dOpen&&!dForm.contains(e.target))dClose();
+    });
+    document.addEventListener('focusin',e=>{
+      if(dOpen&&!dForm.contains(e.target))dClose();
+    });
+    window.addEventListener('resize',()=>{
+      if(!dOpen)return;
+      if(!DESKTOP.matches)dClose();else dPlace();
+    });
+    window.addEventListener('hashchange',()=>{if(dOpen)dClose();});
+  }
 
   /* ---------- swipe right to go back, swipe left to go forward ----------
      The preview keeps its own page history, because the browser's would
@@ -10648,7 +11298,9 @@ window.addEventListener('scroll',()=>{
   const qvActions=document.querySelector('#quickView .qv-actions');
   if(qvActions){
     const b=openButton('Select multiple variants','qv-multi-open');
-    qvActions.after(b);
+    /* Inside the actions footer, so it stays with the buy/notify
+       buttons instead of scrolling away beneath them. */
+    qvActions.appendChild(b);
     b.addEventListener('click',()=>{
       const qty=document.querySelector('#quickView .qv-actions .qty input')?.value;
       open(lastQuickCard,b,{qty});
@@ -11326,7 +11978,7 @@ window.addEventListener('scroll',()=>{
     const open=e.target.closest('[data-dsim-open]');
     if(open){
       const c=hits[+open.dataset.dsimOpen];closeSimilar();
-      if(c)$('h3 a',c)?.click()||(location.hash='#/product');
+      if(c){const l=$('h3 a',c);if(l)l.click();else location.hash='#/product';}
       return;
     }
     const buy=e.target.closest('[data-dsim-buy]');
