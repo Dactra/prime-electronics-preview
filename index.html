@@ -49,6 +49,11 @@ html[data-theme="dark"] .search .d-brand-chips button{border-color:#2d3b53}
 html[data-theme="dark"] .d-search-hints kbd{background:#16233f;border-color:#2d3b53;color:#9db1d4}
 }
 @media(min-width:768px) and (max-width:991.98px){.d-search-main.has-side{grid-template-columns:220px minmax(0,1fr)}}
+
+/* card-hover-meta-stock 2026-12-26: category + stock hidden until card hover/focus/touch */
+.product-card .meta>span:first-child,.product-card .product-body .sw-stock{opacity:0;visibility:hidden;transform:translateY(2px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.product-card:hover .meta>span:first-child,.product-card.is-hover .meta>span:first-child,.product-card.touch-hover .meta>span:first-child,.product-card:focus-within .meta>span:first-child,
+.product-card:hover .product-body .sw-stock,.product-card.is-hover .product-body .sw-stock,.product-card.touch-hover .product-body .sw-stock,.product-card:focus-within .product-body .sw-stock{opacity:1;visibility:visible;transform:none}
 </style>
 </head>
 <body>
