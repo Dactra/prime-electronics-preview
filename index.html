@@ -71,6 +71,28 @@ html[data-theme="dark"] .d-search-hints kbd{background:#16233f;border-color:#2d3
 .product-card .product-body .sw-stock{height:0;padding:0;border:0}
 .product-card:hover .product-body .sw-stock,.product-card.is-hover .product-body .sw-stock,.product-card.touch-hover .product-body .sw-stock,.product-card:focus-within .product-body .sw-stock{height:auto;margin-top:6px}
 .grid.list-view .product-body{padding:20px 24px}
+
+/* card-rating-4col 2026-12-26 v4: rating sits inside body top row, clear of image stage in every view */
+.product-card .product-body{padding:12px 12px 10px}
+.product-card .product-body .meta{height:0;min-height:0;overflow:visible}
+.product-card .product-body .meta .rating{position:absolute;top:12px;inset-inline-end:12px;z-index:2;line-height:1.25}
+.product-card h3{padding-inline-end:44px;min-height:calc(2em*1.35);line-height:1.35}
+.shop-layout .grid[data-view="compact"] .product-body{padding:14px 10px 10px}
+.shop-layout .grid[data-view="compact"] .product-body .meta .rating{top:14px;inset-inline-end:10px;font-size:11px}
+.shop-layout .grid[data-view="compact"] .product-card h3{font-size:14px;padding-inline-end:42px;min-height:calc(2em*1.35)}
+.shop-layout .grid[data-view="compact"] .price-row{column-gap:8px;row-gap:4px}
+.shop-layout .grid[data-view="compact"] .price strong{font-size:14px;white-space:nowrap}
+.shop-layout .grid[data-view="compact"] .price del{font-size:11px;white-space:nowrap}
+.shop-layout .grid[data-view="compact"] .price-row .swatches{gap:4px}
+.shop-layout .grid[data-view="compact"] .price-row .swatch{width:20px;height:20px}
+.shop-layout .grid[data-view="standard"] .product-body{padding:14px 12px 11px}
+.shop-layout .grid[data-view="standard"] .product-body .meta .rating{top:14px;inset-inline-end:12px}
+.shop-layout .grid[data-view="large"] .product-body{padding:18px 18px 14px}
+.shop-layout .grid[data-view="large"] .product-body .meta .rating{top:18px;inset-inline-end:18px}
+.shop-layout .grid[data-view="list"] .product-body,.grid.list-view .product-body{padding:20px 24px}
+.shop-layout .grid[data-view="list"] .product-body .meta .rating,.grid.list-view .product-body .meta .rating{top:20px;inset-inline-end:24px}
+.grid.list-view .product-card h3{min-height:0}
+@media(max-width:767.98px){.shop-layout .grid[data-view="compact"] .product-body{padding:12px 9px 9px}.shop-layout .grid[data-view="compact"] .product-body .meta .rating{top:12px;inset-inline-end:9px}.shop-layout .grid[data-view="list"] .product-body,.grid.list-view .product-body{padding:12px}.shop-layout .grid[data-view="list"] .product-body .meta .rating,.grid.list-view .product-body .meta .rating{top:12px;inset-inline-end:12px}}
 </style>
 </head>
 <body>
