@@ -167,6 +167,17 @@ html[data-theme="dark"] .product-card .product-body .card-cat{color:#adb7c8}
 .product-card .product-body .card-bottom .sw-stock{position:static!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .22s}
 .product-card:hover .product-body .card-bottom .sw-stock,.product-card.is-hover .product-body .card-bottom .sw-stock,.product-card.touch-hover .product-body .card-bottom .sw-stock,.product-card:focus-within .product-body .card-bottom .sw-stock{opacity:1;visibility:visible}
 .product-card .product-body .card-bottom .rating{position:static!important;margin:0!important;margin-inline-start:auto;padding:0!important;line-height:1.3;white-space:nowrap;opacity:1!important;visibility:visible!important}
+
+/* card-stock-bottom v11 2026-12-26: no empty strips; stock beside rating bottom on hover */
+.product-card .product-body{gap:0!important;padding-top:8px!important;padding-bottom:8px!important}
+.product-card .product-body .card-cat{flex:0 0 0!important;height:0!important;max-height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;opacity:0;visibility:hidden}
+.product-card:hover .product-body .card-cat,.product-card.is-hover .product-body .card-cat,.product-card.touch-hover .product-body .card-cat,.product-card:focus-within .product-body .card-cat{flex-basis:16px!important;height:16px!important;max-height:16px!important;margin-bottom:2px!important;opacity:1;visibility:visible}
+.product-card .product-body .bp-badges:empty,.product-card .product-body .sw-variant-label:empty{display:none!important;height:0!important;margin:0!important;padding:0!important}
+.product-card .product-body .card-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px;min-height:16px!important;height:16px;margin-top:2px!important;padding:0!important}
+.product-card .product-body .card-bottom .sw-stock,.product-card .product-body .card-bottom [data-sw-stock],.product-card .product-body .card-bottom [data-ys-stock]{position:static!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;line-height:16px!important;font-size:12px;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s}
+.product-card:hover .product-body .card-bottom .sw-stock,.product-card.is-hover .product-body .card-bottom .sw-stock,.product-card.touch-hover .product-body .card-bottom .sw-stock,.product-card:focus-within .product-body .card-bottom .sw-stock,.product-card:hover .product-body .card-bottom [data-ys-stock]{opacity:1;visibility:visible}
+.product-card .product-body .card-bottom .rating{margin:0 0 0 auto!important;padding:0!important;line-height:16px!important}
+.product-card .product-body>:not(.card-bottom) .sw-stock,.product-card .product-body>:not(.card-bottom)>[data-sw-stock]{display:none!important}
 </style>
 </head>
 <body>
@@ -1418,26 +1429,31 @@ Keep this card with your invoice. For service, contact support with the serial n
 `))})}})();</script>
 
 <script>
-/* card-bottom-row v10 restructure: category / title / price / bottom(stock|rating) */
+/* card-stock-bottom v11 restructure: category(hover,0) / title / price / bottom(stock hover | rating) */
 (function(){
 function fix(body){
- if(!body||body.dataset.cardV10)return;
+ if(!body)return;
  var meta=body.querySelector(':scope > .meta');
  var rating=body.querySelector('.rating');
- var stock=body.querySelector('.sw-stock');
- var cat=null;
- if(meta){cat=meta.querySelector(':scope > span:not(.rating)');}
- if(cat){cat.classList.add('card-cat');body.insertBefore(cat,body.firstChild);}
+ var stocks=[].slice.call(body.querySelectorAll('.sw-stock,[data-sw-stock],[data-ys-stock]'));
+ var stock=stocks[0]||null;
+ stocks.slice(1).forEach(function(x){x.remove();});
+ var cat=body.querySelector(':scope > .card-cat');
+ if(!cat&&meta)cat=meta.querySelector(':scope > span:not(.rating)');
+ if(cat){cat.classList.add('card-cat');if(body.firstChild!==cat)body.insertBefore(cat,body.firstChild);}
  if(meta)meta.remove();
- var bottom=document.createElement('div');bottom.className='card-bottom';
- if(stock)bottom.appendChild(stock);else{var e=document.createElement('span');e.className='card-stock-empty';bottom.appendChild(e);}
- if(rating)bottom.appendChild(rating);
- body.appendChild(bottom);
- body.dataset.cardV10='1';
+ var bottom=body.querySelector(':scope > .card-bottom');
+ if(!bottom){bottom=document.createElement('div');bottom.className='card-bottom';}
+ if(stock&&stock.parentNode!==bottom)bottom.insertBefore(stock,bottom.firstChild);
+ if(!stock&&!bottom.querySelector('.card-stock-empty')){var e=document.createElement('span');e.className='card-stock-empty';bottom.insertBefore(e,bottom.firstChild);}
+ if(rating&&rating.parentNode!==bottom)bottom.appendChild(rating);
+ if(body.lastChild!==bottom)body.appendChild(bottom);
+ body.dataset.cardV11='1';
 }
-function scan(root){(root||document).querySelectorAll('.product-card .product-body').forEach(fix);}
+function scan(root){if(root&&root.querySelectorAll)root.querySelectorAll('.product-card .product-body').forEach(fix);}
 scan(document);
-new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('.product-card .product-body'))fix(n);scan(n);}});});}).observe(document.body,{childList:true,subtree:true});
+var busy=false;
+new MutationObserver(function(){if(busy)return;busy=true;requestAnimationFrame(function(){busy=false;scan(document);});}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
