@@ -50,10 +50,15 @@ html[data-theme="dark"] .d-search-hints kbd{background:#16233f;border-color:#2d3
 }
 @media(min-width:768px) and (max-width:991.98px){.d-search-main.has-side{grid-template-columns:220px minmax(0,1fr)}}
 
-/* card-hover-meta-stock 2026-12-26: category + stock hidden until card hover/focus/touch */
-.product-card .meta>span:first-child,.product-card .product-body .sw-stock{opacity:0;visibility:hidden;transform:translateY(2px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
-.product-card:hover .meta>span:first-child,.product-card.is-hover .meta>span:first-child,.product-card.touch-hover .meta>span:first-child,.product-card:focus-within .meta>span:first-child,
-.product-card:hover .product-body .sw-stock,.product-card.is-hover .product-body .sw-stock,.product-card.touch-hover .product-body .sw-stock,.product-card:focus-within .product-body .sw-stock{opacity:1;visibility:visible;transform:none}
+/* card-hover-meta-stock 2026-12-26 v2: category + stock collapse fully (no empty space), reveal on hover/focus/touch; title reserves exactly 2 lines */
+.product-card .product-body{position:relative}
+.product-card .product-body .meta{min-height:0}
+.product-card .meta>span:first-child{padding-inline-end:3.2rem;max-height:0;opacity:0;visibility:hidden;overflow:hidden;transform:translateY(2px);transition:max-height .22s ease,opacity .18s ease,transform .18s ease,visibility .22s}
+.product-card .product-body .meta .rating{position:absolute;top:.75rem;inset-inline-end:.8rem}
+.product-card .product-body .sw-stock{max-height:0;margin-top:0;opacity:0;visibility:hidden;overflow:hidden;transform:translateY(2px);transition:max-height .22s ease,margin-top .22s ease,opacity .18s ease,transform .18s ease,visibility .22s}
+.product-card:hover .meta>span:first-child,.product-card.is-hover .meta>span:first-child,.product-card.touch-hover .meta>span:first-child,.product-card:focus-within .meta>span:first-child{max-height:2em;opacity:1;visibility:visible;transform:none}
+.product-card:hover .product-body .sw-stock,.product-card.is-hover .product-body .sw-stock,.product-card.touch-hover .product-body .sw-stock,.product-card:focus-within .product-body .sw-stock{max-height:2em;margin-top:.55rem;opacity:1;visibility:visible;transform:none}
+.product-card h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;line-height:1.45;min-height:calc(2em*1.45);padding-inline-end:3.2rem}
 </style>
 </head>
 <body>
