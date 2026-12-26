@@ -154,6 +154,19 @@ html[data-theme="dark"] .product-card .product-body .meta>span:first-child{color
 .product-card .product-body .sw-stock{grid-row:5!important;grid-column:1!important;justify-self:start;align-self:center;height:auto!important;max-height:none!important;margin:4px 0 0!important;padding:0!important;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .22s}
 .product-card:hover .product-body .sw-stock,.product-card.is-hover .product-body .sw-stock,.product-card.touch-hover .product-body .sw-stock,.product-card:focus-within .product-body .sw-stock{height:auto!important;max-height:none!important;margin-top:4px!important;opacity:1;visibility:visible}
 .product-card .product-body .meta .rating{grid-row:5!important;grid-column:2!important;position:static!important;align-self:center;justify-self:end;margin:4px 0 0!important;padding:0!important;line-height:1.3;white-space:nowrap;opacity:1;visibility:visible}
+
+/* card-bottom-row v10 2026-12-26: DOM restructured by JS — category(hover) / title full width / price / bottom flex(stock hover | rating) */
+.product-card .product-body{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;grid-template-rows:none!important;grid-template-areas:none!important}
+.product-card .product-body>*{grid-row:auto!important;grid-column:auto!important;grid-area:auto!important}
+.product-card .product-body .meta{display:none!important}
+.product-card .product-body .card-cat{display:block;height:0;max-height:0;margin:0;padding:0;overflow:hidden;opacity:0;visibility:hidden;color:#6b7280;font-size:11px;line-height:16px;white-space:nowrap;text-overflow:ellipsis;transition:height .22s ease,opacity .18s ease,visibility .22s}
+html[data-theme="dark"] .product-card .product-body .card-cat{color:#adb7c8}
+.product-card:hover .product-body .card-cat,.product-card.is-hover .product-body .card-cat,.product-card.touch-hover .product-body .card-cat,.product-card:focus-within .product-body .card-cat{height:16px;max-height:16px;margin-bottom:2px;opacity:1;visibility:visible}
+.product-card .product-body h3{width:100%!important;padding-inline-end:0!important;margin:0!important;min-height:calc(2em*1.3);line-height:1.3}
+.product-card .product-body .card-bottom{display:flex!important;align-items:center;justify-content:space-between;gap:8px;min-height:18px;margin-top:4px}
+.product-card .product-body .card-bottom .sw-stock{position:static!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .22s}
+.product-card:hover .product-body .card-bottom .sw-stock,.product-card.is-hover .product-body .card-bottom .sw-stock,.product-card.touch-hover .product-body .card-bottom .sw-stock,.product-card:focus-within .product-body .card-bottom .sw-stock{opacity:1;visibility:visible}
+.product-card .product-body .card-bottom .rating{position:static!important;margin:0!important;margin-inline-start:auto;padding:0!important;line-height:1.3;white-space:nowrap;opacity:1!important;visibility:visible!important}
 </style>
 </head>
 <body>
@@ -1403,5 +1416,29 @@ Keep this card with your invoice. For service, contact support with the serial n
 `))})}var E={start:{en:"Start smart",ar:"ابدأ بذكاء"},comfort:{en:"Comfort home",ar:"بيت مريح"},full:{en:"Full control",ar:"تحكم كامل"},unsure:{en:"Not sure yet",ar:"لسه مش متأكد"}};function A(t){var e=l(),r=new FormData(t),a=E[String(r.get("level")||"unsure")]||E.unsure;return[e?"طلب عرض سعر مشروع من موقع برايم للإلكترونيات":"Project quote request from the Prime Electronics website",(e?"الاسم: ":"Name: ")+String(r.get("name")||"").trim(),(e?"رقم الموبايل: ":"Mobile: ")+String(r.get("phone")||"").trim(),(e?"نوع المشروع: ":"Project type: ")+m(t,"type"),(e?"المدينة / المنطقة: ":"City / area: ")+String(r.get("city")||"").trim(),(e?"الحجم (غرف أو وحدات): ":"Size (rooms or units): ")+String(r.get("size")||"").trim(),(e?"المستوى: ":"Level: ")+(e?a.ar:a.en),(e?"موعد البدء: ":"Start: ")+m(t,"when"),(e?"عايز أتحكم في: ":"I want to control: ")+String(r.get("details")||"").trim()]}var n=document.querySelector("[data-project-form]");if(n){n.addEventListener("submit",function(t){if(t.preventDefault(),!n.reportValidity())return;window.open("https://wa.me/"+p+"?text="+encodeURIComponent(A(n).join(`
 `)),"_blank","noopener")});var q=n.querySelector("[data-project-email]");if(q)q.addEventListener("click",function(){if(!n.reportValidity())return;var t=l();window.location.href="mailto:info@zon.eg?subject="+encodeURIComponent(t?"طلب عرض سعر مشروع":"Project quote request")+"&body="+encodeURIComponent(A(n).join(`
 `))})}})();</script>
+
+<script>
+/* card-bottom-row v10 restructure: category / title / price / bottom(stock|rating) */
+(function(){
+function fix(body){
+ if(!body||body.dataset.cardV10)return;
+ var meta=body.querySelector(':scope > .meta');
+ var rating=body.querySelector('.rating');
+ var stock=body.querySelector('.sw-stock');
+ var cat=null;
+ if(meta){cat=meta.querySelector(':scope > span:not(.rating)');}
+ if(cat){cat.classList.add('card-cat');body.insertBefore(cat,body.firstChild);}
+ if(meta)meta.remove();
+ var bottom=document.createElement('div');bottom.className='card-bottom';
+ if(stock)bottom.appendChild(stock);else{var e=document.createElement('span');e.className='card-stock-empty';bottom.appendChild(e);}
+ if(rating)bottom.appendChild(rating);
+ body.appendChild(bottom);
+ body.dataset.cardV10='1';
+}
+function scan(root){(root||document).querySelectorAll('.product-card .product-body').forEach(fix);}
+scan(document);
+new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('.product-card .product-body'))fix(n);scan(n);}});});}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
