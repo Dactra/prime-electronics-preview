@@ -58,7 +58,19 @@ html[data-theme="dark"] .d-search-hints kbd{background:#16233f;border-color:#2d3
 .product-card .product-body .sw-stock{max-height:0;margin-top:0;opacity:0;visibility:hidden;overflow:hidden;transform:translateY(2px);transition:max-height .22s ease,margin-top .22s ease,opacity .18s ease,transform .18s ease,visibility .22s}
 .product-card:hover .meta>span:first-child,.product-card.is-hover .meta>span:first-child,.product-card.touch-hover .meta>span:first-child,.product-card:focus-within .meta>span:first-child{max-height:2em;opacity:1;visibility:visible;transform:none}
 .product-card:hover .product-body .sw-stock,.product-card.is-hover .product-body .sw-stock,.product-card.touch-hover .product-body .sw-stock,.product-card:focus-within .product-body .sw-stock{max-height:2em;margin-top:.55rem;opacity:1;visibility:visible;transform:none}
-.product-card h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;line-height:1.45;min-height:calc(2em*1.45);padding-inline-end:3.2rem}
+ .product-card h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;line-height:1.45;min-height:calc(2em*1.45);padding-inline-end:3.2rem}
+/* card-body-tight 2026-12-26 v3: remove remaining blank below price / around title; title still max 2 lines */
+.product-card .product-body{padding:8px 12px 8px}
+.product-card .product-body .meta{height:0;line-height:0;margin:0;padding:0}
+.product-card .product-body .meta .rating{top:8px;line-height:1.2}
+.product-card h3{line-height:1.35;min-height:calc(2em*1.35);margin:0}
+.product-card .price-row{margin-top:4px;align-items:center}
+.product-card .price{min-height:0;gap:0;line-height:1.25}
+.product-card .price del{line-height:1.2}
+.product-card .swatches{margin-top:0;min-height:0}
+.product-card .product-body .sw-stock{height:0;padding:0;border:0}
+.product-card:hover .product-body .sw-stock,.product-card.is-hover .product-body .sw-stock,.product-card.touch-hover .product-body .sw-stock,.product-card:focus-within .product-body .sw-stock{height:auto;margin-top:6px}
+.grid.list-view .product-body{padding:20px 24px}
 </style>
 </head>
 <body>
