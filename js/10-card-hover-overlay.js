@@ -1,0 +1,55 @@
+/* Card hover overlay: neighbours stay still. Load order matters. */
+/* card-hover-overlay v15: wrap grid cards in resting-height slots; hover card absolute over row below */
+(function () {
+  var slots = [];
+  function hovered(card) {
+    return card.matches(":hover,.is-hover,.touch-hover,:focus-within");
+  }
+  function measure() {
+    slots.forEach(function (slot) {
+      var c = slot.firstElementChild;
+      if (c && !hovered(c)) slot.style.removeProperty("--card-rest-h");
+    });
+    void document.body.offsetHeight;
+    slots.forEach(function (slot) {
+      var c = slot.firstElementChild;
+      if (c && !hovered(c) && c.offsetHeight)
+        slot.style.setProperty("--card-rest-h", c.offsetHeight + "px");
+    });
+  }
+  var timer = 0;
+  function schedule() {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      requestAnimationFrame(measure);
+    }, 60);
+  }
+  var ro = "ResizeObserver" in window ? new ResizeObserver(schedule) : null;
+  function wrap(card) {
+    if (!card.parentNode || card.parentNode.classList.contains("card-slot"))
+      return;
+    var slot = document.createElement("div");
+    slot.className = "card-slot";
+    card.parentNode.insertBefore(slot, card);
+    slot.appendChild(card);
+    slots.push(slot);
+    if (ro) ro.observe(slot);
+  }
+  function scan() {
+    document.querySelectorAll(".grid>.product-card").forEach(wrap);
+    schedule();
+  }
+  scan();
+  if (document.fonts && document.fonts.ready)
+    document.fonts.ready.then(schedule);
+  window.addEventListener("resize", schedule);
+  var busy = false;
+  new MutationObserver(function () {
+    if (busy) return;
+    busy = true;
+    requestAnimationFrame(function () {
+      busy = false;
+      scan();
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+})();
