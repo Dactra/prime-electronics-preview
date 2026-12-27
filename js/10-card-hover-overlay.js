@@ -1,4 +1,5 @@
 /* Card hover overlay: neighbours stay still. Load order matters. */
+/* card-hover-scroll-center v19: low card scrolls up after hover intent */
 /* card-hover-row-lock v18: wrap grid cards in resting-height slots; hover card absolute over row below */
 (function () {
   var slots = [];
@@ -57,10 +58,40 @@
         card.classList.remove("is-closing");
       }, 300);
     }
-    card.addEventListener("mouseenter", lock);
-    card.addEventListener("focusin", lock);
-    card.addEventListener("mouseleave", release);
+    var intentTimer = 0, intentScrollY = 0, scrolledForHover = false;
+    function cancelIntent() { clearTimeout(intentTimer); }
+    function maybeScrollIntoView() {
+      if (scrolledForHover || !card.matches(":hover,.is-hover,.touch-hover,:focus-within")) return;
+      if (Math.abs(window.scrollY - intentScrollY) > 4) return; // user scrolled: don't fight them
+      var style = document.createElement("style");
+      style.textContent = ".card-measure,.card-measure *{transition:none!important}";
+      document.head.appendChild(style);
+      card.classList.add("card-measure");
+      var r = card.getBoundingClientRect(); // expanded height, measured in-frame
+      card.classList.remove("card-measure");
+      style.remove();
+      var vh = window.innerHeight, margin = 16;
+      if (r.bottom <= vh - margin) return; // fully visible: no scroll
+      var need = r.bottom - (vh - margin);
+      var center = r.top + r.height / 2 - vh / 2;
+      var delta = Math.max(need, center);
+      delta = Math.min(delta, Math.max(0, r.top - margin)); // keep top visible; tall card aligns top
+      if (delta < 8) return;
+      scrolledForHover = true;
+      window.scrollBy({ top: delta, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+    function startIntent() {
+      lock();
+      cancelIntent();
+      intentScrollY = window.scrollY;
+      intentTimer = setTimeout(function () { requestAnimationFrame(maybeScrollIntoView); }, 250);
+    }
+    card.addEventListener("mouseenter", startIntent);
+    card.addEventListener("focusin", startIntent);
+    card.addEventListener("touchstart", startIntent, { passive: true });
+    card.addEventListener("mouseleave", function () { cancelIntent(); scrolledForHover = false; release(); });
     card.addEventListener("focusout", function () {
+      cancelIntent(); scrolledForHover = false;
       setTimeout(release, 0);
     });
   }
