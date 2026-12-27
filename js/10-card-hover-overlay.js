@@ -1,9 +1,9 @@
 /* Card hover overlay: neighbours stay still. Load order matters. */
-/* card-hover-no-jump v16: wrap grid cards in resting-height slots; hover card absolute over row below */
+/* card-hover-row-lock v18: wrap grid cards in resting-height slots; hover card absolute over row below */
 (function () {
   var slots = [];
   function hovered(card) {
-    return card.matches(":hover,.is-hover,.touch-hover,:focus-within");
+    return card.matches(":hover,.is-hover,.touch-hover,:focus-within,.is-closing");
   }
   function measure() {
     slots.forEach(function (slot) {
@@ -40,6 +40,29 @@
     slot.appendChild(card);
     slots.push(slot);
     if (ro) ro.observe(slot);
+    var closeTimer = 0;
+    function lock() {
+      clearTimeout(closeTimer);
+      card.classList.remove("is-closing");
+      if (!slot.style.getPropertyValue("--card-rest-h")) {
+        var r = slot.getBoundingClientRect();
+        if (r.height) slot.style.setProperty("--card-rest-h", r.height + "px");
+      }
+    }
+    function release() {
+      if (card.matches(":hover,.is-hover,.touch-hover,:focus-within")) return;
+      card.classList.add("is-closing");
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () {
+        card.classList.remove("is-closing");
+      }, 300);
+    }
+    card.addEventListener("mouseenter", lock);
+    card.addEventListener("focusin", lock);
+    card.addEventListener("mouseleave", release);
+    card.addEventListener("focusout", function () {
+      setTimeout(release, 0);
+    });
   }
   function scan() {
     document.querySelectorAll(".grid>.product-card").forEach(wrap);

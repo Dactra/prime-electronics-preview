@@ -856,3 +856,33 @@ html[data-theme="dark"] .card-slot > .product-card:focus-within {
   left: auto;
   right: 0;
 }
+
+/* card-hover-row-lock v18 2026-12-27: slot height locked at rest; overlay absolute through enter AND leave */
+.card-slot {
+  height: var(--card-rest-h, auto);
+  min-height: var(--card-rest-h, 0px);
+  overflow: visible;
+  transition: none !important;
+}
+.card-slot > .product-card {
+  transition: box-shadow 0.25s ease !important;
+}
+.card-slot:has(> .product-card.is-closing) {
+  z-index: 60;
+}
+.card-slot > .product-card.is-closing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: auto;
+  width: 100%;
+  height: auto;
+  min-height: var(--card-rest-h, 100%);
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 60;
+}
+[dir="rtl"] .card-slot > .product-card.is-closing {
+  left: auto;
+  right: 0;
+}
