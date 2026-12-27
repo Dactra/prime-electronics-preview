@@ -886,3 +886,118 @@ html[data-theme="dark"] .card-slot > .product-card:focus-within {
   left: auto;
   right: 0;
 }
+
+/* card-actions-row v21 2026-12-27: icons horizontal centred under Add to Cart on hover; vertical stack gone */
+.product-card .product-media > .actions {
+  display: none !important;
+}
+.product-card .product-body > .actions.card-actions-row {
+  position: static !important;
+  inset: auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 0 !important;
+  max-height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: none !important;
+  transition:
+    height 0.22s ease,
+    margin 0.22s ease,
+    opacity 0.18s ease,
+    visibility 0.22s;
+}
+.product-card:hover .product-body > .actions.card-actions-row,
+.product-card.is-hover .product-body > .actions.card-actions-row,
+.product-card.touch-hover .product-body > .actions.card-actions-row,
+.product-card:focus-within .product-body > .actions.card-actions-row {
+  height: 38px !important;
+  max-height: 38px !important;
+  margin: 2px 0 4px !important;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.product-card .product-body > .actions.card-actions-row button {
+  display: grid;
+  place-items: center;
+  flex: 0 1 34px;
+  width: 34px;
+  height: 34px;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 50%;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1),
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.product-card:hover .product-body > .actions.card-actions-row button,
+.product-card.is-hover .product-body > .actions.card-actions-row button,
+.product-card.touch-hover .product-body > .actions.card-actions-row button,
+.product-card:focus-within .product-body > .actions.card-actions-row button {
+  opacity: 1;
+  transform: translateY(0);
+}
+.product-card .product-body > .actions.card-actions-row button:nth-child(2) { transition-delay: 0.04s, 0.04s, 0s, 0s, 0s; }
+.product-card .product-body > .actions.card-actions-row button:nth-child(3) { transition-delay: 0.08s, 0.08s, 0s, 0s, 0s; }
+.product-card .product-body > .actions.card-actions-row button:nth-child(4) { transition-delay: 0.12s, 0.12s, 0s, 0s, 0s; }
+.product-card .product-body > .actions.card-actions-row button:nth-child(5) { transition-delay: 0.16s, 0.16s, 0s, 0s, 0s; }
+.product-card .product-body > .actions.card-actions-row button:hover,
+.product-card .product-body > .actions.card-actions-row button.active {
+  background: var(--cp-primary, #1d4ed8);
+  border-color: var(--cp-primary, #1d4ed8);
+  color: #fff;
+}
+.product-card .product-body > .actions.card-actions-row button[data-price-alert].is-set {
+  background: #15803d;
+  border-color: #15803d;
+  color: #fff;
+}
+.product-card .product-body > .actions.card-actions-row svg {
+  width: 16px;
+  height: 16px;
+}
+html[data-theme="dark"] .product-card .product-body > .actions.card-actions-row button {
+  border-color: #2d3b53;
+  background: #182035;
+  color: #e9eff8;
+}
+html[data-theme="dark"] .product-card .product-body > .actions.card-actions-row button:hover,
+html[data-theme="dark"] .product-card .product-body > .actions.card-actions-row button.active {
+  border-color: #547be8;
+  background: var(--cp-primary, #1d4ed8);
+  color: #fff;
+}
+/* discount badge no longer hidden on hover: nothing overlaps it now */
+.product-card:hover .discount,
+.product-card.is-hover .discount,
+.product-card.touch-hover .discount,
+.product-card:focus-within .discount {
+  visibility: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card .product-body > .actions.card-actions-row,
+  .product-card .product-body > .actions.card-actions-row button {
+    transition: none;
+  }
+}

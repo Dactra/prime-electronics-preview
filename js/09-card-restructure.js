@@ -1,5 +1,5 @@
 /* Card DOM restructure: category/title/price/bottom stock+rating. Load order matters. */
-/* card-stock-bottom v11+v13 restructure: category(hover,0) / title / price / bottom(stock hover | rating) */
+/* card-actions-row v21 2026-12-27: action icons horizontal under Add to Cart on hover; category/title/price/bottom */
 (function () {
   function fix(body) {
     if (!body) return;
@@ -16,7 +16,12 @@
     if (!cat && meta) cat = meta.querySelector(":scope > span:not(.rating)");
     if (cat) {
       cat.classList.add("card-cat");
-      if (body.firstChild !== cat) body.insertBefore(cat, body.firstChild);
+      var catOk =
+        body.firstElementChild === cat ||
+        (body.firstElementChild &&
+          body.firstElementChild.classList.contains("actions") &&
+          body.children[1] === cat);
+      if (!catOk) body.insertBefore(cat, body.firstElementChild);
     }
     if (meta) meta.remove();
     var bottom = body.querySelector(":scope > .card-bottom");
@@ -51,6 +56,15 @@
       bottom.insertBefore(stock, bottom.firstChild);
     if (rating && rating.parentNode !== bottom) bottom.appendChild(rating);
     if (body.lastChild !== bottom) body.appendChild(bottom);
+    var cardEl = body.closest(".product-card");
+    var actions = cardEl
+      ? cardEl.querySelector(".product-media > .actions, .product-body > .actions")
+      : null;
+    if (actions) {
+      actions.classList.add("card-actions-row");
+      if (actions.parentNode !== body || body.firstElementChild !== actions)
+        body.insertBefore(actions, body.firstElementChild);
+    }
     body.dataset.cardV13 = "1";
   }
   function scan(root) {

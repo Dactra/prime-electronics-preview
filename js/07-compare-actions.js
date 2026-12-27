@@ -67,21 +67,21 @@
       (l.style.top =
         (s.top - o - 8 >= 8 ? s.top - o - 8 : s.bottom + 8) + "px"));
   }
-  (v(".product-media .actions button").forEach((t) =>
+  (v(".product-card .actions button").forEach((t) =>
     t.removeAttribute("title"),
   ),
     document.addEventListener("mouseover", (t) => {
-      let e = t.target.closest?.(".product-media .actions button");
+      let e = t.target.closest?.(".product-card .actions button");
       if (e && e !== b) k(e);
       else if (!e && b && !t.target.closest?.(".product-card")?.contains(b))
         f();
     }),
     document.addEventListener("mouseout", (t) => {
-      let e = t.target.closest?.(".product-media .actions button");
+      let e = t.target.closest?.(".product-card .actions button");
       if (e && e === b && !e.contains(t.relatedTarget)) f();
     }),
     document.addEventListener("focusin", (t) => {
-      let e = t.target.closest?.(".product-media .actions button");
+      let e = t.target.closest?.(".product-card .actions button");
       if (e) k(e);
     }),
     document.addEventListener("focusout", (t) => {
