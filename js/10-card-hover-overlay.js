@@ -1,5 +1,5 @@
 /* Card hover overlay: neighbours stay still. Load order matters. */
-/* card-hover-overlay v15: wrap grid cards in resting-height slots; hover card absolute over row below */
+/* card-hover-no-jump v16: wrap grid cards in resting-height slots; hover card absolute over row below */
 (function () {
   var slots = [];
   function hovered(card) {
@@ -8,13 +8,19 @@
   function measure() {
     slots.forEach(function (slot) {
       var c = slot.firstElementChild;
-      if (c && !hovered(c)) slot.style.removeProperty("--card-rest-h");
+      if (c && !hovered(c)) slot.style.removeProperty("--card-rest-h"); slot.style.removeProperty("--card-h"); slot.style.removeProperty("--card-w");
     });
     void document.body.offsetHeight;
     slots.forEach(function (slot) {
       var c = slot.firstElementChild;
-      if (c && !hovered(c) && c.offsetHeight)
-        slot.style.setProperty("--card-rest-h", c.offsetHeight + "px");
+      if (c && !hovered(c)) {
+        var r = c.getBoundingClientRect();
+        if (r.height) {
+          slot.style.setProperty("--card-rest-h", r.height + "px");
+          slot.style.setProperty("--card-h", r.height + "px");
+          slot.style.setProperty("--card-w", r.width + "px");
+        }
+      }
     });
   }
   var timer = 0;

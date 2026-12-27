@@ -820,3 +820,38 @@ html[data-theme="dark"] .card-slot > .product-card.touch-hover,
 html[data-theme="dark"] .card-slot > .product-card:focus-within {
   box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55);
 }
+
+/* card-hover-no-jump v16 2026-12-27: card is absolute at rest too, so hover never switches positioning */
+.card-slot {
+  box-sizing: border-box;
+}
+.card-slot > .product-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: auto;
+  width: var(--card-w, 100%);
+  height: var(--card-h, 100%);
+  min-height: var(--card-h, 100%);
+  margin: 0 !important;
+  transform: none !important;
+  box-sizing: border-box;
+  transition: box-shadow 0.25s ease;
+}
+.card-slot > .product-card:hover,
+.card-slot > .product-card.is-hover,
+.card-slot > .product-card.touch-hover,
+.card-slot > .product-card:focus-within {
+  top: 0;
+  left: 0;
+  right: auto;
+  width: var(--card-w, 100%);
+  height: auto;
+  min-height: var(--card-h, 100%);
+  margin: 0 !important;
+  transform: none !important;
+}
+[dir="rtl"] .card-slot > .product-card {
+  left: auto;
+  right: 0;
+}
