@@ -20,3 +20,5 @@ html[dir=rtl] .color-panel{transform:translateX(-105%)}
 .color-scrim{position:fixed;inset:0;z-index:1000;background:#0007;opacity:0;pointer-events:none;transition:.25s}.color-scrim.open{opacity:1;pointer-events:auto}
 [data-theme=dark] .color-panel{background:#07332f;color:#fff}[data-theme=dark] .color-preset{background:#222f4d;color:#fff;border-color:#34425f}
 @media(max-width:700px){.color-panel-btn{bottom:150px}}
+/* Hidden for now at Hussein's request (2026-12-28): panel code stays dormant; delete this rule to re-enable the 🎨 launcher. */
+.color-panel-btn{display:none!important}
