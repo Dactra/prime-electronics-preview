@@ -484,3 +484,9 @@ header.zon-floating-header .zh-search .d-search-drop { box-sizing: border-box !i
   [dir="rtl"] .m-menu.open.closing, [dir="rtl"] .m-screen.m-cats.open.closing { transform: translateX(100%); }
 }
 @media (prefers-reduced-motion: reduce) { .m-menu, .m-screen.m-cats { transition: none; } }
+
+/* v10 explicit Web Animations slide (JS element.animate 350ms) */
+@media (max-width: 991.98px) {
+  .m-menu, .m-screen.m-cats { transition: none !important; animation: none !important; will-change: transform; }
+  .m-menu.open, .m-screen.m-cats.open { transform: translateX(0); }
+}

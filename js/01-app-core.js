@@ -6167,21 +6167,36 @@ Status: Paid
         '<span>Back</span></button><h2 class="m-sub-title" data-m-sub-title></h2></div><div class="m-cat-list" data-m-sub-list></div>',
     );
   function slideIn(m) {
-    (m.classList.remove("closing", "in"),
-      m.classList.add("open"),
-      void m.offsetWidth,
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => m.classList.add("in")),
-      ));
+    let rtl = getComputedStyle(m).direction === "rtl",
+      from = rtl ? "translateX(100%)" : "translateX(-100%)";
+    m.getAnimations().forEach((a) => a.cancel());
+    m.classList.remove("closing");
+    m.classList.add("open", "in");
+    m.animate(
+      [{ transform: from }, { transform: "translateX(0)" }],
+      { duration: 350, easing: "ease", fill: "both" },
+    );
   }
   function slideOut(m, done) {
     if (!m.classList.contains("open") || m.classList.contains("closing"))
       return;
-    (m.classList.add("closing"),
-      m.classList.remove("in"),
-      setTimeout(() => {
-        (m.classList.remove("open", "closing", "in"), done && done());
-      }, 300));
+    let rtl = getComputedStyle(m).direction === "rtl",
+      to = rtl ? "translateX(100%)" : "translateX(-100%)";
+    m.classList.add("closing");
+    m.getAnimations().forEach((a) => a.cancel());
+    let anim = m.animate(
+      [{ transform: "translateX(0)" }, { transform: to }],
+      { duration: 350, easing: "ease", fill: "forwards" },
+    );
+    let finish = () => {
+      m.classList.remove("open", "closing", "in");
+      anim.cancel();
+      done && done();
+    };
+    anim.finished.then(finish).catch(finish);
+    setTimeout(() => {
+      if (m.classList.contains("closing")) finish();
+    }, 450);
   }
   function U() {
     let o = e(".m-menu.open");
