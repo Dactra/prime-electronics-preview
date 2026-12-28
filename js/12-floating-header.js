@@ -1,22 +1,24 @@
-/* zon-floating-header-v2 2026-12-29: shrink on scroll. */
+/* zon-floating-header-v3 2026-12-29: shrink on scroll. */
 (function () {
   var header = document.querySelector("header");
   var mainHeader = header && header.querySelector(".main-header");
   var navIn = header && header.querySelector(".nav-in");
   var actions = header && header.querySelector(".actions-nav");
   if (!header || !mainHeader || !navIn || !actions || header.dataset.zonFloatingHeader) return;
-  header.dataset.zonFloatingHeader = "v2";
+  header.dataset.zonFloatingHeader = "v3";
   header.classList.add("zon-floating-header");
   var shrinkTicking = false;
   function syncShrunk() {
     shrinkTicking = false;
     var y = window.scrollY || document.documentElement.scrollTop || 0;
-    if (y > 48) header.classList.add("zh-shrunk");
-    else if (y < 24) header.classList.remove("zh-shrunk");
+    if (y > 48) { header.classList.add("zh-shrunk"); document.documentElement.classList.add("zh-shrunk"); }
+    else if (y < 24) { header.classList.remove("zh-shrunk"); document.documentElement.classList.remove("zh-shrunk"); }
   }
-  window.addEventListener("scroll", function () {
+  function onScroll() {
     if (!shrinkTicking) { shrinkTicking = true; requestAnimationFrame(syncShrunk); }
-  }, { passive: true });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  document.addEventListener("scroll", onScroll, { passive: true, capture: true });
   syncShrunk();
 
   var bar = document.createElement("div");

@@ -1,4 +1,4 @@
-/* zon-floating-header-v2 2026-12-29: floating sticky bar, big at top, shrinks on scroll. */
+/* zon-floating-header-v3 2026-12-29: floating sticky bar, big at top, shrinks on scroll. */
 header.zon-floating-header {
   --zh-bar-h: 88px; --zh-logo-h: 44px; --zh-icon: 44px; --zh-icon-svg: 21px;
   --zh-nav-font: 15px; --zh-cat-h: 42px; --zh-cart-h: 46px; --zh-pad-y: 12px; --zh-pad-x: 24px;
@@ -376,3 +376,13 @@ html { scroll-padding-top: 124px; }
   max-width: calc(100vw - 24px);
 }
 [dir="rtl"] .zh-search .d-search-drop { left: auto !important; right: 0; }
+
+/* v3 force shrink + search fit (browser-verified failures) */
+header.zon-floating-header .zh-bar { box-sizing: border-box !important; height: var(--zh-bar-h) !important; min-height: var(--zh-bar-h) !important; max-height: var(--zh-bar-h) !important; }
+header.zon-floating-header.zh-shrunk .zh-bar { height: 64px !important; min-height: 64px !important; max-height: 64px !important; padding-block: 7px !important; }
+@media (max-width: 991.98px){ header.zon-floating-header.zh-shrunk .zh-bar{height:56px!important;min-height:56px!important;max-height:56px!important} }
+@media (max-width: 767.98px){ header.zon-floating-header.zh-shrunk .zh-bar{height:52px!important;min-height:52px!important;max-height:52px!important} }
+header.zon-floating-header .zh-search { box-sizing: border-box !important; width: auto !important; max-width: calc(100vw - 32px) !important; left: 0 !important; right: 0 !important; margin-inline: auto !important; }
+header.zon-floating-header .zh-search > button { width: auto !important; min-width: 64px !important; max-width: 180px; padding-inline: 18px !important; white-space: nowrap; overflow: hidden; }
+header.zon-floating-header .zh-search .d-search-count { white-space: nowrap; }
+header.zon-floating-header .zh-search .d-search-drop { box-sizing: border-box !important; max-width: calc(100vw - 32px) !important; }
