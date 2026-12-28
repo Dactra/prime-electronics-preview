@@ -5,7 +5,7 @@ Interactive electronics storefront design preview. Open `index.html` or use GitH
 ## Structure
 
 - `index.html` — page markup and embedded trial images
-- `css/01…10` — styles in cascade order (card overrides and logo last)
-- `js/01…11` — scripts in load order (app core first, color panel last)
+- `css/01…11` — styles in cascade order (floating header last)
+- `js/01…12` — scripts in load order (app core first, floating header last)
 
 Keep the numeric order when adding files; later files intentionally override earlier ones.
