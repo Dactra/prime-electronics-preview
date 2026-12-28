@@ -419,9 +419,8 @@ header.zon-floating-header .zh-search .d-search-drop { box-sizing: border-box !i
   header.zon-floating-header.zh-shrunk .zh-bar .zon-mark { max-height: 34px; }
 }
 
-/* v7 mobile menu: panel content starts below floating sticky header (both states) */
+/* v7 mobile menu: popup in foreground above floating sticky header */
 @media (max-width: 767.98px) {
-  .m-menu { padding-top: calc(14px + 73px + 12px); }
-  html.zh-shrunk .m-menu { padding-top: calc(14px + 53px + 12px); }
-  .m-menu-head { padding-top: 6px; }
+  .m-menu { z-index: 600; padding-top: 0; }
+  .m-menu-head { position: relative; z-index: 1; }
 }
