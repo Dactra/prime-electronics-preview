@@ -6,7 +6,7 @@ html[data-color-custom] .utility,html[data-color-custom] .topbar{background:var(
 html[data-color-custom] .btn:not(.outline),html[data-color-custom] .search button,html[data-color-custom] .cat-btn,html[data-color-custom] .add-to-cart-bar,html[data-color-custom] .filters-btn,html[data-color-custom] .load-more{background:var(--cp-primary)!important;color:#fff!important}
 html[data-color-custom] .price strong,html[data-color-custom] .pd-price,html[data-color-custom] a:hover,html[data-color-custom] .section-head a,html[data-color-custom] .nav-in a:hover{color:var(--cp-primary)!important}
 html[data-color-custom] .discount,html[data-color-custom] .badge-hot,html[data-color-custom] .hot-badge{background:var(--cp-accent)!important;color:#fff!important}
-html[data-color-custom] .zon-mark{--zon-logo-color:var(--cp-logo)!important;background:var(--cp-logo)!important}
+html[data-color-custom] .zon-mark{--zon-logo-color:var(--cp-logo)}
 html[data-color-custom] .product-card,html[data-color-custom] .filters,html[data-color-custom] .main-nav,html[data-color-custom] .search{border-color:color-mix(in srgb,var(--cp-text) 18%,transparent)!important}
 .color-panel-btn{position:fixed;inset-inline-end:18px;bottom:96px;z-index:1000;width:52px;height:52px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--cp-primary) 0 50%,var(--cp-accent) 50%);color:#fff;box-shadow:0 10px 28px #0004;cursor:pointer;font-size:22px}
 .color-panel{position:fixed;inset-block:0;inset-inline-end:0;z-index:1001;width:min(340px,92vw);background:#fff;color:#111827;box-shadow:0 0 40px #0005;transform:translateX(105%);transition:transform .28s ease;overflow:auto;padding:20px;font-family:var(--font-body)}
