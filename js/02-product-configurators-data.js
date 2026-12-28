@@ -1239,9 +1239,15 @@
   (document.addEventListener(
     "click",
     (e) => {
-      let t = e.target.closest?.(".m-card-menu");
-      if (!t) return;
-      let a = t.closest(".product-card");
+      if (!window.matchMedia("(max-width: 767.98px)").matches) return;
+      if (
+        e.target.closest?.(
+          "button, input, select, textarea, .swatch, [data-add-cart], [data-notify], [data-quick-view], [data-compare], [data-wishlist], [data-similar], [data-price-alert]",
+        )
+      )
+        return;
+      let a = e.target.closest?.(".product-card");
+      if (!a) return;
       if (
         ((L = P.find((i) => a?.hasAttribute(i.card)) || null),
         (f = L ? a : null),

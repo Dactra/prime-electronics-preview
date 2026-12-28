@@ -4860,3 +4860,14 @@
   padding: 0;
   background: #fff;
 }
+
+/* Mobile: tapping the card opens the product sheet (no floating menu button) */
+.m-card-menu {
+  display: none !important;
+}
+@media (max-width: 767.98px) {
+  .product-card {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+}

@@ -6906,21 +6906,17 @@ Status: Paid
       (Re.scrollTop = 0),
       J(Re));
   }
-  s(".product-card .product-media").forEach((o, i) => {
-    let m = o.closest(".product-card"),
-      y = document.createElement("button");
-    ((y.type = "button"),
-      (y.className = "m-card-menu"),
-      y.setAttribute(
-        "aria-label",
-        "Product actions: " + (m._p?.title || "Product"),
-      ),
-      (y.innerHTML = c.cardMenu),
-      y.style.setProperty("--m-menu-delay", -((i % 8) * 0.5) + "s"),
-      y.addEventListener("click", (k) => {
-        (k.preventDefault(), k.stopPropagation(), Ue(m));
-      }),
-      m.appendChild(y));
+  s(".product-card").forEach((m) => {
+    m.addEventListener("click", (k) => {
+      if (!window.matchMedia("(max-width: 767.98px)").matches) return;
+      if (
+        k.target.closest(
+          "button, input, select, textarea, .swatch, [data-add-cart], [data-notify], [data-quick-view], [data-compare], [data-wishlist], [data-similar], [data-price-alert]",
+        )
+      )
+        return;
+      (k.preventDefault(), k.stopPropagation(), Ue(m));
+    });
   });
   let v = (o) =>
       Number(o || 0).toLocaleString("en-US", {
