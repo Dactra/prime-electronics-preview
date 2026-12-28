@@ -6324,8 +6324,7 @@ Status: Paid
             me === "All Products" &&
             !e(".filters input[type=checkbox]:checked", i);
         ((e("[data-m-title]", y).textContent = Pe ? "Shop" : me),
-          (e("[data-m-count]", y).textContent =
-            (Pe ? 55 : fe) + " items found."));
+          (e("[data-m-count]", y).textContent = fe + " items found."));
         let Ae = e(".filters-badge", y),
           we = e("[data-open-filters] .filters-badge", i);
         ((Ae.textContent = we?.textContent || ""),
