@@ -2078,7 +2078,7 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    padding: 12px 18px 16px;
+    padding: 10px 18px 12px;
   }
   .m-prod-head > img {
     width: 72px;
@@ -2236,7 +2236,7 @@
     align-items: center;
     gap: 18px;
     width: 100%;
-    min-height: 66px;
+    min-height: 54px;
     padding: 0 22px;
     border: 0;
     border-top: 1px solid #eceef1;

@@ -6587,9 +6587,7 @@ Status: Paid
         : "") +
       '<div class="m-prod-price-row" data-m-price-row></div><div class="m-prod-colors" data-m-colors role="group" aria-label="Color options" hidden><span class="m-prod-color-name" data-m-color-name></span></div></div></div><button type="button" class="m-action m-blue" data-m-act="cart" data-m-buy></button><button type="button" class="m-action" data-m-act="quick">' +
       c.eye +
-      '<span>Quick View</span></button><button type="button" class="m-action" data-m-act="multi">' +
-      c.layers +
-      '<span>Select multiple variants</span></button><button type="button" class="m-action" data-m-act="compare">' +
+      '<span>Quick View</span></button><button type="button" class="m-action" data-m-act="compare">' +
       c.compare +
       '<span>Compare</span></button><button type="button" class="m-action" data-m-act="wishlist">' +
       c.heart +
