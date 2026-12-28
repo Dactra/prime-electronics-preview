@@ -499,3 +499,10 @@ header.zon-floating-header .zh-search .d-search-drop { box-sizing: border-box !i
   .m-menu-tile { min-width: 0; }
   .m-auth-bottom .m-login { background: #ff7a2e !important; color: #fff !important; }
 }
+
+/* v12 smaller mobile menu category tiles */
+@media (max-width: 991.98px) {
+  .m-menu-tiles { gap: 10px 8px; margin: 2px 0 12px; padding-inline: 10px; }
+  .m-menu-tile { font-size: 11.5px; line-height: 1.2; }
+  .m-menu-tile img { aspect-ratio: 1.12; border-radius: 10px; margin-bottom: 4px; }
+}
