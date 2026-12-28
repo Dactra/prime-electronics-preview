@@ -6128,10 +6128,10 @@ Status: Paid
       }));
   });
   let n = re(
-      "m-screen",
-      '<div class="m-screen-head"><h2>Categories</h2><button type="button" class="m-x" data-m-close aria-label="Close">' +
-        c.x +
-        '</button></div><div class="m-cat-list">' +
+      "m-screen m-cats",
+      '<div class="m-screen-head"><button type="button" class="m-back" data-m-cat-back>' +
+        c.back +
+        '<span>Back</span></button><h2>Categories</h2></div><div class="m-cat-list">' +
         A.map(
           (o, i) =>
             '<button type="button" data-m-cat="' +
@@ -6143,7 +6143,7 @@ Status: Paid
             " <span>(" +
             o[1] +
             ")</span></b>" +
-            (i < 6 ? c.chev : "") +
+            (V[i]?.length ? c.chev : "") +
             "</button>",
         ).join("") +
         "</div>",
@@ -6167,26 +6167,40 @@ Status: Paid
         '<span>Back</span></button><h2 class="m-sub-title" data-m-sub-title></h2></div><div class="m-cat-list" data-m-sub-list></div>',
     );
   function U() {
-    (s(".m-screen.open").forEach((o) => o.classList.remove("open")),
-      document.body.classList.remove("m-lock"));
+    let o = e(".m-menu.open");
+    if (o && !o.classList.contains("closing")) {
+      o.classList.add("closing");
+      setTimeout(() => {
+        (o.classList.remove("open", "closing"),
+          document.body.classList.remove("m-lock"));
+      }, 300);
+    }
+    (s(".m-screen.open:not(.m-menu)").forEach((m) =>
+      m.classList.remove("open"),
+    ),
+      o || document.body.classList.remove("m-lock"));
   }
   let de = 0,
     P = "page";
   function Le(o, i) {
     if ((x(), i)) P = i;
     else if (o !== !0) P = "page";
-    (s(".m-screen.open").forEach((m) => m.classList.remove("open")),
+    (s(".m-screen.open:not(.m-menu)").forEach((m) =>
+        m.classList.remove("open"),
+      ),
+      n.classList.remove("closing"),
       n.classList.add("open"),
       (n.scrollTop = o === !0 ? de : 0),
       document.body.classList.add("m-lock"));
   }
-  e("[data-m-close]", n).addEventListener("click", U);
+  e("[data-m-cat-back]", n).addEventListener("click", Oe);
   function Oe() {
-    if (P === "menu")
-      (n.classList.remove("open"),
-        document.querySelector(".m-menu")?.classList.add("open"),
-        document.body.classList.add("m-lock"));
-    else U();
+    if (P === "menu") {
+      document.querySelector(".m-menu")?.classList.add("open");
+      document.body.classList.add("m-lock");
+      n.classList.add("closing");
+      setTimeout(() => n.classList.remove("open", "closing"), 300);
+    } else U();
   }
   function je(o) {
     U();
@@ -6418,25 +6432,29 @@ Status: Paid
       "</div>",
     ie = re(
       "m-screen m-menu",
-      '<div class="m-menu-head"><a class="logo" href="#/home-1" data-m-go><span class="zon-mark zon-mark--menu" role="img" aria-label="Zon"></span></a><button type="button" class="m-lang-btn" data-m-langbtn aria-expanded="false"><span class="m-flag" aria-hidden="true"></span><span data-m-langlabel>EN | EGP</span>' +
+      '<div class="m-menu-head"><a class="logo" href="#/home-1" data-m-go><span class="zon-mark zon-mark--menu zon-mark--white" role="img" aria-label="Zon"></span></a><button type="button" class="m-lang-btn" data-m-langbtn aria-expanded="false"><span class="m-flag" aria-hidden="true"></span><span data-m-langlabel>EN | EGP</span>' +
         c.chev +
         '</button><button type="button" class="m-x" data-m-close aria-label="Close">' +
         c.x +
         '</button></div><div class="m-lang-panel" data-m-langpanel hidden><button type="button" data-m-pick="English (US)">English (US)</button>' +
         '<button type="button" data-m-pick="العربية">العربية</button><hr>' +
         '<button type="button" data-m-pick="EGP · ج.م">EGP · ج.م</button></div>' +
-        '<div class="m-auth"><a class="m-login" href="#/login" data-m-go>Log in</a><a class="m-signup" href="#/signup" data-m-go>Sign up</a></div><h3>BROWSE</h3><div class="m-menu-card"><button type="button" class="m-menu-row m-cat-entry" data-m-menu-cats><i>' +
+        '<div class="m-menu-tiles">' +
+        A.slice(0, 6)
+          .map(
+            (o) =>
+              '<a class="m-menu-tile" href="#/category" data-category="' +
+              l(o[0]) +
+              '" data-m-go><img src="' +
+              o[4] +
+              '" alt=""><span>' +
+              l(o[0]) +
+              "</span></a>",
+          )
+          .join("") +
+        '</div><button type="button" class="m-explore" data-m-menu-cats><i>' +
         c.grid4 +
-        "</i>" +
-        "<span><b>Shop by category</b><small>Computers &amp; Accessories, Smartphones &amp; Tablets, TV, Video &amp; Audio…</small></span>" +
-        c.chev +
-        '</button><a class="m-menu-row" href="#/home-1" data-m-row="home-1" data-m-go><span>Home</span>' +
-        c.chev +
-        '</a><a class="m-menu-row" href="#/shop" data-m-row="shop" data-m-go><span>Shop</span></a><button type="button" class="m-menu-row" data-m-expand aria-expanded="false"><span>Popular</span><span class="m-hot">HOT</span>' +
-        c.chev +
-        "</button>" +
-        _e(A.slice(0, 6).map((o) => ["#/category", o[0], o[0]])) +
-        '<button type="button" class="m-menu-row" data-m-expand aria-expanded="false"><span>Trending</span>' +
+        '</i><span>Explore All Categories</span></button><nav class="m-menu-nav"><a class="m-menu-row" href="#/home-1" data-m-row="home-1" data-m-go><span>Home</span></a><a class="m-menu-row" href="#/shop" data-m-row="shop" data-m-go><span>Shop</span></a><button type="button" class="m-menu-row" data-m-expand aria-expanded="false"><span>Trending</span><span class="m-feature">FEATURE</span>' +
         c.chev +
         "</button>" +
         _e([
@@ -6445,7 +6463,11 @@ Status: Paid
           ["#/category", "Wearable Electronics", "Wearable Electronics"],
           ["#/category", "Headphones", "Headphones"],
         ]) +
-        '<a class="m-menu-row" href="#/brands" data-m-row="brands" data-m-go><span>Brands</span></a><a class="m-menu-row" href="#/projects" data-m-row="projects" data-m-go><span>Projects & Solutions</span></a><button type="button" class="m-menu-row" data-m-expand aria-expanded="false"><span>Collection</span><span class="m-best">BEST</span>' +
+        '<a class="m-menu-row" href="#/contact" data-m-row="contact" data-m-go><span>Contact us</span></a><a class="m-menu-row" href="#/brands" data-m-row="brands" data-m-go><span>Brands</span><span class="m-hot">HOT</span></a></nav><div class="m-menu-extra"><button type="button" class="m-menu-row" data-m-expand aria-expanded="false"><span>Popular</span><span class="m-hot">HOT</span>' +
+        c.chev +
+        "</button>" +
+        _e(A.slice(0, 6).map((o) => ["#/category", o[0], o[0]])) +
+        '<a class="m-menu-row" href="#/projects" data-m-row="projects" data-m-go><span>Projects & Solutions</span></a><button type="button" class="m-menu-row" data-m-expand aria-expanded="false"><span>Collection</span><span class="m-best">BEST</span>' +
         c.chev +
         "</button>" +
         _e([
@@ -6454,11 +6476,12 @@ Status: Paid
           ["#/category", "Gaming", "Computers & Accessories"],
           ["#/category", "Laptops", "Computers & Accessories"],
         ]) +
-        '<a class="m-menu-row" href="#/contact" data-m-row="contact" data-m-go><span>Contact us</span></a><a class="m-menu-row" href="#/returns" data-m-row="returns" data-m-go><span>Returns &amp; exchanges</span></a></div><h3>MY ACCOUNT</h3><div class="m-menu-card"><a class="m-menu-row" href="#/wishlist" data-m-go>' +
+        '<a class="m-menu-row" href="#/returns" data-m-row="returns" data-m-go><span>Returns &amp; exchanges</span></a></div>' +
+        '<h3>MY ACCOUNT</h3><div class="m-menu-card m-menu-account"><a class="m-menu-row m-row-wish" href="#/wishlist" data-m-go>' +
         c.heart.replace("<svg", '<svg class="m-row-ic"') +
-        '<span>Wishlist</span></a><a class="m-menu-row" href="#/cart" data-m-go>' +
+        '<span>My Wishlist</span><span class="m-menu-count" data-zh-wishlist-count>0</span></a><a class="m-menu-row m-row-cart" href="#/cart" data-m-go>' +
         c.cart.replace("<svg", '<svg class="m-row-ic"') +
-        '<span>Cart</span><span class="m-cart-count" data-cart-count>0</span></a><a class="m-menu-row" href="#/orders" data-m-go>' +
+        '<span>My Cart</span><span class="m-menu-count" data-cart-count>0</span></a><a class="m-menu-row" href="#/orders" data-m-go>' +
         c.doc.replace("<svg", '<svg class="m-row-ic"') +
         '<span>Orders</span></a><a class="m-menu-row" href="#/account" data-m-go>' +
         c.user.replace("<svg", '<svg class="m-row-ic"') +
@@ -6470,7 +6493,7 @@ Status: Paid
         c.truck.replace("<svg", '<svg class="m-row-ic"') +
         '<span>Track your order</span></a><a class="m-menu-row" href="#/warranty-check" data-m-go><svg class="m-row-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8V11c0 4.6-3 8.6-7 10-4-1.4-7-5.4-7-10V5.8Z"/><path d="m9 11.6 2.2 2.2 4-4.2"/></svg><span>Warranty check</span></a><a class="m-menu-row" href="#/settings" data-m-go>' +
         c.grid4.replace("<svg", '<svg class="m-row-ic"') +
-        "<span>Settings</span></a></div>",
+        '<span>Settings</span></a></div><div class="m-auth m-auth-bottom"><a class="m-login" href="#/login" data-m-go>Login / Signup</a></div>',
     );
   (e("[data-m-close]", ie).addEventListener("click", U),
     s("[data-m-go]", ie).forEach((o) => o.addEventListener("click", U)),

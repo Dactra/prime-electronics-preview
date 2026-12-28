@@ -131,8 +131,9 @@
       var card = btn.closest(".product-card");
       seen.add(card?._p?.stockKey || card?.querySelector("h3")?.textContent.trim() || btn);
     });
-    var badgeEl = header.querySelector("[data-zh-wishlist-count]");
-    if (badgeEl) badgeEl.textContent = String(seen.size);
+    document.querySelectorAll("[data-zh-wishlist-count]").forEach(function (el) {
+      el.textContent = String(seen.size);
+    });
   }
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-wishlist]")) setTimeout(syncWishlist, 40);
