@@ -474,3 +474,13 @@ header.zon-floating-header .zh-search .d-search-drop { box-sizing: border-box !i
   .m-screen.m-cats .m-screen-head { justify-content: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) { .m-screen.m-cats.open, .m-screen.m-cats.open.closing { animation: none; } }
+
+/* v9 menu slide fix: transition from off-canvas (JS adds .in on rAF after .open) */
+@media (max-width: 991.98px) {
+  .m-menu, .m-screen.m-cats { transform: translateX(-100%); transition: transform .3s ease; will-change: transform; animation: none; }
+  [dir="rtl"] .m-menu, [dir="rtl"] .m-screen.m-cats { transform: translateX(100%); }
+  .m-menu.open.in, .m-screen.m-cats.open.in { transform: translateX(0); }
+  .m-menu.open.closing, .m-screen.m-cats.open.closing { transform: translateX(-100%); animation: none; }
+  [dir="rtl"] .m-menu.open.closing, [dir="rtl"] .m-screen.m-cats.open.closing { transform: translateX(100%); }
+}
+@media (prefers-reduced-motion: reduce) { .m-menu, .m-screen.m-cats { transition: none; } }

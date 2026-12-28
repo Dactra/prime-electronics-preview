@@ -6166,17 +6166,31 @@ Status: Paid
         c.back +
         '<span>Back</span></button><h2 class="m-sub-title" data-m-sub-title></h2></div><div class="m-cat-list" data-m-sub-list></div>',
     );
+  function slideIn(m) {
+    (m.classList.remove("closing", "in"),
+      m.classList.add("open"),
+      void m.offsetWidth,
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => m.classList.add("in")),
+      ));
+  }
+  function slideOut(m, done) {
+    if (!m.classList.contains("open") || m.classList.contains("closing"))
+      return;
+    (m.classList.add("closing"),
+      m.classList.remove("in"),
+      setTimeout(() => {
+        (m.classList.remove("open", "closing", "in"), done && done());
+      }, 300));
+  }
   function U() {
     let o = e(".m-menu.open");
-    if (o && !o.classList.contains("closing")) {
-      o.classList.add("closing");
-      setTimeout(() => {
-        (o.classList.remove("open", "closing"),
-          document.body.classList.remove("m-lock"));
-      }, 300);
-    }
+    if (o)
+      slideOut(o, () => document.body.classList.remove("m-lock"));
     (s(".m-screen.open:not(.m-menu)").forEach((m) =>
-      m.classList.remove("open"),
+      m.classList.contains("m-cats")
+        ? slideOut(m)
+        : m.classList.remove("open", "in"),
     ),
       o || document.body.classList.remove("m-lock"));
   }
@@ -6185,21 +6199,19 @@ Status: Paid
   function Le(o, i) {
     if ((x(), i)) P = i;
     else if (o !== !0) P = "page";
-    (s(".m-screen.open:not(.m-menu)").forEach((m) =>
-        m.classList.remove("open"),
+    (s(".m-screen.open:not(.m-menu):not(.m-cats)").forEach((m) =>
+        m.classList.remove("open", "in"),
       ),
-      n.classList.remove("closing"),
-      n.classList.add("open"),
+      slideIn(n),
       (n.scrollTop = o === !0 ? de : 0),
       document.body.classList.add("m-lock"));
   }
   e("[data-m-cat-back]", n).addEventListener("click", Oe);
   function Oe() {
     if (P === "menu") {
-      document.querySelector(".m-menu")?.classList.add("open");
+      document.querySelector(".m-menu")?.classList.add("open", "in");
       document.body.classList.add("m-lock");
-      n.classList.add("closing");
-      setTimeout(() => n.classList.remove("open", "closing"), 300);
+      slideOut(n);
     } else U();
   }
   function je(o) {
@@ -6546,7 +6558,7 @@ Status: Paid
             (i.dataset.mRow === "home-1" && o === "home-2"),
         ),
       ),
-        ie.classList.add("open"),
+        slideIn(ie),
         (ie.scrollTop = 0),
         document.body.classList.add("m-lock"));
     }));
