@@ -1307,7 +1307,7 @@
   }
   .product-media .img-primary,
   .product-media .img-alt {
-    aspect-ratio: 1/0.92;
+    aspect-ratio: 1/1;
     background: #f5f5f5;
   }
   .product-media .actions,
@@ -1339,7 +1339,7 @@
   }
   .m-card-menu {
     position: absolute;
-    top: calc(92cqw - 32px);
+    top: calc(100cqw - 32px);
     inset-inline-end: 2px;
     z-index: 6;
     display: grid;
@@ -1355,7 +1355,7 @@
     -webkit-tap-highlight-color: transparent;
   }
   .list-view .m-card-menu {
-    top: calc(162px * 0.92 - 32px);
+    top: calc(162px - 32px);
     inset-inline-end: auto;
     inset-inline-start: calc(162px - 54px);
   }
