@@ -387,15 +387,16 @@ header.zon-floating-header .zh-search > button { width: auto !important; min-wid
 header.zon-floating-header .zh-search .d-search-count { white-space: nowrap; }
 header.zon-floating-header .zh-search .d-search-drop { box-sizing: border-box !important; max-width: calc(100vw - 32px) !important; }
 
-/* v4 mobile: centered large logo, menu/cart sides, no top search */
+/* v5 mobile: droggol-measured bar 73->53px, logo ~150->95px, centered, menu/cart sides, no top search */
 @media (max-width: 767.98px) {
-  header.zon-floating-header { --zh-bar-h: 72px; height: 72px; }
-  header.zon-floating-header.zh-shrunk { --zh-bar-h: 58px; }
-  header.zon-floating-header.zh-shrunk .zh-bar { height: 58px !important; min-height: 58px !important; max-height: 58px !important; }
+  header.zon-floating-header { --zh-bar-h: 73px; height: 73px; }
+  header.zon-floating-header.zh-shrunk { --zh-bar-h: 53px; }
+  header.zon-floating-header.zh-shrunk .zh-bar { height: 53px !important; min-height: 53px !important; max-height: 53px !important; }
   .zh-bar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 6px; padding-inline: 12px; }
-  .zh-bar .logo { grid-column: 2; grid-row: 1; justify-self: center; width: min(40vw, 168px); justify-content: center; }
-  .zh-bar .zon-mark { width: 100%; height: auto; max-height: 56px; transition: width .28s ease; }
-  header.zon-floating-header.zh-shrunk .zh-bar .logo { width: min(34vw, 142px); }
+  .zh-bar .logo { grid-column: 2; grid-row: 1; justify-self: center; width: min(40vw, 150px); justify-content: center; transition: width .28s ease; }
+  .zh-bar .zon-mark { width: 100%; height: auto; max-height: 57px; transition: width .28s ease, max-height .28s ease; }
+  header.zon-floating-header.zh-shrunk .zh-bar .logo { width: min(30vw, 95px); }
+  header.zon-floating-header.zh-shrunk .zh-bar .zon-mark { max-height: 40px; }
   .zh-actions { display: contents; }
   .zh-actions .m-icon-btn[aria-label="Menu"] { grid-column: 1; grid-row: 1; justify-self: start; }
   .zh-actions a[href="#/cart"] { grid-column: 3; grid-row: 1; justify-self: end; width: 44px; height: 44px; min-height: 44px; padding: 0; justify-content: center; border-radius: 50%; }
