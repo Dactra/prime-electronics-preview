@@ -490,3 +490,12 @@ header.zon-floating-header .zh-search .d-search-drop { box-sizing: border-box !i
   .m-menu, .m-screen.m-cats { transition: none !important; animation: none !important; will-change: transform; }
   .m-menu.open, .m-screen.m-cats.open { transform: translateX(0); }
 }
+
+/* v11 menu width/login fix */
+@media (max-width: 991.98px) {
+  .m-menu, .m-screen.m-cats { width: 100vw; max-width: 100%; box-sizing: border-box; overflow-x: hidden; left: 0; right: 0; }
+  .m-menu *, .m-screen.m-cats * { box-sizing: border-box; }
+  .m-menu-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .m-menu-tile { min-width: 0; }
+  .m-auth-bottom .m-login { background: #ff7a2e !important; color: #fff !important; }
+}
