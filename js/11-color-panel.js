@@ -1,17 +1,17 @@
 /* Side color customizer: presets + pickers, persisted locally. */
 (() => {
-  const KEY = "prime-preview-colors-v1";
+  const KEY = "prime-preview-colors-brand1";
   const fields = [
-    ["primary", "اللون الأساسي", "#1d4ed8"],
-    ["accent", "لون التمييز", "#f59e0b"],
+    ["primary", "اللون الأساسي", "#0a6b57"],
+    ["accent", "لون التمييز", "#ff7a2e"],
     ["bg", "خلفية الموقع", "#ffffff"],
     ["surface", "الكروت والأسطح", "#ffffff"],
     ["text", "لون النص", "#111827"],
-    ["header", "الشريط العلوي", "#1447c8"],
-    ["logo", "لون اللوجو", "#1d4ed8"],
+    ["header", "الشريط العلوي", "#07332f"],
+    ["logo", "لون اللوجو", "#07332f"],
   ];
   const presets = [
-    ["زون الأزرق", ["#1d4ed8","#f59e0b","#ffffff","#ffffff","#111827","#1447c8","#1d4ed8"]],
+    ["هوية زون", ["#0a6b57","#ff7a2e","#ffffff","#ffffff","#111827","#07332f","#07332f"]],
     ["أخضر سمارت", ["#059669","#f59e0b","#f6fbf8","#ffffff","#10231c","#047857","#059669"]],
     ["بنفسجي", ["#7c3aed","#ec4899","#faf7ff","#ffffff","#21143d","#6d28d9","#7c3aed"]],
     ["أسود وذهبي", ["#111827","#d4a017","#f7f5ef","#ffffff","#171717","#111827","#111827"]],

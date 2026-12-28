@@ -1,5 +1,5 @@
 /* Side color customizer (preview only). */
-:root{--cp-primary:#0a6b57;--cp-accent:#f59e0b;--cp-bg:#ffffff;--cp-surface:#ffffff;--cp-text:#111827;--cp-header:#1447c8;--cp-logo:#0a6b57}
+:root{--cp-primary:#0a6b57;--cp-accent:#ff7a2e;--cp-bg:#ffffff;--cp-surface:#ffffff;--cp-text:#111827;--cp-header:#07332f;--cp-logo:#07332f}
 html[data-color-custom] body{background:var(--cp-bg)!important;color:var(--cp-text)!important}
 html[data-color-custom] .main-nav,html[data-color-custom] .filters,html[data-color-custom] .product-card,html[data-color-custom] .product-body,html[data-color-custom] .search,html[data-color-custom] .search input,html[data-color-custom] .modal,html[data-color-custom] .drawer,html[data-color-custom] .account-card,html[data-color-custom] .policy-card{background:var(--cp-surface)!important;color:var(--cp-text)!important}
 html[data-color-custom] .utility,html[data-color-custom] .topbar{background:var(--cp-header)!important}
