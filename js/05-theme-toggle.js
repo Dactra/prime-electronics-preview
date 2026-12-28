@@ -13,7 +13,7 @@
     var a = i();
     if ((e.setAttribute("aria-pressed", a ? "true" : "false"), r))
       r.textContent = a ? "On" : "Off";
-    if (n) n.setAttribute("content", a ? "#0a1120" : "#1447c8");
+    if (n) n.setAttribute("content", a ? "#0a1120" : "#07332f");
   }
   (e.addEventListener("click", function () {
     if (

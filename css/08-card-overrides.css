@@ -980,7 +980,7 @@ html[data-theme="dark"] .card-slot > .product-card:focus-within {
 html[data-theme="dark"] .product-card .product-body > .actions.card-actions-row button {
   border-color: #14524a;
   background: #07332f;
-  color: #e9eff8;
+  color: #eef7e6;
 }
 html[data-theme="dark"] .product-card .product-body > .actions.card-actions-row button:hover,
 html[data-theme="dark"] .product-card .product-body > .actions.card-actions-row button.active {

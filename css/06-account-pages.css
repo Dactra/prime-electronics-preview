@@ -50,7 +50,7 @@
 }
 .ac-points-hero {
   border-radius: 14px;
-  background: linear-gradient(135deg, #1447c8, #0a6b57);
+  background: linear-gradient(135deg, #07332f, #0a6b57);
   color: #fff;
   padding: 1.4rem;
   margin-bottom: 1rem;
@@ -439,7 +439,7 @@ html[data-theme="dark"] .ac-stat .ac-stat-sub {
   color: #71f4cf;
 }
 html[data-theme="dark"] .ac-empty b {
-  color: #e9eff8;
+  color: #eef7e6;
 }
 html[data-theme="dark"] .ac-progress {
   background: #14524a;
@@ -516,7 +516,7 @@ html[data-theme="dark"] .status.active {
 html[data-theme="dark"] .ac-chips button {
   background: #07332f;
   border-color: #14524a;
-  color: #e9eff8;
+  color: #eef7e6;
 }
 html[data-theme="dark"] .ac-chips button.active {
   background: #2563eb;
@@ -1263,7 +1263,7 @@ html[data-theme="dark"] .pd-rf-badge {
   transform: none;
 }
 html[data-theme="dark"] .card-tip {
-  background: #e9eff8;
+  background: #eef7e6;
   color: #111827;
 }
 .wish-toast {
@@ -1576,7 +1576,7 @@ html[data-theme="dark"] .dsim-head {
 }
 html[data-theme="dark"] .dsim-close {
   background: #22304d;
-  color: #e9eff8;
+  color: #eef7e6;
 }
 html[data-theme="dark"] .dsim-item {
   background: #07332f;
@@ -1584,7 +1584,7 @@ html[data-theme="dark"] .dsim-item {
 }
 html[data-theme="dark"] .dsim-title,
 html[data-theme="dark"] .dsim-rating {
-  color: #e9eff8;
+  color: #eef7e6;
 }
 html[data-theme="dark"] .dsim-price strong {
   color: #84d641;
@@ -1873,7 +1873,7 @@ body.cmp-tray-open .sticky-product {
 }
 html[data-theme="dark"] .cmp-tray {
   background: #07332f;
-  color: #e9eff8;
+  color: #eef7e6;
   border-top-color: #14524a;
   box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
 }
@@ -1888,7 +1888,7 @@ html[data-theme="dark"] .cmp-item-name {
   color: #84d641;
 }
 html[data-theme="dark"] .cmp-item-price {
-  color: #e9eff8;
+  color: #eef7e6;
 }
 html[data-theme="dark"] .cmp-item-old {
   color: #798aa6;
@@ -1898,7 +1898,7 @@ html[data-theme="dark"] .cmp-item > button {
 }
 html[data-theme="dark"] .cmp-item > button:hover {
   background: #22314d;
-  color: #e9eff8;
+  color: #eef7e6;
 }
 html[data-theme="dark"] .cmp-tray-hint {
   color: #99a5bb;
@@ -1916,7 +1916,7 @@ html[data-theme="dark"] .cmp-open:disabled .cmp-count {
 }
 html[data-theme="dark"] .cmp-clear {
   background: #22314d;
-  color: #e9eff8;
+  color: #eef7e6;
 }
 html[data-theme="dark"] .cmp-clear:hover {
   background: #14524a;
@@ -2279,7 +2279,7 @@ html[data-theme="dark"] .cmp-clear:hover {
     background: #dbe5fd;
   }
   html[data-theme="dark"] .search .d-suggest {
-    color: #e9eff8;
+    color: #eef7e6;
   }
   html[data-theme="dark"] .search .d-brand-chips button {
     background: #f2f5fa;

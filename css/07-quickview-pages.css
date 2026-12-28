@@ -704,7 +704,7 @@ html[data-theme="dark"] #quickView .qv-color-label {
   color: #bac2d1;
 }
 html[data-theme="dark"] #quickView .qv-color-label b {
-  color: #e9eff8;
+  color: #eef7e6;
 }
 html[data-theme="dark"] #quickView .qv-variant-note {
   color: #99a5bb;
@@ -760,7 +760,7 @@ html[data-theme="dark"] #quickView .qv-actions .qty button {
 html[data-theme="dark"] #quickView .qv-actions [data-qv-buy] {
   border-color: #33415e;
   background: #07332f;
-  color: #e9eff8;
+  color: #eef7e6;
 }
 html[data-theme="dark"] #quickView .qv-actions [data-qv-buy]:hover {
   border-color: #12836a;
@@ -1285,7 +1285,7 @@ html[data-theme="dark"] .multi-sidebar-chev {
   font-family: var(--font-head);
   font-size: 1.18rem;
   font-weight: 800;
-  color: #1447c8;
+  color: #07332f;
   overflow-wrap: anywhere;
 }
 .contact-value:hover {
@@ -1318,7 +1318,7 @@ html[data-theme="dark"] .multi-sidebar-chev {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: #1447c8;
+  background: #07332f;
   color: #fff;
   margin-bottom: 0.8rem;
 }
@@ -1349,7 +1349,7 @@ html[data-theme="dark"] .multi-sidebar-chev {
   font-size: 0.94rem;
 }
 .policy-hero {
-  background: #1447c8;
+  background: #07332f;
   color: #fff;
   border-radius: 20px;
   padding: clamp(1.5rem, 4vw, 2.6rem);
@@ -1450,7 +1450,7 @@ html[data-theme="dark"] .multi-sidebar-chev {
   height: 2.15rem;
   border-radius: 50%;
   background: #dbeafe;
-  color: #1447c8;
+  color: #07332f;
   font-weight: 800;
 }
 .policy-contact {
@@ -1478,7 +1478,7 @@ html[data-theme="dark"] .multi-sidebar-chev {
 }
 .footer-contact a {
   font-weight: 700;
-  color: #1447c8;
+  color: #07332f;
   overflow-wrap: anywhere;
 }
 html[data-theme="dark"] .contact-head p,
@@ -1496,7 +1496,7 @@ html[data-theme="dark"] .contact-row {
   border-top-color: #14524a;
 }
 html[data-theme="dark"] .contact-row span {
-  color: #e9eff8;
+  color: #eef7e6;
 }
 html[data-theme="dark"] .contact-row small,
 html[data-theme="dark"] .form-note {
@@ -1520,7 +1520,7 @@ html[data-theme="dark"] .policy-hero {
 }
 html[data-theme="dark"] .policy-summary div {
   background: #07332f;
-  color: #e9eff8;
+  color: #eef7e6;
 }
 html[data-theme="dark"] .policy-summary span {
   color: #99a5bb;
@@ -1612,7 +1612,7 @@ html[data-theme="dark"] .policy-steps li::before {
   align-items: center;
   gap: 0.5rem;
   font-weight: 700;
-  color: #1447c8;
+  color: #07332f;
 }
 .pd-guide-help svg {
   width: 19px;
@@ -1668,7 +1668,7 @@ html[data-theme="dark"] .policy-steps li::before {
 .pd-guide-card h3 svg {
   width: 22px;
   height: 22px;
-  color: #1447c8;
+  color: #07332f;
   flex: 0 0 auto;
 }
 .pd-guide-card ul,
@@ -1735,9 +1735,9 @@ html[data-theme="dark"] .policy-steps li::before {
   border-color: #93b4f5;
 }
 .topic-card.active {
-  border-color: #1447c8;
+  border-color: #07332f;
   background: #eef4ff;
-  box-shadow: 0 0 0 1px #1447c8 inset;
+  box-shadow: 0 0 0 1px #07332f inset;
 }
 .topic-ic {
   display: grid;
@@ -1746,7 +1746,7 @@ html[data-theme="dark"] .policy-steps li::before {
   height: 44px;
   border-radius: 12px;
   background: #dbeafe;
-  color: #1447c8;
+  color: #07332f;
   flex: 0 0 auto;
 }
 .topic-ic svg {
@@ -1907,12 +1907,12 @@ html[data-theme="dark"] .policy-steps li::before {
   flex-direction: column;
 }
 .proj-level.featured {
-  border-color: #1447c8;
-  box-shadow: 0 0 0 1px #1447c8 inset;
+  border-color: #07332f;
+  box-shadow: 0 0 0 1px #07332f inset;
 }
 .proj-level .proj-best {
   font-weight: 700;
-  color: #1447c8;
+  color: #07332f;
   margin-bottom: 0.8rem;
 }
 .proj-level ul {
@@ -1937,7 +1937,7 @@ html[data-theme="dark"] .policy-steps li::before {
   counter-reset: proj-step;
 }
 .proj-steps article {
-  border-top: 3px solid #1447c8;
+  border-top: 3px solid #07332f;
   padding-top: 1rem;
 }
 .proj-steps article::before {
@@ -1949,7 +1949,7 @@ html[data-theme="dark"] .policy-steps li::before {
   height: 2.1rem;
   border-radius: 50%;
   background: #dbeafe;
-  color: #1447c8;
+  color: #07332f;
   font-weight: 800;
   margin-bottom: 0.7rem;
 }
@@ -2532,7 +2532,7 @@ html[data-theme="dark"] .proj-level .proj-best {
   }
   html[data-theme="dark"] .d-search-drop {
     background: #0f1930;
-    color: #e9eff8;
+    color: #eef7e6;
     border-color: #14524a;
   }
   html[data-theme="dark"] .d-search-drop h3 {

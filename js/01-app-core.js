@@ -5952,7 +5952,7 @@ Status: Paid
         "Computers & Accessories",
         13,
         10,
-        "#1d4ed8",
+        "#0a6b57",
         "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MDAiIGhlaWdodD0iODAwIiB2aWV3Qm94PSIwIDAgODAwIDgwMCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMWQ0ZWQ4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzhiZGY4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI4MDAiIGZpbGw9InVybCgjZykiLz48cmVjdCB4PSIxOTAiIHk9IjI1MCIgd2lkdGg9IjQyMCIgaGVpZ2h0PSIyODAiIHJ4PSIyOCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuOTIpIi8+PHJlY3QgeD0iMjI1IiB5PSIyODUiIHdpZHRoPSIzNTAiIGhlaWdodD0iMTgwIiByeD0iMTQiIGZpbGw9IiNkYmVhZmUiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIzNzUiIHI9IjUyIiBmaWxsPSIjMWQ0ZWQ4IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNMzMwIDUzMGgxNDBsMjggNDJIMzAyeiIgZmlsbD0iIzMzNDE1NSIvPjx0ZXh0IHg9IjQwMCIgeT0iNjQwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNmZmZmZmYiPkxhcHRvcDwvdGV4dD48L3N2Zz4=",
       ],
       [
@@ -6007,7 +6007,7 @@ Status: Paid
     ],
     V = [
       [
-        ["Desktop PCs", 2, "#1d4ed8", "desktop-pcs"],
+        ["Desktop PCs", 2, "#0a6b57", "desktop-pcs"],
         ["Laptops", 8, "#12b5c9", "laptops"],
         ["Gaming Laptops", 1, "#8b5cf6", "gaming-laptops"],
         ["Monitors", 1, "#f5b93f", "monitors"],
@@ -6015,13 +6015,13 @@ Status: Paid
       ],
       [
         ["Smartphones", 13, "#12b5c9", "smartphones"],
-        ["Tablets", 2, "#1d4ed8", "tablets"],
+        ["Tablets", 2, "#0a6b57", "tablets"],
         ["Cases & Covers", 1, "#f07c1f", "cases-covers"],
         ["Screen Guards", 1, "#0f9d63", "screen-guards"],
       ],
       [
         ["Smart TV", 2, "#f5b93f", "smart-tv"],
-        ["Sound Systems", 1, "#1d4ed8", "sound-systems"],
+        ["Sound Systems", 1, "#0a6b57", "sound-systems"],
         ["Home Theaters", 1, "#8b5cf6", "home-theaters"],
       ],
       [
@@ -6032,7 +6032,7 @@ Status: Paid
       [
         ["Earbuds", 1, "#0f9d63", "earbuds"],
         ["Over-Ear Headphones", 2, "#5b7186", "over-ear-headphones"],
-        ["Bluetooth Headsets", 1, "#1d4ed8", "bluetooth-headsets"],
+        ["Bluetooth Headsets", 1, "#0a6b57", "bluetooth-headsets"],
       ],
       [
         ["Smart Watches", 3, "#f2c9b8", "smart-watches"],
@@ -6993,7 +6993,7 @@ Status: Paid
             '" width="33" height="4.5" rx="2.25" fill="#e4e9f4"/>',
         )
         .join("") +
-      '<path d="m178 111 22 22" stroke="#465064" stroke-width="10.5" stroke-linecap="round"/><circle cx="157" cy="90" r="33" fill="#fff" fill-opacity=".88" stroke="#1d4ed8" stroke-width="7"/><text x="157" y="92" text-anchor="middle" dominant-baseline="central" font-family="Montserrat,Alexandria,Arial,sans-serif" font-size="37" font-weight="700" fill="#1d4ed8">?</text>' +
+      '<path d="m178 111 22 22" stroke="#465064" stroke-width="10.5" stroke-linecap="round"/><circle cx="157" cy="90" r="33" fill="#fff" fill-opacity=".88" stroke="#0a6b57" stroke-width="7"/><text x="157" y="92" text-anchor="middle" dominant-baseline="central" font-family="Montserrat,Alexandria,Arial,sans-serif" font-size="37" font-weight="700" fill="#0a6b57">?</text>' +
       ee(34, 50, 0.8, "#8fb0f2") +
       ee(208, 40, 1, "#5b83e8") +
       ee(42, 126, 0.65, "#b9c8ec") +

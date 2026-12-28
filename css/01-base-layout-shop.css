@@ -76,7 +76,7 @@ img {
   width: 100%;
 }
 .utility {
-  background: #1447c8;
+  background: #07332f;
   color: #fff;
   font-size: 0.8125rem;
 }
@@ -680,7 +680,7 @@ img {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
-  background: #1447c8;
+  background: #07332f;
   color: #fff;
   border-radius: 16px;
   padding: 2rem;
