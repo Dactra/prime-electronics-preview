@@ -406,3 +406,15 @@ header.zon-floating-header .zh-search .d-search-drop { box-sizing: border-box !i
   .zh-actions .m-icon-btn[aria-label="Search"],
   .zh-search-toggle { display: none !important; }
 }
+
+/* v6 mobile: clear screen corners + logo breathing room (bar 73->53, logo ~144->92) */
+@media (max-width: 767.98px) {
+  header.zon-floating-header { top: 14px; width: calc(100% - 32px); margin-top: 14px; height: 73px; }
+  header.zon-floating-header .zh-bar { height: 73px !important; min-height: 73px !important; max-height: 73px !important; padding: 6px 14px !important; border-radius: 16px; }
+  header.zon-floating-header.zh-shrunk { top: 14px; }
+  header.zon-floating-header.zh-shrunk .zh-bar { height: 53px !important; min-height: 53px !important; max-height: 53px !important; padding: 6px 12px !important; }
+  .zh-bar .logo { width: min(38vw, 144px); padding: 2px 6px; box-sizing: border-box; }
+  .zh-bar .zon-mark { width: 100%; height: auto; max-height: 52px; margin: auto; }
+  header.zon-floating-header.zh-shrunk .zh-bar .logo { width: min(26vw, 92px); padding: 1px 4px; }
+  header.zon-floating-header.zh-shrunk .zh-bar .zon-mark { max-height: 34px; }
+}
