@@ -964,8 +964,8 @@ html[data-theme="dark"] .card-slot > .product-card:focus-within {
 .product-card .product-body > .actions.card-actions-row button:nth-child(5) { transition-delay: 0.16s, 0.16s, 0s, 0s, 0s; }
 .product-card .product-body > .actions.card-actions-row button:hover,
 .product-card .product-body > .actions.card-actions-row button.active {
-  background: var(--cp-primary, #1d4ed8);
-  border-color: var(--cp-primary, #1d4ed8);
+  background: var(--cp-primary, #0a6b57);
+  border-color: var(--cp-primary, #0a6b57);
   color: #fff;
 }
 .product-card .product-body > .actions.card-actions-row button[data-price-alert].is-set {
@@ -978,14 +978,14 @@ html[data-theme="dark"] .card-slot > .product-card:focus-within {
   height: 16px;
 }
 html[data-theme="dark"] .product-card .product-body > .actions.card-actions-row button {
-  border-color: #2d3b53;
-  background: #182035;
+  border-color: #14524a;
+  background: #07332f;
   color: #e9eff8;
 }
 html[data-theme="dark"] .product-card .product-body > .actions.card-actions-row button:hover,
 html[data-theme="dark"] .product-card .product-body > .actions.card-actions-row button.active {
-  border-color: #547be8;
-  background: var(--cp-primary, #1d4ed8);
+  border-color: #12836a;
+  background: var(--cp-primary, #0a6b57);
   color: #fff;
 }
 /* discount badge no longer hidden on hover: nothing overlaps it now */
