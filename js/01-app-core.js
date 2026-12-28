@@ -7467,7 +7467,7 @@ Status: Paid
       Pe = -1,
       Ae = !1,
       we = -1,
-      Qe = window.matchMedia("(min-width:768px)");
+      Qe = window.matchMedia("(min-width:0px)"); /* search drawer: rich search at every width */
     (["input", "search", "compositionend"].forEach((G) =>
       o.addEventListener(G, Ne),
     ),
