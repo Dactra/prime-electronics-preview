@@ -4,7 +4,7 @@
   height: 46px;
   aspect-ratio: 3292/1228;
   background:
-    radial-gradient(circle at 14.4% 16.1%, #ff7a2e 6.2%, transparent 6.7%),
+    radial-gradient(circle at 14.4% 16.1%, #ff7a2e 8.6%, transparent 9%),
     radial-gradient(circle at 56.9% 53.2%, #84d641 5.2%, transparent 5.7%),
     radial-gradient(circle at 93.2% 11.4%, #f6e04b 4.4%, transparent 4.9%),
     var(--zon-logo-color, #07332f);
