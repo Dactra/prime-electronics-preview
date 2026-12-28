@@ -21,6 +21,43 @@
   document.addEventListener("scroll", onScroll, { passive: true, capture: true });
   syncShrunk();
 
+  /* Mobile bottom nav: slide down out of view scrolling down past the
+     header, slide back up on scroll up. Never hidden at the top or
+     while the menu / search is open. */
+  var bottomLastY = window.scrollY || 0;
+  var bottomDelta = 0;
+  var bottomTicking = false;
+  function overlayOpen() {
+    return document.body.classList.contains("m-lock") ||
+      document.body.classList.contains("zs-lock") ||
+      header.classList.contains("zh-search-open") ||
+      !!document.querySelector(".m-menu.open, .m-screen.open, .zs-drawer.open");
+  }
+  function showBottom() {
+    document.body.classList.remove("zh-bottom-hidden");
+    bottomDelta = 0;
+  }
+  function syncBottom() {
+    bottomTicking = false;
+    var y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+    var dy = y - bottomLastY;
+    bottomLastY = y;
+    if (window.innerWidth > 767.98 || y < 140 || overlayOpen()) { showBottom(); return; }
+    if ((dy > 0 && bottomDelta < 0) || (dy < 0 && bottomDelta > 0)) bottomDelta = 0;
+    bottomDelta += dy;
+    if (bottomDelta > 10) { document.body.classList.add("zh-bottom-hidden"); bottomDelta = 0; }
+    else if (bottomDelta < -8) showBottom();
+  }
+  window.addEventListener("scroll", function () {
+    if (!bottomTicking) { bottomTicking = true; requestAnimationFrame(syncBottom); }
+  }, { passive: true });
+  new MutationObserver(function () { if (overlayOpen()) showBottom(); })
+    .observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  document.addEventListener("focusin", function (e) {
+    if (e.target.closest && e.target.closest(".mobile-nav, .m-shopbar")) showBottom();
+  });
+  window.addEventListener("hashchange", showBottom);
+
   var bar = document.createElement("div");
   bar.className = "zh-bar";
   var nav = document.createElement("nav");
