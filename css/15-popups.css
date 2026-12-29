@@ -1,0 +1,68 @@
+/* v1 popup layers: every popup/drawer/modal/sheet covers the floating
+   header (z-index 500) and the mobile bottom bars (90/95).
+   Loaded last so these layers win over earlier per-component values.
+   Order: floating trays/buttons < backdrops < panels < nested
+   categories < toasts/tips. Header-internal dropdowns (mega menu,
+   language, search pill) live inside the header stacking context and
+   already render over the bar itself. */
+:root {
+  --z-popup-tray: 1990;
+  --z-popup-backdrop: 2000;
+  --z-popup-panel: 2010;
+  --z-popup-nested: 2020;
+  --z-popup-toast: 2100;
+}
+
+/* Floating trays/buttons: above header + bottom bars, below backdrops
+   so an open modal dims them too. */
+.cmp-tray,
+.color-panel-btn,
+.m-swipe {
+  z-index: var(--z-popup-tray) !important;
+}
+
+/* Backdrops/scrims cover header and bottom bars. */
+.drawer-backdrop,
+.filters-backdrop,
+.m-backdrop,
+.color-scrim,
+.zs-backdrop {
+  z-index: var(--z-popup-backdrop) !important;
+}
+
+/* Panels: cart/account drawers, all modals (quick view, multi-buy,
+   notify, compare, similar), mobile menu/search/screens/sheets,
+   search drawer, colour panel. */
+.cart-drawer,
+.account-drawer,
+.modal,
+.m-menu,
+.m-screen,
+.m-search,
+.m-sheet,
+.cmp-modal,
+.dsim-modal,
+.color-panel,
+.zs-drawer {
+  z-index: var(--z-popup-panel) !important;
+}
+
+/* Explore All Categories slides over the mobile menu. */
+.m-screen.m-cats {
+  z-index: var(--z-popup-nested) !important;
+}
+
+/* Mobile/tablet filter drawer (desktop keeps the static sidebar). */
+@media (max-width: 991.98px) {
+  .filters {
+    z-index: var(--z-popup-panel) !important;
+  }
+}
+
+/* Toasts and tips stay readable over any open popup. */
+.cmp-toast,
+.wish-toast,
+.card-tip,
+.menu-scroll-hint {
+  z-index: var(--z-popup-toast) !important;
+}
