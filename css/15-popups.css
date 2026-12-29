@@ -76,8 +76,8 @@
     padding: 8px 16px 10px;
   }
   .m-prod-head > img {
-    width: 64px;
-    height: 64px;
+    width: 78px;
+    height: 78px;
     object-fit: contain;
     background: #eef6fb;
     border: 1px solid #e5edf3;
@@ -88,11 +88,11 @@
   }
   [data-m-prod] .m-prod-colors .sw-color-tile[data-sw-shape="square"],
   [data-m-prod] .sw-sheet-controls .sw-img-pill[data-sw-shape="square"] {
-    width: 44px;
+    width: 38px;
   }
   [data-m-prod] .m-prod-colors .sw-color-tile[data-sw-shape="tall"],
   [data-m-prod] .sw-sheet-controls .sw-img-pill[data-sw-shape="tall"] {
-    width: 34px;
+    width: 30px;
   }
   .sw-sheet-controls {
     gap: 0.35rem;
@@ -102,11 +102,21 @@
     gap: 0.35rem;
   }
   .sw-sheet-controls .sw-row .sw-logo-pill {
-    height: 42px;
-    border-radius: 9px;
+    height: 34px;
+    padding: 2px;
+    border: 0 !important;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: 0;
+  }
+  .sw-sheet-controls .sw-row .sw-logo-pill.active {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: inset 0 -3px 0 #0a6b57 !important;
   }
   .sw-sheet-controls .sw-logo-pill img {
-    max-height: 23px;
+    max-height: 20px;
     max-width: 84%;
   }
   .sw-sheet-controls .sw-conn-brand {
@@ -120,7 +130,7 @@
     font-size: 12px;
   }
   .sw-sheet-controls .sw-rf-badge {
-    height: 42px;
+    height: 34px;
   }
   .sw-sheet-controls .sw-group-label,
   .sw-sheet-controls .sw-variant-label {
@@ -129,7 +139,7 @@
 }
 @media (max-width: 767.98px) {
   .sw-sheet-controls .sw-row:has(> .sw-logo-pill) {
-    grid-template-columns: repeat(4, 54px);
+    grid-template-columns: repeat(4, 48px);
     justify-content: start;
   }
 }
