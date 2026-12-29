@@ -425,3 +425,14 @@
   .multi-section { padding: 7px 10px 9px; border-radius: 14px; }
   .multi-section.is-open { padding-bottom: 12px; }
 }
+
+/* Force collapsed frame tint (browser still showed white) 2026-12-29 */
+.multi-modal .multi-section.is-collapsed,
+.multi-modal .multi-section.is-open {
+  background-color: #f0f7f4 !important;
+  border: 1px solid #b9d8cc !important;
+}
+.multi-modal .multi-section.is-collapsed > .multi-current,
+.multi-modal .multi-section.is-collapsed .multi-section-toggle {
+  background-color: #f0f7f4 !important;
+}
