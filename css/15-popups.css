@@ -85,6 +85,10 @@
   .m-prod-colors {
     gap: 6px;
     margin-top: 7px;
+    /* Shift the whole choices block toward the product image so the
+       Color/Gangs/Connectivity labels sit under the main image
+       (78px image + 12px head gap), choices beside them. */
+    margin-inline-start: -90px;
     align-items: center;
   }
   .m-prod-colors::before {
@@ -112,6 +116,7 @@
     column-gap: 6px;
     row-gap: 0.35rem;
     margin-top: 0.45rem;
+    margin-inline-start: -90px;
   }
   .sw-sheet-controls > .sw-variant-label,
   .sw-sheet-controls > .sw-rf-row,
