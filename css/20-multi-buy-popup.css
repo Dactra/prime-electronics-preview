@@ -345,3 +345,47 @@
   .multi-row > img { width: 42px; height: 42px; }
   .multi-row-controls { padding-top: 7px; }
 }
+
+/* Section dropdowns + one-row price/stock/total 2026-12-29 */
+.multi-section { padding-bottom: 10px; margin-bottom: 10px; }
+.multi-section.is-collapsed { padding-bottom: 2px; }
+.multi-current { padding: 6px 0 4px; }
+.multi-section-toggle {
+  display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-width: 0;
+  padding: 4px 2px; background: none; border: 0; cursor: pointer;
+  font: inherit; color: inherit; text-align: start;
+}
+.multi-current .multi-section-toggle h3 {
+  font-size: 15px; line-height: 1.3; font-weight: 700; margin: 0;
+  flex: 1 1 auto; min-width: 0;
+}
+.multi-section-count {
+  flex: 0 0 auto; min-width: 22px; height: 22px; padding: 0 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; background: #0a6b57; color: #fff;
+  font-size: 12px; font-weight: 700;
+}
+.multi-section-chev {
+  flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #eef4f1; color: #0a6b57; transition: transform .25s ease;
+}
+.multi-section-chev svg { width: 16px; height: 16px; }
+.multi-section.is-collapsed .multi-section-chev { transform: rotate(-90deg); }
+[dir="rtl"] .multi-section.is-collapsed .multi-section-chev { transform: rotate(90deg); }
+.multi-section-body[hidden] { display: none; }
+.multi-row-meta {
+  display: flex; align-items: center; flex-wrap: nowrap;
+  gap: 4px 10px; white-space: nowrap;
+}
+.multi-row-meta .multi-line-total {
+  min-width: 0; margin-inline-start: auto; font-size: 13.5px; font-weight: 700;
+  display: inline-flex; align-items: baseline; gap: 6px;
+}
+.multi-row-meta .multi-line-total small { font-size: 11px; font-weight: 600; }
+.multi-notify { margin-top: 3px; }
+@media (max-width: 767.98px) {
+  .multi-current .multi-section-toggle h3 { font-size: 14.5px; }
+  .multi-row-meta { font-size: 12px; gap: 4px 8px; }
+  .multi-row-meta .multi-line-total { font-size: 12.5px; }
+}

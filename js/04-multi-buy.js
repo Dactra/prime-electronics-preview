@@ -57,6 +57,7 @@
     v = new Map(),
     w = null,
     opened = [],
+    expanded = new Set(),
     L = null,
     G = null,
     y = new Map();
@@ -329,12 +330,18 @@
       '" data-multi-stock><i></i><span>' +
       n.text +
       "</span></span>" +
+      '<span class="multi-line-total" data-multi-line-total>' +
+      m(s * e) +
+      (e && s < t.price
+        ? "<small>Save " + m(t.price * e - s * e) + "</small>"
+        : "") +
+      "</span></div>" +
       (t.stock <= 0
         ? '<button type="button" class="multi-notify" data-multi-notify aria-haspopup="dialog" aria-label="Notify me when available: ' +
           p(t.title + (t.variant ? " — " + t.variant : "")) +
           '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 16.5v-5a6 6 0 1 0-12 0v5l-1.7 2.6a.7.7 0 0 0 .6 1.1h14.2a.7.7 0 0 0 .6-1.1Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span>Notify me when available</span></button>'
         : "") +
-      '</div></div><div class="multi-row-controls"><div class="multi-stepper"><button type="button" class="multi-step" data-multi-step="-1" aria-label="Decrease quantity: ' +
+      '</div><div class="multi-row-controls"><div class="multi-stepper"><button type="button" class="multi-step" data-multi-step="-1" aria-label="Decrease quantity: ' +
       p(o) +
       '"' +
       (e <= 0 ? " disabled" : "") +
@@ -351,24 +358,27 @@
       p(o) +
       '"' +
       (e >= a ? " disabled" : "") +
-      '>+</button></div><span class="multi-line-total" data-multi-line-total>' +
-      m(s * e) +
-      (e && s < t.price
-        ? "<small>Save " + m(t.price * e - s * e) + "</small>"
-        : "") +
-      "</span></div></article>"
+      ">+</button></div></div></article>"
     );
   }
+  function sectionQty(t) {
+    return t.variants.reduce((n, i) => n + k(i.id), 0);
+  }
   function sectionHtml(t) {
-    let e =
-        '<section class="multi-section" data-multi-section="' + p(t.id) + '">' +
-        '<div class="multi-current"><h3>' +
-        p(t.title) +
-        "</h3>" +
+    let open = expanded.has(t.id),
+      qty = sectionQty(t),
+      e =
+        '<section class="multi-section' + (open ? " is-open" : " is-collapsed") +
+        '" data-multi-section="' + p(t.id) + '">' +
+        '<div class="multi-current"><button type="button" class="multi-section-toggle" data-multi-toggle="' +
+        p(t.id) + '" aria-expanded="' + String(open) + '">' +
+        '<h3>' + p(t.title) + "</h3>" +
+        (qty ? '<span class="multi-section-count">' + qty + "</span>" : "") +
+        '<span class="multi-section-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>' +
         (t.variants.some((i) => i.bundle)
           ? '<span class="multi-bundle-note">3+ of the same variant save 10% · 5+ save 15%</span>'
           : "") +
-        "</div>",
+        '</div><div class="multi-section-body"' + (open ? "" : " hidden") + ">",
       a = null;
     t.variants.forEach((i) => {
       if (i.group && i.group !== a) {
@@ -379,7 +389,7 @@
       } else if (a === null) ((a = ""), (e += '<div class="multi-rows">'));
       e += st(i);
     });
-    return e + "</div></section>";
+    return e + "</div></div></section>";
   }
   function D(scrollToId) {
     opened = opened.filter((id) => b.has(id));
@@ -612,6 +622,7 @@ Please confirm availability and delivery.`
     if (!n) return;
     opened = q.filter((o) => o.variants.some((l) => k(l.id) > 0)).map((o) => o.id);
     if (!opened.includes(n.id)) opened.push(n.id);
+    expanded = new Set(opened);
     if (
       ((w = n.id),
       (L = e || document.activeElement),
@@ -692,10 +703,21 @@ Please confirm availability and delivery.`
       if (!e) return;
       w = e.dataset.multiProduct;
       if (!opened.includes(w)) opened.push(w);
+      expanded = new Set(
+        opened.filter((id) => id === w || sectionQty(b.get(id)) > 0),
+      );
       D(w);
       N();
     }),
     S.addEventListener("click", (t) => {
+      let tg = t.target.closest("[data-multi-toggle]");
+      if (tg) {
+        let id = tg.dataset.multiToggle;
+        if (expanded.has(id)) expanded.delete(id);
+        else expanded.add(id);
+        D();
+        return;
+      }
       let e = t.target.closest("[data-multi-notify]");
       if (e) {
         let s = v.get(e.closest("[data-multi-row]")?.dataset.multiRow);
@@ -715,7 +737,10 @@ Please confirm availability and delivery.`
       if (a) Q(a, e.value);
     }),
     F.addEventListener("click", () => {
-      (y.clear(), I(), M());
+      y.clear();
+      expanded = new Set(w ? [w] : []);
+      D();
+      M();
     }),
     T.addEventListener("click", (t) => {
       if (T.getAttribute("aria-disabled") === "true") t.preventDefault();
