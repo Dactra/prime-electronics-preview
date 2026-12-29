@@ -392,11 +392,11 @@
 
 /* Section frame: one-line title closed, full name + tinted frame open 2026-12-29 */
 .multi-section {
-  border: 1px solid #e5e7eb;
+  border: 1px solid #b9d8cc;
   border-radius: 16px;
   padding: 8px 14px 10px;
   margin-bottom: 12px;
-  background: #fff;
+  background: #f0f7f4;
   transition: background .25s ease, border-color .25s ease;
 }
 .multi-section:last-child { margin-bottom: 0; }
@@ -408,7 +408,7 @@
 .multi-section.is-collapsed { padding-bottom: 8px; }
 .multi-section .multi-current { background: transparent; }
 .multi-section.is-open .multi-current { background: #f0f7f4; }
-.multi-section.is-collapsed .multi-current { background: #fff; }
+.multi-section.is-collapsed .multi-current { background: #f0f7f4; }
 .multi-section.is-collapsed .multi-section-toggle h3 {
   white-space: nowrap;
   overflow: hidden;
