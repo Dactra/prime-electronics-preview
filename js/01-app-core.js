@@ -5710,6 +5710,10 @@ Status: Paid
       SHOPPING: "التسوق",
       ACCOUNT: "الحساب",
       "Filter orders by status": "فلترة الطلبات حسب الحالة",
+      "Explore All Categories": "استكشف كل التصنيفات",
+      "Login / Signup": "تسجيل الدخول / إنشاء حساب",
+      "Login / Sign up": "تسجيل الدخول / إنشاء حساب",
+      FEATURE: "مميز",
     }));
   let A = (t) =>
     t

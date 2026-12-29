@@ -1,0 +1,71 @@
+/* Language-switch fixes: logo never mirrors in RTL, language panels
+   stay inside the viewport, subscribe colour is identical in AR/EN,
+   menu category tile labels wrap to two lines instead of truncating. */
+
+/* Logo reads the same way in both directions (header, menu, footer). */
+.logo,
+.zon-mark {
+  direction: ltr;
+  unicode-bidi: isolate;
+  transform: none !important;
+}
+[dir="rtl"] .logo,
+[dir="rtl"] .zon-mark {
+  direction: ltr;
+  transform: none !important;
+}
+
+/* Language dropdowns: never wider than the viewport, never clipped. */
+.utility .dropdown-menu,
+.zh-lang-menu,
+.m-lang-panel,
+footer.z-footer .m-foot-panel {
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+}
+.zh-lang-menu {
+  inset-inline-end: 0;
+  inset-inline-start: auto;
+}
+/* Footer panel inherited left:50%/translateX(-50%) from the old mobile
+   footer, which pushed it off the left edge after switching to RTL. */
+footer.z-footer .m-foot-panel {
+  left: auto;
+  right: auto;
+  inset-inline-end: 0;
+  inset-inline-start: auto;
+  transform: none;
+  min-width: min(190px, calc(100vw - 24px));
+}
+
+/* Subscribe button: same Zon green in English and Arabic. */
+.z-news-form button,
+.newsletter-form button {
+  background: #0a6b57 !important;
+  color: #fff !important;
+}
+
+/* Arabic badges: no letter-spacing (it breaks Arabic joining). */
+[dir="rtl"] .m-feature,
+[dir="rtl"] .m-hot,
+[dir="rtl"] .m-best,
+[dir="rtl"] .zh-badge {
+  letter-spacing: 0;
+}
+
+/* Menu category tiles: wrap to two lines instead of heavy truncation. */
+@media (max-width: 991.98px) {
+  .m-menu-tile { min-width: 0; }
+  .m-menu-tile span {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 2.4em;
+    font-size: 11px;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+}
