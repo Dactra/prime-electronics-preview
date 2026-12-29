@@ -2926,6 +2926,13 @@ window.addEventListener(
       if (!S) return;
       if (f.button !== 0 || f.metaKey || f.ctrlKey || f.shiftKey || f.altKey)
         return;
+      // Mobile shop: tapping the card image opens the product popup sheet
+      // (handled by the card click listener) instead of the product page.
+      if (
+        window.matchMedia("(max-width: 767.98px)").matches &&
+        S.closest('[data-page="shop"] .product-card')
+      )
+        return;
       let q = S.closest(".product-card"),
         L = q?.querySelector(".img-alt");
       if (!q || !L || !L.getAttribute("src")) return;
