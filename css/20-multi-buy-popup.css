@@ -1,166 +1,215 @@
-/* Multi-buy popup spacious redesign 2026-12-29. Loaded last; logic untouched. */
+/* Multi-buy popup full-height compact layout 2026-12-29.
+   Loaded last; logic untouched. Desktop: product picker beside the
+   scrolling variant area. Mobile/tablet: picker above variants. */
 .multi-modal {
-  padding: 24px;
+  padding: 8px;
 }
 .multi-card {
-  width: min(1120px, 100%);
-  max-height: calc(100dvh - 48px);
-  border-radius: 24px;
+  display: grid;
+  grid-template-columns: minmax(320px, 390px) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "head head"
+    "picker body"
+    "foot foot";
+  width: min(1180px, 100%);
+  height: calc(100dvh - 16px);
+  max-height: calc(100dvh - 16px);
+  border-radius: 20px;
 }
 .multi-head {
-  flex: 0 0 auto;
-  padding: 28px 36px 20px;
-  padding-inline-end: 76px;
+  grid-area: head;
+  min-height: 0;
+  padding: 12px 24px 10px;
+  padding-inline-end: 64px;
 }
 .multi-head h2 {
-  font-size: 26px;
-  line-height: 1.25;
+  font-size: 21px;
+  line-height: 1.2;
 }
 .multi-head p {
-  margin-top: 8px;
-  font-size: 15px;
-  line-height: 1.6;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.35;
 }
 .multi-card > .close {
-  top: 20px;
-  inset-inline-end: 24px;
-  width: 44px;
-  height: 44px;
+  top: 10px;
+  inset-inline-end: 14px;
+  width: 38px;
+  height: 38px;
 }
 .multi-picker {
-  flex: 0 0 auto;
-  padding: 22px 36px 24px;
+  grid-area: picker;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 16px 14px;
+  border-inline-end: 1px solid #e5e7eb;
+  border-bottom: 0;
 }
 .multi-picker-head {
   display: grid;
-  gap: 12px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
 }
 .multi-picker-head b {
-  font-size: 16px;
+  font-size: 14px;
+  white-space: nowrap;
 }
 .multi-search {
   width: 100%;
   max-width: none;
-  min-height: 54px;
+  min-height: 40px;
+  height: 40px;
   margin: 0;
-  padding: 12px 20px;
-  font-size: 16px;
+  padding: 7px 14px;
+  font-size: 14px;
 }
 .multi-chips {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 10px;
-  max-height: 176px;
-  margin-top: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 48px;
+  align-content: start;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-height: calc((48px * 5) + (6px * 4));
+  max-height: none;
+  margin-top: 10px;
   padding: 2px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .multi-chip {
   justify-content: flex-start;
   min-width: 0;
-  min-height: 58px;
-  padding: 8px 14px 8px 10px;
-  border-radius: 16px;
+  min-height: 48px;
+  height: 48px;
+  padding: 5px 12px 5px 7px;
+  border-radius: 13px;
   overflow: hidden;
   white-space: nowrap;
   text-align: start;
 }
 [dir="rtl"] .multi-chip {
-  padding: 8px 10px 8px 14px;
+  padding: 5px 7px 5px 12px;
 }
 .multi-chip img {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
 }
 .multi-chip small {
   margin-inline-start: auto;
   flex: 0 0 auto;
 }
 .multi-body {
-  flex: 1 1 auto;
+  grid-area: body;
   min-height: 0;
-  padding: 28px 36px 36px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 24px 20px;
 }
 .multi-current {
-  gap: 12px 20px;
-  margin-bottom: 8px;
+  gap: 8px 16px;
+  margin-bottom: 4px;
 }
 .multi-current h3 {
-  font-size: 21px;
-  line-height: 1.45;
+  font-size: 19px;
+  line-height: 1.35;
 }
 .multi-group {
-  margin: 24px 0 12px;
-  font-size: 14px;
+  margin: 16px 0 8px;
+  font-size: 13px;
 }
 .multi-rows {
-  gap: 14px;
+  gap: 10px;
 }
 .multi-row {
-  grid-template-columns: 76px minmax(0, 1fr) auto;
-  gap: 20px;
-  padding: 18px 20px;
-  border-radius: 18px;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 16px;
 }
 .multi-row > img {
-  width: 76px;
-  height: 76px;
-  border-radius: 14px;
+  width: 64px;
+  height: 64px;
+  border-radius: 12px;
   object-fit: contain;
 }
 .multi-row-main b {
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.4;
 }
 .multi-row-meta {
-  gap: 8px 14px;
-  margin-top: 8px;
-  font-size: 14px;
+  gap: 6px 12px;
+  margin-top: 5px;
+  font-size: 13px;
 }
 .multi-row-controls {
-  gap: 24px;
+  gap: 18px;
 }
 .multi-step {
-  width: 46px;
-  height: 48px;
+  width: 42px;
+  height: 44px;
 }
 .multi-qty {
-  width: 58px;
-  height: 48px;
-  font-size: 16px;
+  width: 54px;
+  height: 44px;
+  font-size: 15px;
 }
 .multi-line-total {
-  min-width: 118px;
-  font-size: 16px;
+  min-width: 104px;
+  font-size: 15px;
 }
 .multi-foot {
+  grid-area: foot;
   position: sticky;
   bottom: 0;
-  flex: 0 0 auto;
-  padding: 20px 36px calc(20px + var(--safe-bottom, 0px));
-  column-gap: 14px;
-  row-gap: 14px;
+  padding: 12px 24px calc(12px + var(--safe-bottom, 0px));
+  column-gap: 12px;
+  row-gap: 10px;
 }
 .multi-summary b {
-  font-size: 25px;
+  font-size: 22px;
 }
 .multi-foot .btn {
-  min-height: 56px;
-  border-radius: 14px;
-  font-size: 15.5px;
+  min-height: 50px;
+  border-radius: 13px;
+  font-size: 15px;
 }
 @media (max-width: 991.98px) {
   .multi-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head"
+      "picker"
+      "body"
+      "foot";
     width: min(860px, 100%);
   }
+  .multi-picker {
+    border-inline-end: 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .multi-chips {
+    flex: 0 0 auto;
+    height: calc((46px * 5) + (6px * 4));
+    min-height: calc((46px * 5) + (6px * 4));
+    grid-auto-rows: 46px;
+  }
+  .multi-chip {
+    min-height: 46px;
+    height: 46px;
+  }
   .multi-head,
-  .multi-picker,
   .multi-body,
   .multi-foot {
-    padding-inline: 24px;
+    padding-inline: 20px;
   }
   .multi-head {
-    padding-inline-end: 72px;
+    padding-inline-end: 62px;
   }
 }
 @media (max-width: 767.98px) {
@@ -175,49 +224,79 @@
     border-radius: 0;
   }
   .multi-head {
-    padding: 20px 18px 16px;
-    padding-inline-end: 68px;
+    padding: 10px 16px 8px;
+    padding-inline-end: 58px;
   }
   .multi-head h2 {
-    font-size: 22px;
-  }
-  .multi-card > .close {
-    top: 16px;
-    inset-inline-end: 16px;
-  }
-  .multi-picker {
-    padding: 18px;
-  }
-  .multi-chips {
-    grid-template-columns: minmax(0, 1fr);
-    max-height: 190px;
-  }
-  .multi-body {
-    padding: 22px 18px 28px;
-  }
-  .multi-current h3 {
     font-size: 19px;
   }
+  .multi-head p {
+    font-size: 12px;
+  }
+  .multi-card > .close {
+    top: 8px;
+    inset-inline-end: 10px;
+    width: 36px;
+    height: 36px;
+  }
+  .multi-picker {
+    padding: 9px 12px 10px;
+  }
+  .multi-picker-head {
+    gap: 8px;
+  }
+  .multi-picker-head b {
+    font-size: 13px;
+  }
+  .multi-search {
+    min-height: 38px;
+    height: 38px;
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  .multi-chips {
+    height: calc((44px * 5) + (5px * 4));
+    min-height: calc((44px * 5) + (5px * 4));
+    grid-auto-rows: 44px;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .multi-chip {
+    min-height: 44px;
+    height: 44px;
+    padding-block: 4px;
+    border-radius: 12px;
+  }
+  .multi-chip img {
+    width: 34px;
+    height: 34px;
+  }
+  .multi-body {
+    padding: 14px 14px 18px;
+  }
+  .multi-current h3 {
+    font-size: 17px;
+  }
   .multi-row {
-    grid-template-columns: 60px minmax(0, 1fr);
-    gap: 14px;
-    padding: 16px;
+    grid-template-columns: 54px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
   }
   .multi-row > img {
-    width: 60px;
-    height: 60px;
+    width: 54px;
+    height: 54px;
   }
   .multi-row-controls {
-    padding-top: 14px;
+    padding-top: 10px;
   }
   .multi-foot {
-    padding: 16px 18px calc(16px + var(--safe-bottom, 0px));
+    padding: 10px 14px calc(10px + var(--safe-bottom, 0px));
   }
   .multi-summary b {
-    font-size: 22px;
+    font-size: 20px;
   }
   .multi-foot .btn {
-    min-height: 54px;
-    font-size: 14.5px;
+    min-height: 48px;
+    font-size: 14px;
   }
 }
