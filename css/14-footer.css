@@ -196,6 +196,17 @@ footer.z-footer .m-foot-panel button:hover { background: #eef6f3; }
   .z-foot-panel .m-foot-link { min-height: 34px; }
 }
 @media (max-width: 991.98px) {
-  /* room for the mobile bottom nav above the footer end */
-  footer.z-footer .m-footer.z-foot { padding-bottom: 76px; }
+  /* Bottom bars hide at the very bottom, so the footer end needs no
+     reserve for them — only the safe area inside .z-foot-legal. */
+  footer.z-footer .m-footer.z-foot { padding-bottom: 0; }
+}
+@media (max-width: 767.98px) {
+  /* Drop the global bottom-bar reserve (72px / 128px on shop) too:
+     it only added empty space below the footer. */
+  body, body.m-on-shop { padding-bottom: var(--safe-bottom, 0px); }
+  /* Back-to-top sits low while the bottom bars are hidden (top/bottom
+     of page) and keeps its raised spot while they are visible. */
+  body:not(.zh-bottom-visible) .m-to-top {
+    bottom: calc(16px + var(--safe-bottom, 0px));
+  }
 }
