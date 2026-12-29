@@ -1,14 +1,14 @@
 /* Filter category list: store-style rows (thumb, name, count pill). */
-.filter-card .cat-group { margin: 0 0 6px; }
-.filter-card .cat-row { gap: 6px; }
+.filter-card .cat-group { margin: 0 0 2px; }
+.filter-card .cat-row { gap: 4px; }
 .filter-card .cat-row .filter-option,
 .filter-card .filter-body > .filter-option {
-  position: relative; display: flex; align-items: center; gap: 10px;
-  min-height: 48px; padding: 6px 10px; border: 1px solid #e5e7eb;
-  border-radius: 12px; background: #fff; font-size: 14px; font-weight: 600;
+  position: relative; display: flex; align-items: center; gap: 6px;
+  min-height: 36px; padding: 3px 8px; border: 1px solid #e5e7eb;
+  border-radius: 9px; background: #fff; font-size: 13.5px; font-weight: 600;
   color: #1f2937; transition: border-color .18s ease, background .18s ease;
 }
-.filter-card .filter-body > .filter-option { margin-bottom: 6px; }
+.filter-card .filter-body > .filter-option { margin-bottom: 2px; }
 .filter-card .cat-row .filter-option:hover,
 .filter-card .filter-body > .filter-option:hover { border-color: #b7d8cd; background: #f4faf7; }
 .filter-card .cat-row .filter-option:has(:checked),
@@ -25,14 +25,14 @@
   position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none;
 }
 .cat-thumb {
-  display: grid; place-items: center; flex: 0 0 auto; width: 36px; height: 36px;
-  border-radius: 10px; background: #eef7e6; color: #0a6b57;
+  display: grid; place-items: center; flex: 0 0 auto; width: 26px; height: 26px;
+  border-radius: 7px; background: #eef7e6; color: #0a6b57;
 }
-.cat-thumb svg { width: 20px; height: 20px; }
+.cat-thumb svg { width: 16px; height: 16px; }
 .filter-option:has(:checked) .cat-thumb { background: #0a6b57; color: #fff; }
 .cat-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .filter-card .filter-count.paren {
-  margin-inline-start: auto; flex: 0 0 auto; min-width: 26px; padding: 2px 8px;
+  margin-inline-start: auto; flex: 0 0 auto; min-width: 22px; padding: 1px 6px;
   border-radius: 999px; background: #f1f5f4; color: #64748b;
   font-size: 12px; font-weight: 700; text-align: center;
 }
@@ -43,8 +43,8 @@
 }
 .filter-option:has(:checked) .cat-check { display: grid; }
 .filter-card .cat-expand {
-  width: 40px; height: auto; align-self: stretch; border: 1px solid #e5e7eb;
-  border-radius: 12px; background: #fff; color: #64748b;
+  width: 32px; height: auto; align-self: stretch; border: 1px solid #e5e7eb;
+  border-radius: 9px; background: #fff; color: #64748b;
 }
 .filter-card .cat-expand:hover { background: #e7f3ee; color: #0a6b57; border-color: #b7d8cd; }
 .filter-card .cat-expand[aria-expanded="true"] { background: #e7f3ee; color: #0a6b57; border-color: #0a6b57; }
@@ -52,7 +52,7 @@
 .filter-card .cat-subs { padding: 6px 0 2px; margin-inline-start: 18px; border-inline-start: 2px solid #d9ebe3; }
 .filter-card .cat-subs .filter-option {
   position: relative; display: flex; align-items: center; gap: 8px;
-  min-height: 40px; margin: 0 0 4px 8px; padding: 4px 10px;
+  min-height: 32px; margin: 0 0 2px 8px; padding: 2px 8px;
   border-radius: 10px; font-size: 13.5px; font-weight: 500; color: #374151;
 }
 [dir="rtl"] .filter-card .cat-subs .filter-option { margin: 0 8px 4px 0; }
