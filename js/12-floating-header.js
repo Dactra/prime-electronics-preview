@@ -156,6 +156,10 @@
   var mobileMenu = mobileButtons.find(function (b) {
     return b.getAttribute("aria-label") === "Menu";
   });
+  /* Tag by class: aria-labels get translated in Arabic, breaking
+     [aria-label="Menu"/"Search"] selectors in RTL. */
+  if (mobileMenu) mobileMenu.classList.add("zh-menu-btn");
+  if (mobileSearch) mobileSearch.classList.add("zh-msearch-btn");
 
   if (cart) {
     var total = cart.querySelector("[data-cart-total]");
