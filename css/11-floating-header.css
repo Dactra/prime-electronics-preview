@@ -596,3 +596,22 @@ header.zon-floating-header .zh-search .d-search-drop { box-sizing: border-box !i
     flex: 0 0 auto;
   }
 }
+
+/* v16 mobile: BOTH bottom bars (Filters/Featured shopbar + bottom nav)
+   hidden at top / on continued scroll down, slide up together on
+   first scroll down and on scroll up. */
+@media (max-width: 767.98px) {
+  body:not(.zh-bottom-visible) .m-shopbar,
+  body.zh-bottom-hidden .m-shopbar {
+    transform: translateY(calc(100% + 71px + var(--safe-bottom, 0px) + 2px));
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .3s ease, visibility 0s linear .3s;
+  }
+  body.zh-bottom-visible .m-shopbar {
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform .3s ease, visibility 0s linear 0s;
+  }
+}

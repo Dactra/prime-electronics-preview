@@ -21,40 +21,88 @@
   document.addEventListener("scroll", onScroll, { passive: true, capture: true });
   syncShrunk();
 
-  /* Mobile bottom nav: hidden at the very top, slides up as soon as
-     the page scrolls (same point the header shrinks), stays visible
-     while scrolled, and slides back down at the top. */
-  var bottomNav = document.querySelector(".mobile-nav");
+  /* Mobile bottom bars (Filters/Featured shopbar + bottom nav), combined:
+     hidden at the very top; first scroll down (header shrinks, y>48)
+     slides both up; continuing down another ~110px slides both down;
+     scrolling up ~12px slides both back up; back at the top (y<24)
+     hides both again; at the very bottom/footer both hide too, and
+     reappear scrolling up away from the bottom. */
   var bottomVisible = null;
   var bottomTicking = false;
+  var bottomPhase = "top"; /* top | shown | down-hidden | bottom */
+  var bottomLastY = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
+  var bottomShowY = bottomLastY;
+  var bottomUpAccum = 0;
   function setBottom(visible) {
     var mobile = window.innerWidth <= 767.98;
     if (!mobile) visible = true;
-    if (bottomVisible === visible && document.body.classList.contains("zh-bottom-visible") === visible) return;
     bottomVisible = visible;
     document.body.classList.toggle("zh-bottom-visible", visible);
     document.body.classList.remove("zh-bottom-hidden");
-    if (bottomNav) {
-      bottomNav.toggleAttribute("inert", mobile && !visible);
-      if (mobile && !visible) bottomNav.setAttribute("aria-hidden", "true");
-      else bottomNav.removeAttribute("aria-hidden");
-    }
+    document.querySelectorAll(".mobile-nav, .m-shopbar").forEach(function (el) {
+      el.toggleAttribute("inert", mobile && !visible);
+      if (mobile && !visible) el.setAttribute("aria-hidden", "true");
+      else el.removeAttribute("aria-hidden");
+    });
   }
-  function syncBottom() {
+  function syncBottom(reset) {
     bottomTicking = false;
     var y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-    if (window.innerWidth > 767.98 || y > 48) setBottom(true);
-    else if (y < 24 || bottomVisible === null) setBottom(false);
+    if (window.innerWidth > 767.98) { bottomLastY = y; setBottom(true); return; }
+    var docH = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
+    var distBottom = docH - (y + window.innerHeight);
+    if (reset || bottomVisible === null) {
+      bottomLastY = y; bottomUpAccum = 0;
+      if (y < 24) { bottomPhase = "top"; setBottom(false); }
+      else if (distBottom < 60) { bottomPhase = "bottom"; setBottom(false); }
+      else if (y > 48) { bottomPhase = "shown"; bottomShowY = y; setBottom(true); }
+      else { bottomPhase = "top"; setBottom(false); }
+      return;
+    }
+    var dy = y - bottomLastY;
+    bottomLastY = y;
+    if (y < 24) {
+      bottomPhase = "top"; bottomUpAccum = 0; setBottom(false); return;
+    }
+    if (distBottom < 60) {
+      bottomPhase = "bottom"; bottomUpAccum = 0; setBottom(false); return;
+    }
+    if (bottomPhase === "bottom") {
+      if (dy < 0 && distBottom > 180) {
+        bottomPhase = "shown"; bottomShowY = y; bottomUpAccum = 0; setBottom(true);
+      } else setBottom(false);
+      return;
+    }
+    if (dy > 0) {
+      bottomUpAccum = 0;
+      if (bottomPhase === "top" && y > 48) {
+        bottomPhase = "shown"; bottomShowY = y; setBottom(true);
+      } else if (bottomPhase === "shown" && y - bottomShowY > 110) {
+        bottomPhase = "down-hidden"; setBottom(false);
+      }
+    } else if (dy < 0) {
+      bottomUpAccum += -dy;
+      if (bottomPhase === "down-hidden" && bottomUpAccum > 12) {
+        bottomPhase = "shown"; bottomShowY = y; bottomUpAccum = 0; setBottom(true);
+      } else if (bottomPhase === "shown") {
+        bottomShowY = Math.min(bottomShowY, y);
+      } else if (bottomPhase === "top" && y > 48) {
+        /* Landed mid-page scrolling up (e.g. anchor): show. */
+        bottomPhase = "shown"; bottomShowY = y; setBottom(true);
+      }
+    }
   }
   function queueBottom() {
-    if (!bottomTicking) { bottomTicking = true; requestAnimationFrame(syncBottom); }
+    if (!bottomTicking) { bottomTicking = true; requestAnimationFrame(function () { syncBottom(false); }); }
   }
   window.addEventListener("scroll", queueBottom, { passive: true });
   document.addEventListener("scroll", queueBottom, { passive: true, capture: true });
-  window.addEventListener("resize", queueBottom);
-  window.addEventListener("pageshow", queueBottom);
-  window.addEventListener("hashchange", function () { requestAnimationFrame(queueBottom); });
-  syncBottom();
+  window.addEventListener("resize", function () { syncBottom(true); });
+  window.addEventListener("pageshow", function () { syncBottom(true); });
+  window.addEventListener("hashchange", function () {
+    requestAnimationFrame(function () { syncBottom(true); });
+  });
+  syncBottom(true);
 
   var bar = document.createElement("div");
   bar.className = "zh-bar";
