@@ -647,3 +647,10 @@ header.zon-floating-header .zh-search .d-search-drop { box-sizing: border-box !i
   .m-auth-bottom { margin-top: 16px; }
   .m-auth-bottom .m-login { min-height: 48px; font-size: 14.5px; border-radius: 9px; }
 }
+
+/* v19 menu logo alignment: English left, Arabic right (mobile + tablet) */
+@media (max-width: 991.98px) {
+  .m-menu-head .logo { display: flex; align-items: center; justify-content: flex-start; text-align: left; }
+  [dir="rtl"] .m-menu-head .logo { justify-content: flex-end; text-align: right; }
+  .m-menu-head .logo .zon-mark { margin-inline: 0; }
+}
