@@ -1,0 +1,38 @@
+/* Seller line on product page: merchant logo + name near title/price. */
+.pd-seller {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cp-muted, #5b6b66);
+}
+.pd-seller-label {
+  font-weight: 600;
+}
+.pd-seller-merchant {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--cp-text, #14201c);
+}
+.pd-seller-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #ffd51f;
+  color: #111;
+  flex: 0 0 auto;
+}
+.pd-seller-logo svg {
+  width: 17px;
+  height: 17px;
+}
+[dir="rtl"] .pd-seller {
+  direction: rtl;
+}
