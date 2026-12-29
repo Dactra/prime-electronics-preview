@@ -542,3 +542,33 @@ header.zon-floating-header .zh-search .d-search-drop { box-sizing: border-box !i
     transition: transform .3s ease, visibility 0s linear .3s;
   }
 }
+
+/* v14 mobile bottom nav: hidden at top, slides up on scroll with header shrink */
+@media (max-width: 767.98px) {
+  body:not(.zh-bottom-visible) .mobile-nav,
+  body.zh-bottom-hidden .mobile-nav {
+    transform: translateY(calc(100% + var(--safe-bottom, 0px) + 2px));
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform .3s ease, visibility 0s linear .3s;
+  }
+  body.zh-bottom-visible .mobile-nav {
+    transform: translateY(0);
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform .3s ease, visibility 0s linear 0s;
+  }
+  /* Shop filter bar sits at the screen bottom while the nav is hidden,
+     then rides up above it as the nav slides in. */
+  body:not(.zh-bottom-visible) .m-shopbar,
+  body.zh-bottom-hidden .m-shopbar {
+    transform: translateY(calc(71px + var(--safe-bottom, 0px)));
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform .3s ease;
+  }
+  body.zh-bottom-visible .m-shopbar {
+    transform: translateY(0);
+    transition: transform .3s ease;
+  }
+}

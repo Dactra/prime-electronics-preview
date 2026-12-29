@@ -21,42 +21,40 @@
   document.addEventListener("scroll", onScroll, { passive: true, capture: true });
   syncShrunk();
 
-  /* Mobile bottom nav: slide down out of view scrolling down past the
-     header, slide back up on scroll up. Never hidden at the top or
-     while the menu / search is open. */
-  var bottomLastY = window.scrollY || 0;
-  var bottomDelta = 0;
+  /* Mobile bottom nav: hidden at the very top, slides up as soon as
+     the page scrolls (same point the header shrinks), stays visible
+     while scrolled, and slides back down at the top. */
+  var bottomNav = document.querySelector(".mobile-nav");
+  var bottomVisible = null;
   var bottomTicking = false;
-  function overlayOpen() {
-    return document.body.classList.contains("m-lock") ||
-      document.body.classList.contains("zs-lock") ||
-      header.classList.contains("zh-search-open") ||
-      !!document.querySelector(".m-menu.open, .m-screen.open, .zs-drawer.open");
-  }
-  function showBottom() {
+  function setBottom(visible) {
+    var mobile = window.innerWidth <= 767.98;
+    if (!mobile) visible = true;
+    if (bottomVisible === visible && document.body.classList.contains("zh-bottom-visible") === visible) return;
+    bottomVisible = visible;
+    document.body.classList.toggle("zh-bottom-visible", visible);
     document.body.classList.remove("zh-bottom-hidden");
-    bottomDelta = 0;
+    if (bottomNav) {
+      bottomNav.toggleAttribute("inert", mobile && !visible);
+      if (mobile && !visible) bottomNav.setAttribute("aria-hidden", "true");
+      else bottomNav.removeAttribute("aria-hidden");
+    }
   }
   function syncBottom() {
     bottomTicking = false;
     var y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-    var dy = y - bottomLastY;
-    bottomLastY = y;
-    if (window.innerWidth > 767.98 || y < 140 || overlayOpen()) { showBottom(); return; }
-    if ((dy > 0 && bottomDelta < 0) || (dy < 0 && bottomDelta > 0)) bottomDelta = 0;
-    bottomDelta += dy;
-    if (bottomDelta > 10) { document.body.classList.add("zh-bottom-hidden"); bottomDelta = 0; }
-    else if (bottomDelta < -8) showBottom();
+    if (window.innerWidth > 767.98 || y > 48) setBottom(true);
+    else if (y < 24 || bottomVisible === null) setBottom(false);
   }
-  window.addEventListener("scroll", function () {
+  function queueBottom() {
     if (!bottomTicking) { bottomTicking = true; requestAnimationFrame(syncBottom); }
-  }, { passive: true });
-  new MutationObserver(function () { if (overlayOpen()) showBottom(); })
-    .observe(document.body, { attributes: true, attributeFilter: ["class"] });
-  document.addEventListener("focusin", function (e) {
-    if (e.target.closest && e.target.closest(".mobile-nav, .m-shopbar")) showBottom();
-  });
-  window.addEventListener("hashchange", showBottom);
+  }
+  window.addEventListener("scroll", queueBottom, { passive: true });
+  document.addEventListener("scroll", queueBottom, { passive: true, capture: true });
+  window.addEventListener("resize", queueBottom);
+  window.addEventListener("pageshow", queueBottom);
+  window.addEventListener("hashchange", function () { requestAnimationFrame(queueBottom); });
+  syncBottom();
 
   var bar = document.createElement("div");
   bar.className = "zh-bar";
