@@ -204,9 +204,10 @@ footer.z-footer .m-foot-panel button:hover { background: #eef6f3; }
   /* Drop the global bottom-bar reserve (72px / 128px on shop) too:
      it only added empty space below the footer. */
   body, body.m-on-shop { padding-bottom: var(--safe-bottom, 0px); }
-  /* Back-to-top sits low while the bottom bars are hidden (top/bottom
-     of page) and keeps its raised spot while they are visible. */
+  /* Back-to-top sits on the divider line above the copyright row
+     while the bottom bars are hidden (footer end), clear of the
+     EN | EGP pill below that line; raised spot while bars visible. */
   body:not(.zh-bottom-visible) .m-to-top {
-    bottom: calc(16px + var(--safe-bottom, 0px));
+    bottom: calc(74px + var(--safe-bottom, 0px));
   }
 }
