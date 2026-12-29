@@ -764,7 +764,7 @@ Please confirm availability and delivery.`
           '<span class="multi-sidebar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span><span class="multi-sidebar-copy"><strong>Select multiple products</strong><small>Choose variants &amp; quantities together</small></span>' +
           '<span class="multi-sidebar-chev" aria-hidden="true">›</span>'));
       let a = t.querySelector(".filter-card");
-      if (a) a.before(e);
+      if (a) a.after(e);
       else t.appendChild(e);
       e.addEventListener("click", () => x(null, e));
     }),
