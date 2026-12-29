@@ -1,0 +1,26 @@
+/* Arabic store typography: IBM Plex Sans Arabic everywhere in RTL. */
+html[dir="rtl"] {
+  --font-head: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+html[dir="rtl"] body,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea {
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  letter-spacing: 0;
+}
+html[dir="rtl"] body { font-weight: 400; line-height: 1.7; }
+html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3,
+html[dir="rtl"] h4, html[dir="rtl"] h5, html[dir="rtl"] h6 {
+  font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  font-weight: 700; line-height: 1.4; letter-spacing: 0;
+}
+html[dir="rtl"] .filter-title, html[dir="rtl"] .filter-card summary,
+html[dir="rtl"] .m-screen-head h2, html[dir="rtl"] .m-menu-row { font-weight: 700; }
+html[dir="rtl"] .filter-option { font-size: 14.5px; font-weight: 500; line-height: 1.6; }
+html[dir="rtl"] .filter-option:has(:checked) { font-weight: 700; }
+html[dir="rtl"] .cat-subs .filter-option { font-size: 14px; }
+html[dir="rtl"] .price, html[dir="rtl"] [class*="price"] { font-weight: 700; }
+html[dir="rtl"] .btn, html[dir="rtl"] button { font-weight: 600; }
