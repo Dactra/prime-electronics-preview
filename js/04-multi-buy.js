@@ -56,6 +56,7 @@
     b = new Map(),
     v = new Map(),
     w = null,
+    opened = [],
     L = null,
     G = null,
     y = new Map();
@@ -265,11 +266,11 @@
             let i = a.variants.reduce((n, s) => n + k(s.id), 0);
             return (
               '<button type="button" class="multi-chip' +
-              (a.id === w ? " active" : "") +
+              (opened.includes(a.id) ? " active" : "") +
               '" data-multi-product="' +
               p(a.id) +
               '" aria-pressed="' +
-              String(a.id === w) +
+              String(opened.includes(a.id)) +
               '">' +
               (a.image
                 ? '<img src="' +
@@ -358,13 +359,9 @@
       "</span></div></article>"
     );
   }
-  function D() {
-    let t = b.get(w);
-    if (!t) {
-      S.innerHTML = "";
-      return;
-    }
+  function sectionHtml(t) {
     let e =
+        '<section class="multi-section" data-multi-section="' + p(t.id) + '">' +
         '<div class="multi-current"><h3>' +
         p(t.title) +
         "</h3>" +
@@ -373,7 +370,7 @@
           : "") +
         "</div>",
       a = null;
-    (t.variants.forEach((i) => {
+    t.variants.forEach((i) => {
       if (i.group && i.group !== a) {
         if (a !== null) e += "</div>";
         ((a = i.group),
@@ -381,9 +378,17 @@
             '<p class="multi-group">' + p(a) + '</p><div class="multi-rows">'));
       } else if (a === null) ((a = ""), (e += '<div class="multi-rows">'));
       e += st(i);
-    }),
-      (e += "</div>"),
-      (S.innerHTML = e));
+    });
+    return e + "</div></section>";
+  }
+  function D(scrollToId) {
+    opened = opened.filter((id) => b.has(id));
+    if (!opened.length && w && b.has(w)) opened = [w];
+    S.innerHTML = opened.map((id) => sectionHtml(b.get(id))).join("");
+    if (scrollToId) {
+      let el = S.querySelector('[data-multi-section="' + CSS.escape(scrollToId) + '"]');
+      if (el) S.scrollTop = Math.max(0, el.offsetTop - S.offsetTop - 8);
+    }
   }
   function ot(t) {
     let e = S.querySelector('[data-multi-row="' + CSS.escape(t.id) + '"]');
@@ -424,7 +429,7 @@
           : "");
   }
   function I() {
-    b.get(w)?.variants.forEach(ot);
+    opened.forEach((id) => b.get(id)?.variants.forEach(ot));
   }
   let Y = {
       "Smart Touch Switch": "مفتاح لمس ذكي",
@@ -605,6 +610,8 @@ Please confirm availability and delivery.`
     } else if (typeof t === "string") n = b.get(t) || null;
     if (!n) n = q.find((o) => o.variants.some((l) => l.stock > 0)) || q[0];
     if (!n) return;
+    opened = q.filter((o) => o.variants.some((l) => k(l.id) > 0)).map((o) => o.id);
+    if (!opened.includes(n.id)) opened.push(n.id);
     if (
       ((w = n.id),
       (L = e || document.activeElement),
@@ -615,7 +622,7 @@ Please confirm availability and delivery.`
         l = Math.min(A(s), Math.max(k(s.id), o));
       if (l > 0) y.set(s.id, l);
     }
-    (D(),
+    (D(n.id),
       M(),
       r.classList.add("open"),
       document.body.classList.add("modal-open"),
@@ -683,7 +690,10 @@ Please confirm availability and delivery.`
     O.addEventListener("click", (t) => {
       let e = t.target.closest("[data-multi-product]");
       if (!e) return;
-      ((w = e.dataset.multiProduct), D(), N(), (S.scrollTop = 0));
+      w = e.dataset.multiProduct;
+      if (!opened.includes(w)) opened.push(w);
+      D(w);
+      N();
     }),
     S.addEventListener("click", (t) => {
       let e = t.target.closest("[data-multi-notify]");

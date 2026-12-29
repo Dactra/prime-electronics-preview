@@ -324,3 +324,24 @@
     font-size: 13px;
   }
 }
+
+/* Stacked product sections + compact variant rows 2026-12-29 */
+.multi-section { padding-bottom: 18px; margin-bottom: 18px; border-bottom: 1px solid #e5e7eb; }
+.multi-section:last-child { border-bottom: 0; margin-bottom: 0; }
+.multi-current { position: sticky; top: -16px; z-index: 2; background: var(--surface, #fff); padding: 10px 0 6px; }
+.multi-group { margin: 8px 0 6px; }
+.multi-rows { gap: 7px; }
+.multi-row { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; padding: 8px 12px; border-radius: 13px; }
+.multi-row > img { width: 44px; height: 44px; border-radius: 10px; }
+.multi-row-main b { font-size: 14px; line-height: 1.3; }
+.multi-row-meta { margin-top: 2px; font-size: 12.5px; }
+.multi-row-controls { gap: 12px; }
+.multi-step { width: 36px; height: 38px; }
+.multi-qty { width: 46px; height: 38px; font-size: 14px; }
+.multi-line-total { min-width: 88px; font-size: 14px; }
+@media (max-width: 767.98px) {
+  .multi-current { top: -14px; }
+  .multi-row { grid-template-columns: 42px minmax(0, 1fr); gap: 10px; padding: 8px 10px; }
+  .multi-row > img { width: 42px; height: 42px; }
+  .multi-row-controls { padding-top: 7px; }
+}
