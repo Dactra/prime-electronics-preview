@@ -66,3 +66,70 @@
 .menu-scroll-hint {
   z-index: var(--z-popup-toast) !important;
 }
+
+/* Mobile product sheet: keep the product image at the top beside the
+   title/price, and make variant choices more compact. */
+@media (max-width: 767.98px) {
+  .m-prod-head {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 16px 10px;
+  }
+  .m-prod-head > img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    background: #eef6fb;
+    border: 1px solid #e5edf3;
+  }
+  .m-prod-colors {
+    gap: 6px;
+    margin-top: 7px;
+  }
+  [data-m-prod] .m-prod-colors .sw-color-tile[data-sw-shape="square"],
+  [data-m-prod] .sw-sheet-controls .sw-img-pill[data-sw-shape="square"] {
+    width: 44px;
+  }
+  [data-m-prod] .m-prod-colors .sw-color-tile[data-sw-shape="tall"],
+  [data-m-prod] .sw-sheet-controls .sw-img-pill[data-sw-shape="tall"] {
+    width: 34px;
+  }
+  .sw-sheet-controls {
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+  }
+  .sw-sheet-controls .sw-row {
+    gap: 0.35rem;
+  }
+  .sw-sheet-controls .sw-row .sw-logo-pill {
+    height: 42px;
+    border-radius: 9px;
+  }
+  .sw-sheet-controls .sw-logo-pill img {
+    max-height: 23px;
+    max-width: 84%;
+  }
+  .sw-sheet-controls .sw-conn-brand {
+    gap: 0.25rem;
+  }
+  .sw-sheet-controls .sw-conn-brand svg {
+    width: 19px;
+    height: 19px;
+  }
+  .sw-sheet-controls .sw-conn-brand b {
+    font-size: 12px;
+  }
+  .sw-sheet-controls .sw-rf-badge {
+    height: 42px;
+  }
+  .sw-sheet-controls .sw-group-label,
+  .sw-sheet-controls .sw-variant-label {
+    font-size: 11.5px;
+  }
+}
+@media (max-width: 767.98px) {
+  .sw-sheet-controls .sw-row:has(> .sw-logo-pill) {
+    grid-template-columns: repeat(4, 54px);
+    justify-content: start;
+  }
+}
