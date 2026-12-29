@@ -21,18 +21,15 @@
   document.addEventListener("scroll", onScroll, { passive: true, capture: true });
   syncShrunk();
 
-  /* Mobile bottom bars (Filters/Featured shopbar + bottom nav), combined:
-     hidden at the very top; first scroll down (header shrinks, y>48)
-     slides both up; continuing down another ~110px slides both down;
-     scrolling up ~12px slides both back up; back at the top (y<24)
-     hides both again; at the very bottom/footer both hide too, and
-     reappear scrolling up away from the bottom. */
+  /* Mobile bottom bars on ALL pages: bottom nav everywhere, plus the
+     Filters/Featured shopbar only where it exists (shop). Visibility is
+     position-only, never scroll-direction: hidden at the very top and
+     at the very bottom/footer, visible throughout the middle whether
+     scrolling down or up. Small hysteresis at both ends (show past
+     y>48 with the header shrink, hide back under y<24; hide within
+     40px of the bottom, show again beyond 80px from it). */
   var bottomVisible = null;
   var bottomTicking = false;
-  var bottomPhase = "top"; /* top | shown | down-hidden | bottom */
-  var bottomLastY = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-  var bottomShowY = bottomLastY;
-  var bottomUpAccum = 0;
   function setBottom(visible) {
     var mobile = window.innerWidth <= 767.98;
     if (!mobile) visible = true;
@@ -48,49 +45,14 @@
   function syncBottom(reset) {
     bottomTicking = false;
     var y = Math.max(0, window.scrollY || document.documentElement.scrollTop || 0);
-    if (window.innerWidth > 767.98) { bottomLastY = y; setBottom(true); return; }
+    if (window.innerWidth > 767.98) { setBottom(true); return; }
     var docH = Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0);
     var distBottom = docH - (y + window.innerHeight);
-    if (reset || bottomVisible === null) {
-      bottomLastY = y; bottomUpAccum = 0;
-      if (y < 24) { bottomPhase = "top"; setBottom(false); }
-      else if (distBottom < 60) { bottomPhase = "bottom"; setBottom(false); }
-      else if (y > 48) { bottomPhase = "shown"; bottomShowY = y; setBottom(true); }
-      else { bottomPhase = "top"; setBottom(false); }
-      return;
-    }
-    var dy = y - bottomLastY;
-    bottomLastY = y;
-    if (y < 24) {
-      bottomPhase = "top"; bottomUpAccum = 0; setBottom(false); return;
-    }
-    if (distBottom < 60) {
-      bottomPhase = "bottom"; bottomUpAccum = 0; setBottom(false); return;
-    }
-    if (bottomPhase === "bottom") {
-      if (dy < 0 && distBottom > 180) {
-        bottomPhase = "shown"; bottomShowY = y; bottomUpAccum = 0; setBottom(true);
-      } else setBottom(false);
-      return;
-    }
-    if (dy > 0) {
-      bottomUpAccum = 0;
-      if (bottomPhase === "top" && y > 48) {
-        bottomPhase = "shown"; bottomShowY = y; setBottom(true);
-      } else if (bottomPhase === "shown" && y - bottomShowY > 110) {
-        bottomPhase = "down-hidden"; setBottom(false);
-      }
-    } else if (dy < 0) {
-      bottomUpAccum += -dy;
-      if (bottomPhase === "down-hidden" && bottomUpAccum > 12) {
-        bottomPhase = "shown"; bottomShowY = y; bottomUpAccum = 0; setBottom(true);
-      } else if (bottomPhase === "shown") {
-        bottomShowY = Math.min(bottomShowY, y);
-      } else if (bottomPhase === "top" && y > 48) {
-        /* Landed mid-page scrolling up (e.g. anchor): show. */
-        bottomPhase = "shown"; bottomShowY = y; setBottom(true);
-      }
-    }
+    if (y < 24 || distBottom < 40) { setBottom(false); return; }
+    if (y > 48 && distBottom > 80) { setBottom(true); return; }
+    /* Hysteresis bands (24-48 from top, 40-80 from bottom): keep the
+       current state; on reset/first run default to hidden there. */
+    if (reset || bottomVisible === null) setBottom(false);
   }
   function queueBottom() {
     if (!bottomTicking) { bottomTicking = true; requestAnimationFrame(function () { syncBottom(false); }); }
