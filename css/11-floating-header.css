@@ -629,3 +629,21 @@ header.zon-floating-header .zh-search .d-search-drop { box-sizing: border-box !i
   header.zon-floating-header.zh-shrunk .zh-bar .logo { width: 86px; }
   header.zon-floating-header.zh-shrunk .zh-bar .zon-mark { width: 74px; height: 27.6px; max-height: 27.6px; }
 }
+
+/* v18 compact mobile menu (Hussein 2026-12-29): smaller tiles/buttons/font */
+@media (max-width: 991.98px) {
+  .m-menu { padding-inline: 16px; }
+  .m-menu-head { padding: 12px 0 10px; }
+  .m-menu .m-lang-btn { min-height: 36px; padding: 0 10px; font-size: 13px; }
+  .m-menu .m-x { width: 38px; height: 38px; }
+  .m-menu-tiles { gap: 8px 7px; margin: 0 0 10px; padding-inline: 22px; }
+  .m-menu-tile { font-size: 10.5px; line-height: 1.15; }
+  .m-menu-tile img { aspect-ratio: 1.25; border-radius: 9px; margin-bottom: 3px; }
+  .m-explore { min-height: 44px; font-size: 14px; margin-bottom: 12px; border-radius: 9px; }
+  .m-explore svg { width: 19px; height: 19px; }
+  .m-menu-nav .m-menu-row, .m-menu-extra .m-menu-row { min-height: 44px; padding: 6px 2px; font-size: 14px; }
+  .m-menu-account .m-menu-row { min-height: 43px; padding: 6px 2px; font-size: 13.5px; }
+  .m-feature, .m-hot, .m-best { font-size: 9.5px; padding: 2px 6px; }
+  .m-auth-bottom { margin-top: 16px; }
+  .m-auth-bottom .m-login { min-height: 48px; font-size: 14.5px; border-radius: 9px; }
+}
