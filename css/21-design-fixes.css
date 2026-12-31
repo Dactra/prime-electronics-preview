@@ -1,0 +1,227 @@
+/* Design fixes 2026-12-31 (ui_ux_design_review + ui_motion_design):
+   touch targets >=44px, badge contrast >=4.5:1, two-line card titles,
+   SVG trust icons. Trial data/content intentionally untouched. */
+
+:root {
+  --zon-badge-orange: #c2410c; /* white text 5.18:1 */
+  --zon-badge-green: #15803d;  /* white text 5.02:1 */
+  --zon-badge-teal: #0f766e;   /* white text 5.47:1 */
+  --zon-orange-text: #c2410c;  /* on #f4f6fa 4.79:1 */
+}
+
+/* ---------- badge / eyebrow contrast ---------- */
+.tag,
+.qv-badge,
+.badge-hot,
+.hot-badge {
+  background: var(--zon-badge-green);
+  color: #fff;
+}
+.tag.trending,
+.qv-badge.trending {
+  background: var(--zon-badge-orange);
+  color: #fff;
+}
+.tag.exclusive,
+.qv-badge.exclusive {
+  background: var(--zon-badge-teal);
+  color: #fff;
+}
+.hero-promos span {
+  color: var(--zon-orange-text);
+}
+/* count badges on the orange cart/wishlist buttons */
+.zh-actions a[href="#/wishlist"] .round-icon i,
+.zh-actions a[href="#/cart"] .round-icon i,
+.mobile-cart-badge {
+  background: var(--zon-badge-orange);
+  color: #fff;
+}
+
+/* ---------- two-line card titles at rest ---------- */
+.product-card .product-body h3 {
+  white-space: normal !important;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+  height: calc(2em * 1.3) !important;
+  min-height: calc(2em * 1.3) !important;
+  max-height: calc(2em * 1.3) !important;
+  line-height: 1.3 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+.product-card .product-body h3 a {
+  display: inline;
+  white-space: normal;
+}
+/* hover/focus still reveals the full title (existing source behaviour) */
+.product-card:hover .product-body h3,
+.product-card.is-hover .product-body h3,
+.product-card.touch-hover .product-body h3,
+.product-card:focus-within .product-body h3 {
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  height: auto !important;
+  min-height: calc(2em * 1.3) !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* ---------- touch targets: real 44px height where layout allows ---------- */
+button,
+.btn,
+.cat-btn,
+.nav-toggle,
+.tabs button,
+.chips a,
+select,
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+  min-height: 44px;
+}
+.btn,
+.chips a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.main-nav a,
+.zh-nav a,
+.drawer-links a,
+.breadcrumb a,
+[class*="breadcrumb"] a,
+.section-head a,
+.hero-promos a,
+.contact-value,
+.ac-head-link,
+.auth-card a,
+.logo {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.drawer-links a {
+  display: flex;
+}
+.filter-option,
+.filter-card .cat-subs .filter-option {
+  min-height: 44px;
+}
+.zh-icon-btn,
+.zh-actions > a,
+.zh-actions > button,
+.zh-lang > button {
+  min-width: 44px;
+  min-height: 44px;
+}
+footer a,
+.footer-grid a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---------- touch targets: invisible 44px hit area, visual size unchanged ---------- */
+.swatch,
+.pd-swatch,
+.cat-expand {
+  position: relative;
+  min-height: 0;
+}
+.swatch::before,
+.pd-swatch::before,
+.cat-expand::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+}
+/* swatches keep their visible circle; hit area must not be clipped */
+.price-row .swatch,
+.m-prod-colors .swatch {
+  overflow: visible;
+}
+.swatch img,
+.pd-swatch img {
+  border-radius: 50%;
+}
+
+/* ---------- trust features: inline SVG icons, same size/place as emoji ---------- */
+.features > div > span {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: #0a6b57;
+}
+.features > div > span svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .features > div > span svg {
+    transition: none;
+  }
+}
+
+/* specificity wins over earlier badge/filter/header rules */
+.product-media .tag,
+.qv-media .qv-badge {
+  background: var(--zon-badge-green);
+  color: #fff;
+}
+.product-media .tag.trending,
+.qv-media .qv-badge.trending {
+  background: var(--zon-badge-orange);
+  color: #fff;
+}
+.product-media .tag.exclusive,
+.qv-media .qv-badge.exclusive {
+  background: var(--zon-badge-teal);
+  color: #fff;
+}
+.filter-card .cat-row .filter-option,
+.filter-card .filter-body > .filter-option,
+.filter-card .cat-subs .filter-option {
+  min-height: 44px;
+}
+.zh-nav .cat-btn,
+.filters-reset {
+  min-height: 44px;
+}
+.mini-product a,
+.mega-columns a,
+.pd-rel-body h3 a,
+.pd-guide-help,
+[class*="pd-brand"] a,
+.pd-meta a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.breadcrumb a,
+[class*="breadcrumb"] a {
+  min-width: 44px;
+  justify-content: center;
+  padding-inline: 6px;
+}
+/* card title link: invisible hit expansion to 44px, two-line visual kept */
+.product-card .product-body h3 a {
+  position: relative;
+}
+.product-card .product-body h3 a::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 44px;
+  transform: translateY(-50%);
+}
